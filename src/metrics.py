@@ -1,58 +1,55 @@
-"""Registro de métricas: una línea JSON por request en data/metrics.jsonl (append-only).
+"""Registro de métricas: una línea JSON por consulta en data/metrics.jsonl (append-only).
 
-Cada campo responde una pregunta concreta:
-- timestamp: ¿cuándo se hizo el request?
-- provider, model: ¿qué modelo generó este costo y esta latencia?
-- prompt_version: ¿con qué versión de prompt? (permite comparar costo entre versiones)
-- status, attempts: ¿funcionó? ¿cuántas llamadas al LLM hicieron falta?
-- cache_hit: ¿se respondió desde la caché, sin llamar al LLM? (costo $0)
-- category: ¿qué tipo de ticket fue? (permite ver costo y latencia por categoría)
-- prompt_tokens, completion_tokens, total_tokens: ¿cuánto consumió?
-- latency_s: ¿cuánto tardó, sumando todos los intentos?
-- cost_usd: ¿cuánto costó?
-- price_*_per_mtok, prices_verified_on: ¿con qué precios se calculó? (para auditar cost_usd)
+Cada línea responde: ¿cuándo?, ¿con qué estrategia, modo de búsqueda y modelo?, ¿funcionó?,
+¿cuántos tokens de LLM y de embeddings consumió?, ¿cuánto tardó y cuánto costó?
 """
 
 import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from src.pricing import PRICES, estimate_cost
+from src.pricing import estimate_cost
 
 METRICS_PATH = Path(__file__).resolve().parent.parent / "data" / "metrics.jsonl"
 
 
 def build_record(
     *,
+    strategy: str,
+    mode: str,
+    top_k: int,
     provider: str,
     model: str,
+    embedding_model: str,
     prompt_version: str,
     status: str,
     attempts: int,
-    category: str | None,
+    cited_chunks: int,
     input_tokens: int,
     output_tokens: int,
+    embedding_tokens: int,
     latency_s: float,
-    cache_hit: bool = False,
 ) -> dict:
-    price = PRICES.get(model)
+    llm_cost = estimate_cost(model, input_tokens, output_tokens)
+    embedding_cost = estimate_cost(embedding_model, embedding_tokens, 0)
+    cost = None if llm_cost is None or embedding_cost is None else round(llm_cost + embedding_cost, 8)
     return {
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "strategy": strategy,
+        "mode": mode,
+        "top_k": top_k,
         "provider": provider,
         "model": model,
+        "embedding_model": embedding_model,
         "prompt_version": prompt_version,
         "status": status,
         "attempts": attempts,
-        "cache_hit": cache_hit,
-        "category": category,
-        "prompt_tokens": input_tokens,
-        "completion_tokens": output_tokens,
-        "total_tokens": input_tokens + output_tokens,
+        "cited_chunks": cited_chunks,
+        "input_tokens": input_tokens,
+        "output_tokens": output_tokens,
+        "embedding_tokens": embedding_tokens,
         "latency_s": round(latency_s, 3),
-        "cost_usd": estimate_cost(model, input_tokens, output_tokens),
-        "price_input_per_mtok": price.input_per_mtok if price else None,
-        "price_output_per_mtok": price.output_per_mtok if price else None,
-        "prices_verified_on": price.verified_on if price else None,
+        "cost_usd": cost,
     }
 
 

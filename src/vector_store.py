@@ -14,11 +14,12 @@ def collection_name(strategy: str) -> str:
     return f"nubbix_{strategy}"
 
 
-def client(path: Path = CHROMA_DIR):
-    return chromadb.PersistentClient(path=str(path))
+def client(path: Path | None = None):
+    """Cliente de Chroma sobre la carpeta del índice (CHROMA_DIR si no se indica otra)."""
+    return chromadb.PersistentClient(path=str(path or CHROMA_DIR))
 
 
-def rebuild_collection(chunks: list[Chunk], vectors: list[list[float]], embedding_model: str, path: Path = CHROMA_DIR) -> int:
+def rebuild_collection(chunks: list[Chunk], vectors: list[list[float]], embedding_model: str, path: Path | None = None) -> int:
     """Borra la colección de la estrategia y la vuelve a crear con estos chunks. Devuelve cuántos indexó."""
     if not chunks:
         raise ValueError("No hay chunks para indexar")
@@ -41,7 +42,7 @@ def rebuild_collection(chunks: list[Chunk], vectors: list[list[float]], embeddin
     return collection.count()
 
 
-def open_collection(strategy: str, path: Path = CHROMA_DIR):
+def open_collection(strategy: str, path: Path | None = None):
     """Abre la colección ya indexada. Falla con un mensaje claro si falta correr la ingesta."""
     try:
         return client(path).get_collection(collection_name(strategy), embedding_function=None)

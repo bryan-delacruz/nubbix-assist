@@ -82,14 +82,17 @@ def ask(
     prompt: Prompt,
     mode: str = "hybrid",
     top_k: int = DEFAULT_TOP_K,
-    metrics_path=METRICS_PATH,
+    metrics_path=...,
 ) -> AssistResult:
+    """Responde una pregunta. metrics_path=None no registra; por defecto escribe en data/metrics.jsonl."""
     started = time.perf_counter()
     question = question.strip()
     tokens_before = retriever.embedding_tokens
     result = _ask(question, retriever, provider, prompt, mode, top_k)
     result.embedding_tokens = retriever.embedding_tokens - tokens_before
     result.latency_s = time.perf_counter() - started
+    if metrics_path is ...:
+        metrics_path = METRICS_PATH  # se lee al llamar, así los tests pueden redirigirlo
     if metrics_path is not None:
         log_request(build_record(
             strategy=retriever.strategy, mode=mode, top_k=top_k, provider=provider.name, model=provider.model,

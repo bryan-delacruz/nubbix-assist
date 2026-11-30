@@ -98,9 +98,26 @@ def test_cross_encoder_sorts_by_score(monkeypatch, retriever):
 
 
 def test_cross_encoder_without_optional_deps(monkeypatch):
-    monkeypatch.setitem(sys.modules, "sentence_transformers", None)  # import falla
+    reranker = CrossEncoderReranker("x")
+    monkeypatch.setitem(sys.modules, "sentence_transformers", None)  # el import falla al cargar
     with pytest.raises(RuntimeError, match="requirements-rerank.txt"):
-        CrossEncoderReranker("x")._load()
+        reranker._load()
+
+
+def test_missing_deps_fail_when_building_the_reranker(monkeypatch):
+    monkeypatch.setattr(cross_encoder_reranker.importlib.util, "find_spec", lambda name: None)
+    with pytest.raises(RuntimeError, match="requirements-rerank.txt"):
+        CrossEncoderReranker("x")
+
+
+def test_cli_rerank_without_deps_is_a_config_error(container, monkeypatch, capsys):
+    from src.interfaces import cli
+
+    monkeypatch.setattr(cross_encoder_reranker.importlib.util, "find_spec", lambda name: None)
+    with pytest.raises(SystemExit) as exit_:
+        cli.main(["hola", "--rerank"], container)
+    assert exit_.value.code == 2
+    assert "requirements-rerank.txt" in capsys.readouterr().err
 
 
 def test_container_wires_extras(container):

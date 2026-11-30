@@ -9,15 +9,28 @@ español). Corre en la CPU y se descarga de Hugging Face la primera vez (unos 47
 las dependencias opcionales de requirements-rerank.txt.
 """
 
+import importlib.util
 from dataclasses import replace
 
 from src.domain.models import ScoredChunk
 
 DEFAULT_MODEL = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+MISSING_DEPS = "El re-ranking necesita dependencias opcionales: uv pip install -r requirements-rerank.txt"
+
+
+def deps_installed() -> bool:
+    try:
+        return importlib.util.find_spec("sentence_transformers") is not None
+    except ValueError:  # el módulo ya está cargado sin __spec__: está disponible
+        return True
 
 
 class CrossEncoderReranker:
     def __init__(self, model: str = DEFAULT_MODEL):
+        # Se verifica al armar el reranker, así la CLI lo informa como error de configuración y no
+        # como un traceback en medio de la consulta.
+        if not deps_installed():
+            raise RuntimeError(MISSING_DEPS)
         self.model = model
         self._encoder = None  # se carga recién al primer uso: importar torch tarda varios segundos
 
@@ -26,9 +39,7 @@ class CrossEncoderReranker:
             try:
                 from sentence_transformers import CrossEncoder
             except ImportError as error:
-                raise RuntimeError(
-                    "El re-ranking necesita dependencias opcionales: uv pip install -r requirements-rerank.txt"
-                ) from error
+                raise RuntimeError(MISSING_DEPS) from error
             self._encoder = CrossEncoder(self.model)
         return self._encoder
 

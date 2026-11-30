@@ -6,7 +6,7 @@ Proyecto Integrador del Módulo 2 — AI Engineering (Henry). Es un sistema RAG:
 
 | Recall@4 (estrategia elegida) | Groundedness | Rechazo correcto fuera de alcance | Costo por consulta | Tests |
 |---|---|---|---|---|
-| 96,8 % (100 % con multi-query) | 98,9 % (juez: Claude Haiku) | 5/5 | ~$0,0002 | 141, sin APIs |
+| 96,8 % (100 % con multi-query) | 98,9 % (juez: Claude Haiku) | 5/5 | ~$0,0002 | 143, sin APIs |
 
 ## Cómo funciona
 
@@ -107,7 +107,7 @@ Guarda el detalle en [`evals/results/`](evals/results/).
 python -m pytest --cov
 ```
 
-141 tests en unos 3 segundos, con 86 % de cobertura de `src/`, `ingest/` y `evals/`. `tests/test_architecture.py` verifica la regla de dependencias de las capas (ver "Arquitectura"). No llaman a ninguna API: usan un LLM falso, embeddings falsos de bolsa de palabras y un Chroma real en una carpeta temporal. No tocan `data/chroma/` ni `data/metrics.jsonl`.
+143 tests en unos 3 segundos, con 86 % de cobertura de `src/`, `ingest/` y `evals/`. `tests/test_architecture.py` verifica la regla de dependencias de las capas (ver "Arquitectura"). No llaman a ninguna API: usan un LLM falso, embeddings falsos de bolsa de palabras y un Chroma real en una carpeta temporal. No tocan `data/chroma/` ni `data/metrics.jsonl`.
 
 ## Corpus
 
@@ -379,7 +379,7 @@ evals/questions.py           preguntas con su evidencia
 evals/label.py               genera dataset.jsonl con los chunks esperados por estrategia
 evals/runner.py              métricas de retrieval y generación
 evals/results/               resultados de cada corrida
-tests/                       141 tests de pytest, sin APIs
+tests/                       143 tests de pytest, sin APIs
 docs/ai-usage.md             cómo se usó IA en el desarrollo
 ```
 

@@ -3,13 +3,16 @@
 import pytest
 
 from ingest.chunking import (
+    REGISTRY,
+    FixedSizeStrategy,
     build_chunks,
     chunk_by_fixed_size,
     chunk_by_headings,
-    load_corpus,
+    get_strategy,
     sections,
     word_boundary,
 )
+from src.infrastructure.corpus_files import load_corpus
 
 DOC = "# Manual\n\n## Uno\nPrimera regla del manual.\n\n## Dos\nSegunda regla, un poco más larga que la primera."
 
@@ -78,3 +81,13 @@ def test_long_url_does_not_creep_char_by_char():
     chunks = chunk_by_fixed_size("doc.md", text, size=400, overlap=100)
     assert len(chunks) <= 6
     assert "fin" in " ".join(c.content for c in chunks)  # no se pierde texto
+
+
+def test_strategies_are_registered_by_name():
+    assert set(REGISTRY) == {"headings", "fixed"}
+    assert get_strategy("fixed").split("doc.md", DOC)[0].strategy == "fixed"
+
+
+def test_fixed_strategy_parameters():
+    small = FixedSizeStrategy(size=40, overlap=10)
+    assert len(small.split("doc.md", DOC)) > len(get_strategy("fixed").split("doc.md", DOC))

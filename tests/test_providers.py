@@ -15,12 +15,13 @@ from google.genai import errors as genai_errors
 from google.genai import types as genai_types
 from openai.types.responses import Response
 
-from src.config import load_settings
-from src.providers.anthropic_provider import AnthropicProvider
-from src.providers.base import LLMError, LLMProvider, LLMRefusal
-from src.providers.factory import build_provider
-from src.providers.gemini_provider import GeminiProvider
-from src.providers.openai_provider import OpenAIProvider
+from src.infrastructure.config import load_settings
+from src.infrastructure.llm.anthropic_provider import AnthropicProvider
+from src.domain.errors import LLMError, LLMRefusal
+from src.domain.ports import LLMProvider
+from src.infrastructure.llm.factory import build_provider
+from src.infrastructure.llm.gemini_provider import GeminiProvider
+from src.infrastructure.llm.openai_provider import OpenAIProvider
 
 REQUEST = httpx.Request("POST", "https://api.example.com")
 
@@ -272,7 +273,7 @@ def test_gemini_network_error(gemini_provider):
 
 
 def test_describe_status_other_4xx():
-    from src.providers.base import describe_status
+    from src.domain.errors import describe_status
 
     assert describe_status(400) == "La API rechazó la petición"
     assert "servicio" in describe_status(503)

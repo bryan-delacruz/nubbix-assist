@@ -1,22 +1,12 @@
-"""Carga de prompts versionados en prompts/*.yaml."""
+"""Adaptador de prompts: carga los prompts versionados de prompts/*.yaml (puerto PromptRepository)."""
 
 from pathlib import Path
 
 import yaml
-from pydantic import BaseModel, ConfigDict
 
-PROMPTS_DIR = Path(__file__).resolve().parent.parent / "prompts"
+from src.domain.models import Prompt
 
-
-class Prompt(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    version: str
-    description: str
-    max_tokens: int
-    system: str
-    user: str
-    refusal: str | None = None
+PROMPTS_DIR = Path(__file__).resolve().parents[2] / "prompts"
 
 
 def load_prompt(name: str, prompts_dir: Path | None = None) -> Prompt:
@@ -30,3 +20,11 @@ def load_prompt(name: str, prompts_dir: Path | None = None) -> Prompt:
     if prompt.refusal:  # la frase de rechazo se escribe una sola vez, en el campo refusal
         prompt = prompt.model_copy(update={"system": prompt.system.replace("{refusal}", prompt.refusal)})
     return prompt
+
+
+class YamlPromptRepository:
+    def __init__(self, prompts_dir: Path | None = None):
+        self.prompts_dir = prompts_dir
+
+    def load(self, name: str) -> Prompt:
+        return load_prompt(name, self.prompts_dir)

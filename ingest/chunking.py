@@ -10,15 +10,18 @@
 Uso (para leer los chunks antes de indexar):
     python -m ingest.chunking --strategy headings
     python -m ingest.chunking --strategy fixed
+
+Cada estrategia es una clase que cumple el puerto ChunkingStrategy (src/domain/ports.py) y se
+registra en REGISTRY: sumar una tercera estrategia es agregar una clase, sin tocar la ingesta,
+el retriever ni los evals (principio abierto/cerrado).
 """
 
 import argparse
 import re
 from dataclasses import dataclass
-from pathlib import Path
 
-CORPUS_DIR = Path(__file__).resolve().parent.parent / "data" / "corpus"
-STRATEGIES = ("headings", "fixed")
+from src.domain.models import Chunk
+from src.infrastructure.corpus_files import load_corpus
 
 # Tamaño de cada ventana de la estrategia fixed. Una sección del corpus ocupa entre 300 y 650
 # caracteres: con 400, la mayoría de las secciones queda partida en 2 ventanas, que es lo que
@@ -28,23 +31,6 @@ CHUNK_SIZE = 400
 CHUNK_OVERLAP = 100
 
 SECTION = re.compile(r"^## (.+)$", re.MULTILINE)
-
-
-@dataclass(frozen=True)
-class Chunk:
-    chunk_id: str  # "<documento>_<n>", por ejemplo "hr_policies.md_0"
-    source: str  # documento de origen
-    section: str  # sección donde empieza el chunk
-    strategy: str
-    content: str  # texto que se indexa y que ve el LLM
-
-
-def load_corpus(corpus_dir: Path = CORPUS_DIR) -> dict[str, str]:
-    """Devuelve {nombre del archivo: texto}, en orden alfabético para que los IDs sean estables."""
-    files = sorted(corpus_dir.glob("*.md"))
-    if not files:
-        raise FileNotFoundError(f"No hay documentos .md en {corpus_dir}")
-    return {path.name: path.read_text(encoding="utf-8").strip() for path in files}
 
 
 def document_title(text: str) -> str:
@@ -124,12 +110,38 @@ def chunk_by_fixed_size(source: str, text: str, size: int = CHUNK_SIZE, overlap:
     return chunks
 
 
+@dataclass(frozen=True)
+class HeadingsStrategy:
+    name: str = "headings"
+
+    def split(self, source: str, text: str) -> list[Chunk]:
+        return chunk_by_headings(source, text)
+
+
+@dataclass(frozen=True)
+class FixedSizeStrategy:
+    size: int = CHUNK_SIZE
+    overlap: int = CHUNK_OVERLAP
+    name: str = "fixed"
+
+    def split(self, source: str, text: str) -> list[Chunk]:
+        return chunk_by_fixed_size(source, text, self.size, self.overlap)
+
+
+REGISTRY = {strategy.name: strategy for strategy in (HeadingsStrategy(), FixedSizeStrategy())}
+STRATEGIES = tuple(REGISTRY)
+
+
+def get_strategy(name: str):
+    if name not in REGISTRY:
+        raise ValueError(f"Estrategia desconocida: {name}. Opciones: {', '.join(STRATEGIES)}")
+    return REGISTRY[name]
+
+
 def build_chunks(strategy: str, corpus: dict[str, str] | None = None) -> list[Chunk]:
-    if strategy not in STRATEGIES:
-        raise ValueError(f"Estrategia desconocida: {strategy}. Opciones: {', '.join(STRATEGIES)}")
+    splitter = get_strategy(strategy)
     corpus = corpus if corpus is not None else load_corpus()
-    splitter = chunk_by_headings if strategy == "headings" else chunk_by_fixed_size
-    return [chunk for source, text in corpus.items() for chunk in splitter(source, text)]
+    return [chunk for source, text in corpus.items() for chunk in splitter.split(source, text)]
 
 
 def main() -> None:

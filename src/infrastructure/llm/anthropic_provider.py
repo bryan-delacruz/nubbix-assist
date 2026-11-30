@@ -2,7 +2,9 @@
 
 import anthropic
 
-from src.providers.base import LLMError, LLMProvider, LLMRefusal, LLMResponse, describe_status
+from src.domain.errors import LLMError, LLMRefusal, describe_status
+from src.domain.models import LLMResponse
+from src.domain.ports import LLMProvider
 
 # URL fija de la API oficial. Se pasa explícita para que una variable ANTHROPIC_BASE_URL
 # definida en la terminal (por ejemplo, por otras herramientas) no desvíe las llamadas.
@@ -53,7 +55,7 @@ class AnthropicProvider(LLMProvider):
 
 
 if __name__ == "__main__":
-    from src.config import load_settings
+    from src.infrastructure.config import load_settings
 
     settings = load_settings()
     provider = AnthropicProvider(api_key=settings.anthropic_api_key, model=settings.anthropic_model)

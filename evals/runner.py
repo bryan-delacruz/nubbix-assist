@@ -35,14 +35,15 @@ from pydantic import BaseModel, ValidationError
 from typing import Literal
 
 from ingest.chunking import STRATEGIES
-from src.assistant import ask, build_context, extract_json
-from src.config import SUPPORTED_PROVIDERS, load_settings
-from src.embeddings import Embedder
-from src.pricing import estimate_cost
-from src.prompts import Prompt, load_prompt
-from src.providers.base import LLMError, LLMProvider
-from src.providers.factory import build_provider
-from src.retriever import DEFAULT_TOP_K, MODES, Retriever
+from src.application.answer_question import AnswerQuestion
+from src.application.retrieval import DEFAULT_TOP_K, HybridRetriever
+from src.domain.errors import LLMError
+from src.domain.models import Prompt
+from src.domain.ports import LLMProvider
+from src.domain.rules import build_context, extract_json
+from src.infrastructure.config import SUPPORTED_PROVIDERS
+from src.infrastructure.pricing import estimate_cost
+from src.interfaces.container import Container
 
 EVALS_DIR = Path(__file__).resolve().parent
 DATASET_PATH = EVALS_DIR / "dataset.jsonl"
@@ -106,7 +107,7 @@ def summarize_retrieval(rows: list[dict]) -> dict:
     return {**metrics(rows), "by_type": {name: metrics(items) for name, items in sorted(by_type.items())}}
 
 
-def run_retrieval(retriever: Retriever, cases: list[dict], top_k: int) -> dict:
+def run_retrieval(retriever: HybridRetriever, cases: list[dict], top_k: int) -> dict:
     answerable = [case for case in cases if not case["out_of_scope"]]
     variants = [("vector", "vector", 1.0), ("lexical", "lexical", 1.0)] + [
         (f"hybrid_w{weight:g}", "hybrid", weight) for weight in LEXICAL_WEIGHTS
@@ -145,12 +146,14 @@ def judge(case: dict, answer: str, cited: list, provider: LLMProvider, prompt: P
     return {"verdict": None, "unsupported_claims": [], "reason": f"Respuesta del juez inválida: {text[:200]}", "judge_error": True}, tokens_in, tokens_out
 
 
-def run_generation(retriever, cases, provider, answer_prompt, judge_provider, judge_prompt, top_k, delay) -> dict:
+def run_generation(answer: AnswerQuestion, cases: list[dict], judge_provider: LLMProvider, judge_prompt: Prompt, top_k: int, delay: float) -> dict:
+    """Responde cada pregunta con el caso de uso (sin registrar métricas) y juzga su groundedness."""
+    retriever, provider = answer.retriever, answer.llm
     rows, costs = [], []
     for number, case in enumerate(cases, start=1):
         if number > 1 and delay:
             time.sleep(delay)
-        result = ask(case["question"], retriever, provider, answer_prompt, mode="hybrid", top_k=top_k, metrics_path=None)
+        result = answer(case["question"], mode="hybrid", top_k=top_k)
         cited = [item for item in result.retrieved if item.chunk.chunk_id in {ref.chunk_id for ref in result.response.chunks_related}]
         expected = set(case["expected_chunks"][retriever.strategy])
         row = {
@@ -245,7 +248,7 @@ def positive_int(value: str) -> int:
     return number
 
 
-def parse_args(default_provider: str) -> argparse.Namespace:
+def parse_args(default_provider: str, argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Evals de retrieval y generación por estrategia de chunking.")
     parser.add_argument("--strategy", choices=[*STRATEGIES, "all"], default="all")
     parser.add_argument("--top-k", type=positive_int, default=DEFAULT_TOP_K)
@@ -253,52 +256,55 @@ def parse_args(default_provider: str) -> argparse.Namespace:
     parser.add_argument("--provider", choices=SUPPORTED_PROVIDERS, default=default_provider, help="LLM que responde")
     parser.add_argument("--judge-provider", choices=SUPPORTED_PROVIDERS, default=default_provider, help="LLM juez de groundedness")
     parser.add_argument("--delay", type=float, default=0.0, help="Segundos entre preguntas (capa gratuita de Gemini)")
-    return parser.parse_args()
+    return parser.parse_args(argv)
 
 
-def main() -> None:
-    settings = load_settings()
-    args = parse_args(settings.default_provider)
+def main(argv: list[str] | None = None, container: Container | None = None) -> None:
+    container = container or Container()
+    args = parse_args(container.settings.default_provider, argv)
     cases = load_dataset()
-    embedder = Embedder(settings.openai_api_key, settings.embedding_model)
     strategies = STRATEGIES if args.strategy == "all" else (args.strategy,)
-    retrievers = {strategy: Retriever(strategy, embedder) for strategy in strategies}
+    retrievers = {strategy: container.retriever(strategy) for strategy in strategies}
 
     retrieval = {strategy: run_retrieval(retriever, cases, args.top_k) for strategy, retriever in retrievers.items()}
     print_retrieval(retrieval, args.top_k)
 
     generation = {}
+    provider = judge_provider = None
     if not args.retrieval_only:
-        provider = build_provider(args.provider, settings)
-        judge_provider = build_provider(args.judge_provider, settings)
-        answer_prompt, judge_prompt = load_prompt("answer"), load_prompt("judge")
+        provider = container.llm(args.provider)
+        judge_provider = container.llm(args.judge_provider)
+        answer_prompt, judge_prompt = container.prompts.load("answer"), container.prompts.load("judge")
         print("\nGenerando respuestas y juzgando groundedness...", file=sys.stderr)
         for strategy, retriever in retrievers.items():
-            generation[strategy] = run_generation(retriever, cases, provider, answer_prompt, judge_provider, judge_prompt, args.top_k, args.delay)
+            answer = AnswerQuestion(retriever, provider, answer_prompt)  # sin métricas: los evals no son tráfico real
+            generation[strategy] = run_generation(answer, cases, judge_provider, judge_prompt, args.top_k, args.delay)
         print_generation(generation)
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     meta = {
         "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "top_k": args.top_k,
-        "embedding_model": embedder.model,
+        "embedding_model": container.embedder().model,
         "dataset_size": len(cases),
     }
     if generation:
         meta.update({
-            "provider": args.provider, "model": build_provider(args.provider, settings).model,
-            "judge_provider": args.judge_provider, "judge_model": build_provider(args.judge_provider, settings).model,
-            "answer_prompt": load_prompt("answer").version, "judge_prompt": load_prompt("judge").version,
+            "provider": args.provider, "model": provider.model,
+            "judge_provider": args.judge_provider, "judge_model": judge_provider.model,
+            "answer_prompt": container.prompts.load("answer").version, "judge_prompt": container.prompts.load("judge").version,
         })
+    # Una corrida solo de retrieval guarda en archivos aparte para no borrar los resultados de generación.
+    suffix = "_retrieval" if args.retrieval_only else ""
     for strategy in strategies:
         detail = {**meta, "strategy": strategy, "retrieval": retrieval[strategy], "generation": generation.get(strategy)}
-        (RESULTS_DIR / f"{strategy}.json").write_text(json.dumps(detail, ensure_ascii=False, indent=2), encoding="utf-8")
+        (RESULTS_DIR / f"{strategy}{suffix}.json").write_text(json.dumps(detail, ensure_ascii=False, indent=2), encoding="utf-8")
     summary = {
         **meta,
         "retrieval": {s: {m: d["summary"] for m, d in modes.items()} for s, modes in retrieval.items()},
         "generation": {s: d["summary"] for s, d in generation.items()},
     }
-    summary_path = RESULTS_DIR / ("summary.json" if args.strategy == "all" else f"summary_{args.strategy}.json")
+    summary_path = RESULTS_DIR / (f"summary{suffix}.json" if args.strategy == "all" else f"summary_{args.strategy}{suffix}.json")
     summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\nDetalle guardado en evals/results/")
 

@@ -27,3 +27,6 @@ corpus-*.zip
 # Material local del curso (no se publica): consigna transcrita y corpus descomprimido
 consigna/
 /corpus/
+
+# Corridas solo de retrieval (python -m evals.runner --retrieval-only)
+evals/results/*_retrieval.json

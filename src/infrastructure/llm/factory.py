@@ -1,10 +1,10 @@
 """Crea el proveedor de LLM pedido, a partir de su nombre y la configuración."""
 
-from src.config import Settings
-from src.providers.anthropic_provider import AnthropicProvider
-from src.providers.base import LLMProvider
-from src.providers.gemini_provider import GeminiProvider
-from src.providers.openai_provider import OpenAIProvider
+from src.domain.ports import LLMProvider
+from src.infrastructure.config import Settings
+from src.infrastructure.llm.anthropic_provider import AnthropicProvider
+from src.infrastructure.llm.gemini_provider import GeminiProvider
+from src.infrastructure.llm.openai_provider import OpenAIProvider
 
 
 def build_provider(name: str, settings: Settings) -> LLMProvider:

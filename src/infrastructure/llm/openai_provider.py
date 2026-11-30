@@ -2,7 +2,9 @@
 
 import openai
 
-from src.providers.base import LLMError, LLMProvider, LLMRefusal, LLMResponse, describe_status
+from src.domain.errors import LLMError, LLMRefusal, describe_status
+from src.domain.models import LLMResponse
+from src.domain.ports import LLMProvider
 
 # URL fija de la API oficial. Se pasa explícita para que una variable OPENAI_BASE_URL
 # definida en la terminal no desvíe las llamadas (igual que en el proveedor Anthropic).
@@ -84,7 +86,7 @@ class OpenAIProvider(LLMProvider):
 
 
 if __name__ == "__main__":
-    from src.config import load_settings
+    from src.infrastructure.config import load_settings
 
     settings = load_settings()
     provider = OpenAIProvider(

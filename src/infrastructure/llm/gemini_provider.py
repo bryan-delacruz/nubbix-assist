@@ -3,7 +3,9 @@
 from google import genai
 from google.genai import errors, types
 
-from src.providers.base import LLMError, LLMProvider, LLMRefusal, LLMResponse, describe_status
+from src.domain.errors import LLMError, LLMRefusal, describe_status
+from src.domain.models import LLMResponse
+from src.domain.ports import LLMProvider
 
 TIMEOUT_MS = 30_000  # Gemini mide el timeout en milisegundos
 RETRY_ATTEMPTS = 3  # incluye la llamada inicial; reintenta 408, 429 y 5xx con espera creciente
@@ -71,7 +73,7 @@ class GeminiProvider(LLMProvider):
 
 
 if __name__ == "__main__":
-    from src.config import load_settings
+    from src.infrastructure.config import load_settings
 
     settings = load_settings()
     provider = GeminiProvider(api_key=settings.gemini_api_key, model=settings.gemini_model)

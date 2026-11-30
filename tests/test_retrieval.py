@@ -1,9 +1,14 @@
-"""Índice, búsqueda vectorial, léxica e híbrida, con embeddings falsos y Chroma en tmp_path."""
+"""Adaptadores de índice (Chroma, BM25), reglas de fusión y el retriever híbrido."""
 
 import pytest
 
-from src import vector_store
-from src.retriever import Retriever, reciprocal_rank_fusion, tokenize
+from ingest.chunking import build_chunks
+from src.application.retrieval import HybridRetriever
+from src.domain.errors import IndexMismatchError, IndexNotFoundError
+from src.domain.rules import reciprocal_rank_fusion
+from src.infrastructure import chroma_index
+from src.infrastructure.bm25_index import BM25Index, tokenize
+from src.infrastructure.chroma_index import ChromaIndex
 
 
 def test_tokenize_keeps_exact_terms():
@@ -27,35 +32,41 @@ def test_rrf_weights():
 
 
 def test_index_has_metadata(index):
-    collection = vector_store.open_collection("fixed")
+    collection = ChromaIndex("fixed", index).collection
     assert collection.count() >= 20
     assert collection.metadata["hnsw:space"] == "cosine"
-    chunk = vector_store.all_chunks(collection)[0]
+    chunk = ChromaIndex("fixed", index).chunks()[0]
     assert chunk.strategy == "fixed" and chunk.source.endswith(".md")
 
 
 def test_rebuild_replaces_collection(index, embedder):
-    from ingest.chunking import build_chunks
-
     chunks = build_chunks("headings")[:3]
-    assert vector_store.rebuild_collection(chunks, embedder.embed([c.content for c in chunks]).vectors, embedder.model) == 3
+    assert ChromaIndex("headings", index).rebuild(chunks, embedder.embed([c.content for c in chunks]).vectors, embedder.model) == 3
 
 
-def test_rebuild_without_chunks():
+def test_rebuild_without_chunks(tmp_path):
     with pytest.raises(ValueError):
-        vector_store.rebuild_collection([], [], "m")
+        ChromaIndex("headings", tmp_path).rebuild([], [], "m")
 
 
-def test_missing_index_is_clear_error(tmp_path, monkeypatch, embedder):
-    monkeypatch.setattr(vector_store, "CHROMA_DIR", tmp_path / "vacío")
-    with pytest.raises(RuntimeError, match="python -m ingest.ingest"):
-        Retriever("headings", embedder)
+def test_missing_index_is_clear_error(tmp_path):
+    with pytest.raises(IndexNotFoundError, match="python -m ingest.ingest"):
+        ChromaIndex("headings", tmp_path / "vacío").chunks()
 
 
-def test_embedding_model_mismatch(index, embedder):
+def test_other_chroma_errors_are_not_hidden(monkeypatch, tmp_path):
+    def broken(*args, **kwargs):
+        raise OSError("disco bloqueado")
+
+    monkeypatch.setattr(chroma_index.chromadb, "PersistentClient", broken)
+    with pytest.raises(OSError, match="disco bloqueado"):
+        ChromaIndex("headings", tmp_path)
+
+
+def test_embedding_model_mismatch(container, embedder):
     embedder.model = "otro-modelo"
-    with pytest.raises(RuntimeError, match="se creó con fake-embedding"):
-        Retriever("headings", embedder)
+    with pytest.raises(IndexMismatchError, match="se creó con fake-embedding"):
+        container.retriever("headings")
 
 
 @pytest.mark.parametrize("mode", ["vector", "lexical", "hybrid"])
@@ -91,10 +102,16 @@ def test_top_k_must_be_positive(retriever, top_k):
         retriever.search("vacaciones", top_k=top_k)
 
 
-def test_other_chroma_errors_are_not_hidden(index, monkeypatch):
-    def broken(*args, **kwargs):
-        raise OSError("disco bloqueado")
+def test_retriever_works_with_any_adapter(embedder):
+    """El retriever solo conoce los puertos: funciona con un índice en memoria, sin Chroma."""
+    chunks = build_chunks("headings")
 
-    monkeypatch.setattr(vector_store.chromadb, "PersistentClient", broken)
-    with pytest.raises(OSError, match="disco bloqueado"):
-        vector_store.open_collection("headings")
+    class MemoryIndex:
+        embedding_model = embedder.model
+
+        def similar(self, vector, limit):
+            scored = [(c.chunk_id, sum(a * b for a, b in zip(vector, embedder.vector(c.content)))) for c in chunks]
+            return sorted(scored, key=lambda pair: pair[1], reverse=True)[:limit]
+
+    retriever = HybridRetriever("headings", embedder, MemoryIndex(), BM25Index(chunks), chunks)
+    assert retriever.search("ExpenseHub", mode="hybrid", top_k=2)

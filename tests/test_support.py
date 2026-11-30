@@ -10,13 +10,14 @@ import openai
 import pytest
 
 from ingest import ingest as ingest_module
-from src import main as main_module
-from src.config import load_settings, mask
-from src.embeddings import Embedder
-from src.metrics import build_record, log_request
-from src.pricing import PRICES, estimate_cost
-from src.prompts import load_prompt
-from src.providers.base import LLMError
+from src.domain.errors import LLMError
+from src.infrastructure.config import load_settings, mask
+from src.infrastructure.jsonl_metrics import JsonlMetricsRecorder, build_record, log_request
+from src.infrastructure.openai_embedder import OpenAIEmbedder
+from src.infrastructure.pricing import PRICES, estimate_cost
+from src.infrastructure.yaml_prompts import YamlPromptRepository, load_prompt
+from src.interfaces import cli
+from src.interfaces.container import Container
 from tests.conftest import FakeProvider, answer_json
 
 REQUEST = httpx.Request("POST", "https://api.example.com")
@@ -46,7 +47,7 @@ def test_unknown_prompt(name):
 def test_settings_defaults(monkeypatch):
     for name in ["LLM_PROVIDER", "EMBEDDING_MODEL", "OPENAI_MODEL"]:
         monkeypatch.delenv(name, raising=False)
-    monkeypatch.setattr("src.config.load_dotenv", lambda: None)
+    monkeypatch.setattr("src.infrastructure.config.load_dotenv", lambda: None)
     settings = load_settings()
     assert settings.default_provider == "openai"
     assert settings.embedding_model == "text-embedding-3-small"
@@ -68,25 +69,32 @@ def test_embedding_price():
     assert estimate_cost("modelo-x", 1, 1) is None
 
 
+ENTRY = {
+    "strategy": "headings", "mode": "hybrid", "top_k": 4, "provider": "openai", "model": "gpt-6-luna",
+    "embedding_model": "text-embedding-3-small", "prompt_version": "answer-v1", "status": "ok", "attempts": 1,
+    "cited_chunks": 2, "input_tokens": 1000, "output_tokens": 100, "embedding_tokens": 1_000, "latency_s": 1.23456,
+}
+
+
 def test_metrics_record(tmp_path):
-    record = build_record(
-        strategy="headings", mode="hybrid", top_k=4, provider="openai", model="gpt-6-luna",
-        embedding_model="text-embedding-3-small", prompt_version="answer-v1", status="ok", attempts=1,
-        cited_chunks=2, input_tokens=1000, output_tokens=100, embedding_tokens=1_000, latency_s=1.23456,
-    )
+    record = build_record(ENTRY)
     assert record["cost_usd"] == pytest.approx((1000 * 0.10 + 100 * 0.50 + 1000 * 0.02) / 1_000_000)
     assert record["latency_s"] == 1.235
     path = tmp_path / "m" / "metrics.jsonl"
     log_request(record, path)
-    log_request(record, path)
+    JsonlMetricsRecorder(path).record(ENTRY)
     assert len(path.read_text().splitlines()) == 2
+
+
+def test_prompt_repository():
+    assert YamlPromptRepository().load("judge").version == "judge-v1"
 
 
 # --- Embeddings con el SDK simulado ---
 
 @pytest.fixture
 def real_embedder():
-    embedder = Embedder(api_key="test-key", model="text-embedding-3-small")
+    embedder = OpenAIEmbedder(api_key="test-key", model="text-embedding-3-small")
     embedder.client = MagicMock()
     return embedder
 
@@ -101,7 +109,7 @@ def test_embedder_keeps_order_and_counts_tokens(real_embedder):
 
 
 def test_embedder_batches(real_embedder, monkeypatch):
-    monkeypatch.setattr("src.embeddings.BATCH_SIZE", 2)
+    monkeypatch.setattr("src.infrastructure.openai_embedder.BATCH_SIZE", 2)
     real_embedder.client.embeddings.create.side_effect = lambda model, input: SimpleNamespace(
         data=[SimpleNamespace(index=i, embedding=[1.0]) for i in range(len(input))], usage=None
     )
@@ -124,55 +132,71 @@ def test_embedder_errors(real_embedder, error, message):
 
 def test_embedder_needs_key():
     with pytest.raises(ValueError, match="OPENAI_API_KEY"):
-        Embedder(api_key=None, model="x")
+        OpenAIEmbedder(api_key=None, model="x")
 
 
-# --- Ingesta y CLI, con embeddings falsos ---
+# --- Ingesta y CLI, con embeddings falsos y la composition root real ---
 
-def test_ingest_builds_index(index, embedder):
-    report = ingest_module.ingest("fixed", embedder)
-    assert report["chunks"] >= 20 and report["dimensions"] == 512
-    assert report["cost_usd"] is None  # modelo falso, sin precio
+def test_ingest_cli_builds_index(container, capsys):
+    ingest_module.main(["--strategy", "fixed"], container)
+    out = capsys.readouterr().out
+    assert "fixed: 27 chunks indexados" in out and "512 dimensiones" in out
+    assert "costo desconocido" in out  # modelo falso, sin precio
 
 
-def run_cli(monkeypatch, capsys, embedder, provider, *args):
-    monkeypatch.setattr(main_module, "Embedder", lambda key, model: embedder)
-    monkeypatch.setattr(main_module, "build_provider", lambda name, settings: provider)
-    monkeypatch.setattr("src.assistant.METRICS_PATH", None)
-    monkeypatch.setattr(sys, "argv", ["main", *args])
+def test_ingest_use_case_rejects_empty_corpus(container):
+    from ingest.chunking import get_strategy
+
+    with pytest.raises(ValueError, match="ningún chunk"):
+        container.ingest_corpus("headings")({}, get_strategy("headings"))
+
+
+def run_cli(monkeypatch, capsys, container, provider, *args):
+    monkeypatch.setattr(container, "llm", lambda name=None: provider)
+    monkeypatch.setattr(container, "metrics", lambda: None)  # sin escribir en data/metrics.jsonl
     code = 0
     try:
-        main_module.main()
+        cli.main(list(args), container)
     except SystemExit as exit_:
         code = exit_.code
     return code, capsys.readouterr()
 
 
-def test_cli_prints_contract(index, embedder, monkeypatch, capsys):
+def test_cli_prints_contract(container, monkeypatch, capsys):
     provider = FakeProvider(answer_json("15 días [hr_policies.md_0]", ["hr_policies.md_0"]))
-    code, out = run_cli(monkeypatch, capsys, embedder, provider, "¿vacaciones?")
+    code, out = run_cli(monkeypatch, capsys, container, provider, "¿vacaciones?")
     assert code == 0
     assert set(json.loads(out.out)) == {"user_question", "system_answer", "chunks_related"}
 
 
-def test_cli_failure_exits_1(index, embedder, monkeypatch, capsys):
-    code, out = run_cli(monkeypatch, capsys, embedder, FakeProvider("x", "y"), "¿vacaciones?")
+def test_cli_failure_exits_1(container, monkeypatch, capsys):
+    code, out = run_cli(monkeypatch, capsys, container, FakeProvider("x", "y"), "¿vacaciones?")
     assert code == 1 and "invalid_response" in out.err
 
 
-def test_cli_warns_dropped_citation(index, embedder, monkeypatch, capsys):
+def test_cli_warns_dropped_citation(container, monkeypatch, capsys):
     provider = FakeProvider(answer_json("x [it_manual.md_99]", ["it_manual.md_99"]))
-    _, out = run_cli(monkeypatch, capsys, embedder, provider, "¿vacaciones?")
+    _, out = run_cli(monkeypatch, capsys, container, provider, "¿vacaciones?")
     assert "se descartaron citas" in out.err
 
 
-def test_cli_without_index_exits_2(tmp_path, embedder, monkeypatch, capsys):
-    monkeypatch.setattr("src.vector_store.CHROMA_DIR", tmp_path / "vacío")
-    code, out = run_cli(monkeypatch, capsys, embedder, FakeProvider(), "hola")
+def test_cli_without_index_exits_2(container, tmp_path, monkeypatch, capsys):
+    container.index_dir = tmp_path / "vacío"
+    code, out = run_cli(monkeypatch, capsys, container, FakeProvider(), "hola")
     assert code == 2 and "ingest" in out.err
 
 
 @pytest.mark.parametrize("value", ["0", "-3"])
-def test_cli_rejects_non_positive_top_k(index, embedder, monkeypatch, capsys, value):
-    code, out = run_cli(monkeypatch, capsys, embedder, FakeProvider(), "hola", "--top-k", value)
+def test_cli_rejects_non_positive_top_k(container, monkeypatch, capsys, value):
+    code, out = run_cli(monkeypatch, capsys, container, FakeProvider(), "hola", "--top-k", value)
     assert code == 2 and "mayor o igual a 1" in out.err
+
+
+def test_container_builds_real_adapters(monkeypatch):
+    monkeypatch.setattr("src.infrastructure.config.load_dotenv", lambda: None)
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    container = Container(settings=load_settings())
+    assert isinstance(container.embedder(), OpenAIEmbedder)
+    assert container.embedder() is container.embedder()  # se crea una sola vez
+    assert container.llm("openai").name == "openai"
+    assert isinstance(container.metrics(), JsonlMetricsRecorder)

@@ -6,7 +6,7 @@ Proyecto Integrador del Módulo 2 — AI Engineering (Henry). Es un sistema RAG:
 
 | Recall@4 (estrategia elegida) | Groundedness | Rechazo correcto fuera de alcance | Costo por consulta | Tests |
 |---|---|---|---|---|
-| 98,7 % | 100 % (juez: Claude Haiku) | 5/5, sin rechazos indebidos | ~$0,0002 | 120, sin APIs |
+| 98,7 % | 98,7 % (juez: Claude Haiku) | 5/5, sin rechazos indebidos | ~$0,0002 | 130, sin APIs |
 
 ## Cómo funciona
 
@@ -94,7 +94,7 @@ python -m src.main "¿Cuántos días me corresponden por casamiento?"
 **3. Evaluar:**
 
 ```bash
-python -m evals.runner --retrieval-only                 # solo retrieval: centavos de embeddings
+python -m evals.runner --retrieval-only                 # solo retrieval: centavos de embeddings (guarda *_retrieval.json)
 python -m evals.runner --judge-provider anthropic       # retrieval + generación (~$0,03)
 ```
 
@@ -106,7 +106,7 @@ Guarda el detalle en [`evals/results/`](evals/results/).
 python -m pytest --cov
 ```
 
-120 tests en unos 3 segundos, con 88 % de cobertura de `src/`, `ingest/` y `evals/` (`src/` al 100 %). No llaman a ninguna API: usan un LLM falso, embeddings falsos de bolsa de palabras y un Chroma real en una carpeta temporal. No tocan `data/chroma/` ni `data/metrics.jsonl`.
+130 tests en unos 3 segundos, con 91 % de cobertura de `src/`, `ingest/` y `evals/`. `tests/test_architecture.py` verifica la regla de dependencias de las capas (ver "Arquitectura"). No llaman a ninguna API: usan un LLM falso, embeddings falsos de bolsa de palabras y un Chroma real en una carpeta temporal. No tocan `data/chroma/` ni `data/metrics.jsonl`.
 
 ## Corpus
 
@@ -164,15 +164,16 @@ Generación con búsqueda híbrida (respuestas de `gpt-6-luna`, juez `claude-hai
 
 | Estrategia | Groundedness | Respuestas 100 % fundadas | Cita un chunk esperado | Rechazo correcto | Rechazo indebido | Costo de la corrida |
 |---|---|---|---|---|---|---|
-| **headings** | **100 %** | **100 %** | **100 %** | 5/5 | 0/39 | $0,0138 |
-| fixed | 94,7 % | 92,1 % | 92,1 % | 5/5 | 1/39 | $0,0135 |
+| **headings** | **98,7 %** | **97,4 %** | **100 %** | 5/5 | 0/39 | $0,0129 |
+| fixed | 96,0 % | 92,1 % | 94,7 % | 5/5 | 1/39 | $0,0134 |
 
 Fuente: [`evals/results/summary.json`](evals/results/summary.json) y el detalle por pregunta en `headings.json` y `fixed.json`.
 
 **Decisión: `headings`.** Gana en lo que más importa para un asistente que cita:
 - **Recall:** 98,7 % contra 96,2 % con búsqueda híbrida. Con `fixed`, una pregunta que necesita 2 secciones (q29, sobre facturas) pierde una de las 2: la ventana que la contiene empieza en otra sección.
 - **MRR:** 0,910 contra 0,865: el chunk correcto llega más arriba.
-- **Generación:** 100 % de respuestas fundadas contra 92,1 %. Los problemas de `fixed` vienen de los cortes: en q22 la ventana citada terminaba justo antes de "canjeable en la plataforma de beneficios" y el modelo usó ese dato sin citar la ventana que lo tenía; en q18 citó la ventana vecina a la que contenía la licencia por fallecimiento. Y hubo un rechazo indebido (q29), por el recall que faltaba.
+- **Generación:** 97,4 % de respuestas 100 % fundadas contra 92,1 %. Los problemas de `fixed` vienen de los cortes: en q22 la ventana citada terminaba justo antes de "canjeable en la plataforma de beneficios" y el modelo usó ese dato sin citar la ventana que lo tenía; en q28 razonó mal sobre el monto ("USD 700 no supera USD 500") con 2 ventanas parciales de la misma sección. Y hubo un rechazo indebido (q29), por el recall que faltaba. En `headings`, la única respuesta `partial` (q26) es una inferencia razonable que el juez marcó con rigor: "un curso de cocina no está relacionado con la función técnica".
+- **Variación entre corridas:** en una corrida anterior con el mismo código de retrieval, `headings` tuvo 100 % de groundedness y `fixed` 94,7 %. La ventaja de `headings` se repite en todas las corridas; el número exacto varía 1 o 2 puntos.
 - **Trade-off:** `fixed` tiene mejor precision (32,0 % contra 28,8 %), pero no porque recupere mejor: el solapamiento repite cada frase en hasta 2 chunks, así que hay más chunks que cuentan como esperados. El techo de precision@4 es 29,5 % para `headings` y 34,6 % para `fixed` (chunks esperados por pregunta ÷ 4): las 2 están cerca de su techo. Por eso precision se lee junto con recall y MRR.
 
 ## Búsqueda híbrida
@@ -251,7 +252,7 @@ Un LLM juez ([`prompts/judge.yaml`](prompts/judge.yaml)) recibe la pregunta, la 
 |---|---|
 | Indexar las 2 estrategias | ~$0,0001 |
 | Una consulta (embedding + respuesta) | ~$0,0001 a $0,0002 |
-| Evals completos (88 respuestas + 77 juicios) | ~$0,027 |
+| Evals completos (88 respuestas + 77 juicios) | ~$0,026 |
 
 ## Limitaciones
 
@@ -263,25 +264,81 @@ Un LLM juez ([`prompts/judge.yaml`](prompts/judge.yaml)) recibe la pregunta, la 
 - **La consulta no tiene guardrails de seguridad** como el M1 (injection, exfiltración): queda como trabajo futuro.
 - No se implementaron los extra credits (re-ranking, query rewriting, UI).
 
+## Arquitectura
+
+Clean Architecture dentro de la estructura que pide la consigna (`ingest/`, `src/`, `evals/`): las capas viven en `src/` y la regla es que las dependencias apuntan siempre hacia adentro.
+
+```mermaid
+flowchart LR
+    subgraph Externas["Puntos de entrada"]
+        CLI[src/main.py<br/>src/interfaces/cli.py]
+        ING[ingest/ingest.py]
+        EV[evals/runner.py]
+    end
+    CR[src/interfaces/container.py<br/>composition root]
+    subgraph App["src/application"]
+        AQ[AnswerQuestion]
+        HR[HybridRetriever]
+        IC[IngestCorpus]
+    end
+    subgraph Dom["src/domain"]
+        M[models · rules · errors]
+        P[ports]
+    end
+    subgraph Infra["src/infrastructure"]
+        OA[OpenAIEmbedder]
+        CH[ChromaIndex]
+        BM[BM25Index]
+        LLM[llm/ OpenAI · Gemini · Anthropic]
+        Y[YamlPromptRepository]
+        J[JsonlMetricsRecorder]
+    end
+    CLI --> CR
+    ING --> CR
+    EV --> CR
+    CR --> App
+    CR --> Infra
+    App --> Dom
+    Infra -. implementa .-> P
+```
+
+| Capa | Qué contiene | Puede depender de |
+|---|---|---|
+| `src/domain/` | Entidades (`Chunk`, `ScoredChunk`, contrato JSON), reglas puras (RRF, citas, rechazo) y puertos (`Embedder`, `VectorSearch`, `LexicalSearch`, `LLMProvider`, `MetricsRecorder`, ...) | Nada del proyecto. Solo Pydantic para el contrato |
+| `src/application/` | Casos de uso: `IngestCorpus`, `HybridRetriever`, `AnswerQuestion` | `domain` |
+| `src/infrastructure/` | Adaptadores: OpenAI, Chroma, BM25, proveedores LLM, prompts YAML, métricas JSONL, configuración y precios | `domain` |
+| `src/interfaces/` | CLI y `Container`, el único lugar que conoce las clases concretas | Todas |
+| `ingest/`, `evals/` | Puntos de entrada de la ingesta y de los evals. `ingest/chunking.py` contiene las estrategias | `src/` |
+
+**Cómo se aplica SOLID:**
+- **Responsabilidad única:** cada módulo hace una cosa: chunking, embeddings, índice vectorial, índice léxico, fusión, generación, métricas. Es la separación que pide la guía.
+- **Abierto/cerrado:** cada estrategia de chunking es una clase registrada en `REGISTRY`; sumar una tercera no toca la ingesta, el retriever ni los evals. Lo mismo con un proveedor de LLM nuevo.
+- **Sustitución de Liskov:** cualquier adaptador que cumple un puerto funciona igual. Los tests lo usan: corren el retriever con embeddings falsos y con un índice en memoria, sin Chroma.
+- **Segregación de interfaces:** la consulta depende de `VectorSearch` (leer) y la ingesta de `VectorIndexWriter` (escribir), aunque los implemente la misma clase.
+- **Inversión de dependencias:** los casos de uso reciben sus dependencias ya armadas; nunca crean un cliente de OpenAI ni abren Chroma.
+
+La regla de dependencias no depende de la disciplina: [`tests/test_architecture.py`](tests/test_architecture.py) falla si `domain` o `application` importan una capa externa o un SDK.
+
+Se evitó armar un framework, como pide la guía: no hay librerías de inyección de dependencias ni registros genéricos. El `Container` es una clase de unas 40 líneas.
+
 ## Estructura
 
 ```text
-data/corpus/        los 3 documentos provistos, sin modificar
-ingest/chunking.py  las 2 estrategias de chunking
-ingest/ingest.py    corpus -> chunks -> embeddings -> Chroma
-src/embeddings.py   embeddings de OpenAI
-src/vector_store.py colecciones de Chroma
-src/retriever.py    búsqueda vectorial, BM25 y RRF
-src/assistant.py    retrieval -> prompt -> LLM -> JSON con citas
-src/main.py         CLI
-src/providers/      LLM: OpenAI, Gemini y Anthropic (del M1)
-prompts/            answer.yaml (respuesta) y judge.yaml (juez)
-evals/questions.py  preguntas con su evidencia
-evals/label.py      genera dataset.jsonl con los chunks esperados por estrategia
-evals/runner.py     métricas de retrieval y generación
-evals/results/      resultados de cada corrida
-tests/              120 tests de pytest, sin APIs
-docs/ai-usage.md    cómo se usó IA en el desarrollo
+data/corpus/                 los 3 documentos provistos, sin modificar
+ingest/chunking.py           las 2 estrategias de chunking (headings y fixed)
+ingest/ingest.py             comando de ingesta: corpus -> chunks -> embeddings -> Chroma
+src/main.py                  comando de consulta
+src/domain/                  modelos, reglas puras, errores y puertos
+src/application/             casos de uso: ingesta, retrieval híbrido y respuesta con citas
+src/infrastructure/          OpenAI, Chroma, BM25, proveedores LLM, prompts, métricas, config y precios
+src/interfaces/              CLI y composition root
+prompts/                     answer.yaml (respuesta) y judge.yaml (juez)
+evals/questions.py           preguntas con su evidencia
+evals/label.py               genera dataset.jsonl con los chunks esperados por estrategia
+evals/runner.py              métricas de retrieval y generación
+evals/results/               resultados de cada corrida
+tests/                       130 tests de pytest, sin APIs
+docs/ai-usage.md             cómo se usó IA en el desarrollo
 ```
 
 Más detalle sobre el uso de IA en el desarrollo: [docs/ai-usage.md](docs/ai-usage.md).

@@ -12,7 +12,8 @@ import json
 from pathlib import Path
 
 from evals.questions import QUESTIONS
-from ingest.chunking import STRATEGIES, build_chunks, load_corpus
+from ingest.chunking import STRATEGIES, build_chunks
+from src.infrastructure.corpus_files import load_corpus
 
 DATASET_PATH = Path(__file__).resolve().parent / "dataset.jsonl"
 

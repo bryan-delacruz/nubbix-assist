@@ -8,9 +8,9 @@ from evals import runner
 from evals.label import DATASET_PATH, label
 from evals.questions import QUESTIONS
 from evals.runner import judge, run_generation, run_retrieval, score_retrieval, summarize_generation
-from ingest.chunking import Chunk
-from src.prompts import load_prompt
-from src.retriever import ScoredChunk
+from src.application.answer_question import AnswerQuestion
+from src.domain.models import Chunk, ScoredChunk
+from src.infrastructure.yaml_prompts import load_prompt
 from tests.conftest import FakeProvider, answer_json
 
 CASE = {
@@ -104,7 +104,8 @@ def test_run_generation_and_summary(retriever):
     prompt = load_prompt("answer")
     provider = FakeProvider(answer_json("15 días [hr_policies.md_0]", ["hr_policies.md_0"]), answer_json(prompt.refusal, []))
     judge_provider = FakeProvider(json.dumps({"verdict": "grounded", "unsupported_claims": [], "reason": "ok"}))
-    result = run_generation(retriever, [answerable, out_of_scope], provider, prompt, judge_provider, load_prompt("judge"), 4, 0)
+    answer = AnswerQuestion(retriever, provider, prompt)
+    result = run_generation(answer, [answerable, out_of_scope], judge_provider, load_prompt("judge"), 4, 0)
     summary = result["summary"]
     assert summary["groundedness"] == 1.0
     assert summary["correct_refusals"] == 1 and summary["false_refusals"] == 0

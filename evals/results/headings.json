@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-11-30T04:17:34+00:00",
+  "run_at": "2026-11-30T04:35:09+00:00",
   "top_k": 4,
   "embedding_model": "text-embedding-3-small",
   "dataset_size": 44,
@@ -288,8 +288,8 @@
           "retrieved": [
             "it_manual.md_2",
             "it_manual.md_3",
-            "it_manual.md_0",
-            "it_manual.md_1"
+            "it_manual.md_1",
+            "it_manual.md_0"
           ],
           "expected": [
             "it_manual.md_2"
@@ -1733,8 +1733,8 @@
           "retrieved": [
             "it_manual.md_3",
             "it_manual.md_2",
-            "it_manual.md_0",
-            "it_manual.md_1"
+            "it_manual.md_1",
+            "it_manual.md_0"
           ],
           "expected": [
             "it_manual.md_2"
@@ -2472,8 +2472,8 @@
           "retrieved": [
             "it_manual.md_3",
             "it_manual.md_2",
-            "it_manual.md_0",
-            "it_manual.md_1"
+            "it_manual.md_1",
+            "it_manual.md_0"
           ],
           "expected": [
             "it_manual.md_2"
@@ -3211,8 +3211,8 @@
           "retrieved": [
             "it_manual.md_3",
             "it_manual.md_2",
-            "it_manual.md_0",
-            "it_manual.md_1"
+            "it_manual.md_1",
+            "it_manual.md_0"
           ],
           "expected": [
             "it_manual.md_2"
@@ -3678,8 +3678,8 @@
     "summary": {
       "answered": 39,
       "answerable": 39,
-      "groundedness": 1.0,
-      "fully_grounded_rate": 1.0,
+      "groundedness": 0.9872,
+      "fully_grounded_rate": 0.9744,
       "judged": 39,
       "judge_errors": 0,
       "cites_expected_rate": 1.0,
@@ -3687,8 +3687,8 @@
       "out_of_scope": 5,
       "false_refusals": 0,
       "errors": 0,
-      "avg_latency_s": 1.9841,
-      "cost_usd": 0.013781
+      "avg_latency_s": 1.6152,
+      "cost_usd": 0.01293
     },
     "cases": [
       {
@@ -3696,17 +3696,17 @@
         "type": "direct",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Debes ingresar la solicitud de vacaciones en el portal de People con al menos 15 días de anticipación [hr_policies.md_0].",
+        "answer": "Debes ingresarlas en el portal de People con al menos 15 días de anticipación. [hr_policies.md_0]",
         "cited": [
           "hr_policies.md_0"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 2.021,
+        "latency_s": 1.786,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "La respuesta afirma que la solicitud debe ingresarse en el portal de People con al menos 15 días de anticipación, lo cual está dicho explícitamente en el fragmento hr_policies.md_0."
+          "reason": "La respuesta afirma que las solicitudes de vacaciones deben ingresarse en el portal de People con al menos 15 días de anticipación, lo cual está explícitamente dicho en el fragmento hr_policies.md_0."
         }
       },
       {
@@ -3714,17 +3714,17 @@
         "type": "direct",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Debes cargar la rendición de gastos en ExpenseHub antes del día 25 de cada mes. [finance_processes.md_0]",
+        "answer": "Debes cargar las rendiciones en ExpenseHub antes del día 25 de cada mes. [finance_processes.md_0]",
         "cited": [
           "finance_processes.md_0"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.51,
+        "latency_s": 1.284,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento indica explícitamente que las rendiciones deben cargarse en ExpenseHub antes del día 25 de cada mes, lo que respalda completamente la respuesta."
+          "reason": "La respuesta afirma que las rendiciones deben cargarse en ExpenseHub antes del día 25 de cada mes, lo cual está explícitamente dicho en el fragmento citado."
         }
       },
       {
@@ -3732,17 +3732,17 @@
         "type": "direct",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Las contraseñas de Google Workspace vencen cada 90 días y deben tener un mínimo de 16 caracteres. [it_manual.md_2]",
+        "answer": "La contraseña de Google Workspace vence cada 90 días y debe tener un mínimo de 16 caracteres [it_manual.md_2].",
         "cited": [
           "it_manual.md_2"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.845,
+        "latency_s": 1.535,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento indica que las contraseñas de Google Workspace expiran cada 90 días y deben tener un mínimo de 16 caracteres, lo que coincide con la respuesta."
+          "reason": "El fragmento [it_manual.md_2] indica explícitamente que las contraseñas de Google Workspace expiran cada 90 días y deben tener un mínimo de 16 caracteres, por lo que ambas afirmaciones de la respuesta están respaldadas."
         }
       },
       {
@@ -3750,17 +3750,17 @@
         "type": "direct",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "El tiempo estándar de resolución para permisos de lectura es de 4 horas hábiles; las solicitudes de acceso a GitHub se realizan mediante ticket en la mesa de ayuda de IT. [it_manual.md_0]",
+        "answer": "El tiempo estándar para permisos de lectura es de 4 horas hábiles; las solicitudes de acceso a GitHub se realizan mediante ticket en la mesa de ayuda de IT. [it_manual.md_0]",
         "cited": [
           "it_manual.md_0"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.573,
+        "latency_s": 1.527,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento indica que el tiempo estándar para permisos de lectura es de 4 horas hábiles y que los accesos a GitHub se solicitan mediante ticket en la mesa de ayuda de IT, por lo que ambas afirmaciones están respaldadas."
+          "reason": "El fragmento indica explícitamente que el tiempo estándar para permisos de lectura es de 4 horas hábiles y que los accesos a sistemas como GitHub se solicitan mediante ticket en la mesa de ayuda de IT."
         }
       },
       {
@@ -3774,11 +3774,11 @@
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.811,
+        "latency_s": 1.454,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento indica que los backups de bases productivas se ejecutan automáticamente cada 6 horas y se retienen 90 días, lo que coincide con la respuesta."
+          "reason": "El fragmento indica que los backups de bases de datos productivas se ejecutan automáticamente cada 6 horas y se retienen por 90 días, lo que coincide con la respuesta."
         }
       },
       {
@@ -3792,11 +3792,11 @@
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.632,
+        "latency_s": 1.652,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento establece que trabajar en remoto desde fuera del país por más de 14 días consecutivos requiere aprobación expresa del Manager y de la Gerencia de People, y la respuesta lo aplica directamente a las 3 semanas consultadas."
+          "reason": "El fragmento establece que trabajar en remoto desde fuera del país por más de 14 días consecutivos requiere aprobación expresa del Manager y de la Gerencia de People, lo que respalda toda la respuesta."
         }
       },
       {
@@ -3810,7 +3810,7 @@
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 2.252,
+        "latency_s": 1.478,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
@@ -3828,11 +3828,11 @@
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 2.048,
+        "latency_s": 1.192,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento indica que los recibos digitales se descargan en el portal de People y están disponibles el primer día hábil del mes posterior, lo que coincide con ambas afirmaciones de la respuesta."
+          "reason": "El fragmento indica que los recibos de sueldo digitales se descargan en el portal de People y están disponibles el primer día hábil del mes posterior, lo que respalda ambas afirmaciones de la respuesta."
         }
       },
       {
@@ -3846,11 +3846,11 @@
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 3.04,
+        "latency_s": 1.611,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento indica explícitamente que el estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS y que se liquida automáticamente en el recibo de sueldo de cada mes, lo que coincide con la respuesta."
+          "reason": "El fragmento [hr_policies.md_1] afirma explícitamente que el estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS y se liquida automáticamente en el recibo de sueldo de cada mes, lo que coincide con la respuesta."
         }
       },
       {
@@ -3864,11 +3864,11 @@
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.731,
+        "latency_s": 1.434,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "La respuesta afirma que el sueldo se deposita el último día hábil de cada mes mediante transferencia a la cuenta declarada, lo cual está explícitamente dicho en el fragmento citado."
+          "reason": "La respuesta afirma que el sueldo se deposita el último día hábil de cada mes mediante transferencia a la cuenta declarada, lo cual coincide literalmente con el fragmento citado."
         }
       },
       {
@@ -3876,17 +3876,17 @@
         "type": "synonym",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Debes presentar un certificado médico digitalizado y adjuntarlo dentro de las 48 horas de tu reincorporación. [hr_policies.md_2]",
+        "answer": "Debes presentar un certificado médico digitalizado y adjuntarlo dentro de las 48 horas de tu reincorporación [hr_policies.md_2].",
         "cited": [
           "hr_policies.md_2"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.353,
+        "latency_s": 1.219,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "Las ausencias de 4 días o más requieren certificado médico digitalizado adjuntado dentro de las 48 horas de la reincorporación, lo que coincide con la afirmación de la respuesta para una ausencia de 5 días."
+          "reason": "El fragmento establece que las ausencias de 4 días o más requieren certificado médico digitalizado adjuntado dentro de las 48 horas de la reincorporación, lo que respalda la respuesta para una ausencia de 5 días."
         }
       },
       {
@@ -3900,11 +3900,11 @@
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.638,
+        "latency_s": 2.969,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento it_manual.md_1 afirma explícitamente que la renovación de equipos de cómputo se realiza cada 3 años, que es exactamente lo que dice la respuesta."
+          "reason": "El fragmento [it_manual.md_1] afirma explícitamente que la renovación de equipos de cómputo se realiza cada 3 años, que es exactamente lo que la respuesta indica."
         }
       },
       {
@@ -3912,17 +3912,17 @@
         "type": "synonym",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Usa Google Authenticator o 1Password para la Autenticación de Dos Factores (MFA) en las cuentas corporativas. [it_manual.md_2]",
+        "answer": "Usa Google Authenticator o 1Password para la autenticación de dos factores en todas tus cuentas corporativas [it_manual.md_2].",
         "cited": [
           "it_manual.md_2"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 2.046,
+        "latency_s": 1.289,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento indica que los colaboradores deben activar MFA mediante Google Authenticator o 1Password en todas las cuentas corporativas, lo que respalda directamente la respuesta."
+          "reason": "El fragmento indica que todos los colaboradores deben activar MFA mediante Google Authenticator o 1Password en todas las cuentas corporativas, lo que respalda la respuesta completa."
         }
       },
       {
@@ -3930,17 +3930,17 @@
         "type": "synonym",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Sí. Debes usar la VPN corporativa al conectarte desde redes Wi-Fi públicas, como cafés [it_manual.md_3].",
+        "answer": "Sí. Debes usar la VPN corporativa al conectarte desde redes Wi-Fi públicas, como la de un café [it_manual.md_3].",
         "cited": [
           "it_manual.md_3"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.61,
+        "latency_s": 1.33,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento indica que el uso de la VPN corporativa es obligatorio al conectarse desde redes Wi-Fi públicas, como cafés, y la respuesta afirma exactamente eso."
+          "reason": "El fragmento it_manual.md_3 establece explícitamente que el uso de la VPN corporativa es obligatorio al conectarse desde redes Wi-Fi públicas, como cafés, y la respuesta lo afirma sin agregar datos ni condiciones adicionales."
         }
       },
       {
@@ -3954,11 +3954,11 @@
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.543,
+        "latency_s": 1.429,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "La respuesta afirma que, si un feriado nacional coincide con un día de home office, no hay que recuperar horas ni compensar el día, lo cual está dicho explícitamente en el fragmento citado."
+          "reason": "El fragmento establece explícitamente que, si un feriado nacional coincide con un día de home office, el colaborador no debe recuperar horas ni compensar el día, lo que respalda toda la respuesta."
         }
       },
       {
@@ -3966,17 +3966,17 @@
         "type": "synonym",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Nubbix no descuenta haberes por licencias médicas debidamente justificadas dentro de los plazos establecidos. Para ausencias de 4 días o más, se requiere adjuntar el certificado médico digitalizado dentro de las 48 horas de la reincorporación; para ausencias de hasta 3 días corridos, se justifica con una declaración jurada en el portal de People. [hr_policies.md_2]",
+        "answer": "No se descuentan haberes por licencias médicas debidamente justificadas dentro de los plazos establecidos. Para ausencias de 4 días o más, se requiere adjuntar el certificado médico digitalizado dentro de las 48 horas de la reincorporación. [hr_policies.md_2]",
         "cited": [
           "hr_policies.md_2"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.72,
+        "latency_s": 2.17,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "Las tres afirmaciones (no descuento de haberes con licencias justificadas en plazo, certificado digitalizado dentro de 48 horas para 4 días o más, y declaración jurada en el portal para hasta 3 días corridos) están textualmente respaldadas por el fragmento citado."
+          "reason": "Ambas afirmaciones coinciden con el fragmento: no se descuentan haberes por licencias médicas justificadas dentro de los plazos, y las ausencias de 4 días o más requieren certificado digitalizado dentro de las 48 horas de la reincorporación."
         }
       },
       {
@@ -3984,17 +3984,17 @@
         "type": "distractor",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Te corresponden 10 días corridos por matrimonio [hr_policies.md_0].",
+        "answer": "Te corresponden 10 días corridos de licencia remunerada por matrimonio [hr_policies.md_0].",
         "cited": [
           "hr_policies.md_0"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.41,
+        "latency_s": 1.268,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento indica explícitamente que la licencia por matrimonio es de 10 días corridos, lo que coincide con la afirmación de la respuesta."
+          "reason": "El fragmento indica explícitamente que la licencia por matrimonio son 10 días corridos, lo que coincide con la afirmación del asistente."
         }
       },
       {
@@ -4002,17 +4002,17 @@
         "type": "distractor",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Tenés 3 días hábiles de licencia remunerada por fallecimiento de un familiar directo, incluidos los padres. [hr_policies.md_0]",
+        "answer": "Tienes 3 días hábiles de licencia remunerada por fallecimiento de un familiar directo, como tu papá [hr_policies.md_0].",
         "cited": [
           "hr_policies.md_0"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 2.652,
+        "latency_s": 1.33,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento indica que el fallecimiento de un familiar directo, que incluye a los padres, da derecho a 3 días hábiles de licencia especial remunerada, y la respuesta reproduce esos datos sin agregar nada."
+          "reason": "El fragmento indica que el fallecimiento de un familiar directo, incluidos los padres, otorga 3 días hábiles dentro de las licencias especiales remuneradas, lo que respalda la respuesta."
         }
       },
       {
@@ -4020,17 +4020,17 @@
         "type": "distractor",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Para una ausencia de 2 días corridos, debes cargar una declaración jurada en el portal de People [hr_policies.md_2].",
+        "answer": "Para una ausencia de 2 días corridos, debes cargar una declaración jurada en el portal de People. [hr_policies.md_2]",
         "cited": [
           "hr_policies.md_2"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 2.87,
+        "latency_s": 2.383,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento indica que las ausencias de hasta 3 días corridos se justifican cargando una declaración jurada en el portal de People, lo que respalda directamente la respuesta."
+          "reason": "El fragmento establece que las ausencias de hasta 3 días corridos se justifican cargando una declaración jurada en el portal de People, lo que respalda directamente la respuesta para una ausencia de 2 días."
         }
       },
       {
@@ -4038,17 +4038,17 @@
         "type": "distractor",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Para comprar una licencia de software de USD 3000, necesitas una comparativa de al menos 2 presupuestos de proveedores y la aprobación del CFO. [finance_processes.md_1]",
+        "answer": "Para una licencia de software de USD 3000, necesitas una comparativa de al menos 2 presupuestos de proveedores y la aprobación del CFO, porque la compra supera los USD 2000 [finance_processes.md_1].",
         "cited": [
           "finance_processes.md_1"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.638,
+        "latency_s": 1.354,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento establece que toda compra superior a USD 2000 requiere una comparativa de al menos 2 presupuestos de proveedores y la aprobación del CFO, lo que aplica a una licencia de USD 3000."
+          "reason": "El fragmento establece que toda compra superior a USD 2000 requiere una comparativa de al menos 2 presupuestos y la aprobación del CFO, y la respuesta lo aplica directamente al caso de USD 3000."
         }
       },
       {
@@ -4056,17 +4056,17 @@
         "type": "distractor",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Un acceso con permisos de Administrador o Producción requiere la aprobación del Tech Lead del equipo y del CISO de Nubbix. [it_manual.md_0]",
+        "answer": "Un acceso de administrador o de producción requiere doble aprobación del Tech Lead del equipo y del CISO de Nubbix. [it_manual.md_0]",
         "cited": [
           "it_manual.md_0"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.567,
+        "latency_s": 1.364,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento afirma explícitamente que los accesos con permisos de Administrador o Producción requieren doble aprobación del Tech Lead del equipo y del CISO de Nubbix, lo que respalda completamente la respuesta."
+          "reason": "El fragmento indica que los accesos de Administrador o Producción requieren doble aprobación del Tech Lead del equipo y del CISO de Nubbix, lo que respalda completamente la respuesta."
         }
       },
       {
@@ -4074,17 +4074,17 @@
         "type": "distractor",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "People envía un bono de regalo de $20,000 ARS, canjeable en la plataforma de beneficios corporativos. [hr_policies.md_3]",
+        "answer": "People envía un bono de regalo de $20,000 ARS, canjeable en la plataforma de beneficios corporativos [hr_policies.md_3].",
         "cited": [
           "hr_policies.md_3"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.568,
+        "latency_s": 1.252,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento afirma explícitamente que People envía un bono de regalo de $20,000 ARS canjeable en la plataforma de beneficios corporativos, y la respuesta lo reproduce sin agregar datos."
+          "reason": "La afirmación sobre el bono de regalo de $20,000 ARS canjeable en la plataforma de beneficios corporativos aparece explícitamente en el fragmento hr_policies.md_3."
         }
       },
       {
@@ -4092,17 +4092,17 @@
         "type": "distractor",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Sí. El bono por desempeño no está condicionado a trabajar presencialmente o desde home office, siempre que cumplas los objetivos acordados con el Manager [finance_processes.md_4].",
+        "answer": "Sí. El bono por desempeño no está condicionado a trabajar presencialmente o desde home office, siempre que cumplas los objetivos acordados con tu Manager. Se calcula semestralmente y se liquida junto con el sueldo de junio y diciembre. [finance_processes.md_4]",
         "cited": [
           "finance_processes.md_4"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 2.856,
+        "latency_s": 1.546,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento indica explícitamente que el bono por desempeño no está condicionado a la modalidad presencial u home office, siempre que se cumplan los objetivos acordados con el Manager."
+          "reason": "El fragmento afirma explícitamente que el bono no depende de la modalidad de trabajo si se cumplen los objetivos con el Manager, que se calcula semestralmente y que se liquida con el sueldo de junio y diciembre."
         }
       },
       {
@@ -4110,19 +4110,18 @@
         "type": "cross_section",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Debes notificar inmediatamente al canal de Slack #it-ops y enviar un email a it@nubbix.com; si el robo fue fuera de tu domicilio, debes presentar la denuncia policial dentro de las 48 horas [it_manual.md_1]. Durante un viaje de trabajo puedes solicitar un equipo de reemplazo temporal coordinando con IT y, si corresponde, gestionar el reintegro de los gastos asociados con Finance [it_manual.md_4]. Para el reintegro, carga la rendición en ExpenseHub antes del día 25 del mes y presenta facturas A o B a nombre de Nubbix S.A.; las rendiciones posteriores se procesan en el ciclo de pagos del mes siguiente [finance_processes.md_0].",
+        "answer": "Debes notificar inmediatamente a #it-ops y enviar un email a it@nubbix.com; si el robo fue fuera de tu domicilio, presenta la denuncia policial dentro de las 48 horas [it_manual.md_1]. Si ocurre durante un viaje de trabajo, puedes coordinar con IT un equipo de reemplazo temporal y, si corresponde, gestionar con Finance el reintegro de los gastos asociados [it_manual.md_4].",
         "cited": [
           "it_manual.md_1",
-          "it_manual.md_4",
-          "finance_processes.md_0"
+          "it_manual.md_4"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 2.456,
+        "latency_s": 2.048,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "Todas las afirmaciones (notificación a #it-ops y a it@nubbix.com, denuncia policial en 48 horas por robo fuera del domicilio, reemplazo temporal y reintegro con Finance, carga en ExpenseHub antes del día 25, facturas A o B a nombre de Nubbix S.A. y ciclo del mes siguiente) están dichas explícitamente en los fragmentos citados."
+          "reason": "Todas las afirmaciones (notificar a #it-ops y a it@nubbix.com, denuncia policial en 48 horas por robo fuera del domicilio, equipo de reemplazo temporal y gestión del reintegro con Finance si corresponde) están explícitamente respaldadas por los fragmentos citados."
         }
       },
       {
@@ -4130,18 +4129,18 @@
         "type": "cross_doc",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Tienes USD 500 anuales para capacitación, reembolsables para cursos, certificaciones y libros de tecnología. Para rendirlos, carga la factura del curso o certificación en ExpenseHub dentro de los 30 días posteriores a la compra. [hr_policies.md_5] [finance_processes.md_3]",
+        "answer": "Tienes USD 500 anuales para capacitación, reembolsables para cursos, certificaciones y libros de tecnología. Para rendirlos, carga la factura del curso o certificación en ExpenseHub dentro de los 30 días posteriores a la compra; los cursos deben estar relacionados con tu función técnica o profesional. [hr_policies.md_5] [finance_processes.md_3]",
         "cited": [
           "hr_policies.md_5",
           "finance_processes.md_3"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 2.795,
+        "latency_s": 1.878,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "Los USD 500 anuales para cursos, certificaciones y libros de tecnología figuran en hr_policies.md_5, y la carga de la factura en ExpenseHub dentro de los 30 días posteriores a la compra figura en finance_processes.md_3."
+          "reason": "Los fragmentos respaldan el monto de USD 500 anuales, su uso para cursos, certificaciones y libros de tecnología, la rendición en ExpenseHub dentro de los 30 días y la condición de relación con la función profesional."
         }
       },
       {
@@ -4149,17 +4148,19 @@
         "type": "cross_doc",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "No, los cursos que no estén relacionados con tu función técnica o profesional no se reembolsan; por lo tanto, el curso de cocina no sería elegible si no está relacionado con esa función. [finance_processes.md_3]",
+        "answer": "No, no se reembolsan cursos que no estén relacionados con tu función técnica o profesional [finance_processes.md_3].",
         "cited": [
           "finance_processes.md_3"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.905,
+        "latency_s": 1.76,
         "judge": {
-          "verdict": "grounded",
-          "unsupported_claims": [],
-          "reason": "El fragmento establece que no se reembolsan cursos no relacionados con la función técnica o profesional, y la respuesta aplica esa regla directamente, condicionando la elegibilidad a que el curso no esté relacionado con la función."
+          "verdict": "partial",
+          "unsupported_claims": [
+            "El curso de cocina no está relacionado con la función técnica o profesional del colaborador"
+          ],
+          "reason": "El fragmento respalda que no se reembolsan cursos no relacionados con la función profesional, pero no indica cuál es la función del usuario, así que la conclusión de que el curso de cocina no es reembolsable no está confirmada."
         }
       },
       {
@@ -4167,18 +4168,18 @@
         "type": "cross_doc",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Sí, debes usar la VPN corporativa al conectarte desde el Wi-Fi público del hotel. [it_manual.md_3] El monto máximo para una cena corporativa en un viaje es de $25,000 ARS por día. [finance_processes.md_0]",
+        "answer": "Sí. Debes usar la VPN corporativa al conectarte desde redes Wi-Fi públicas, como las de hoteles [it_manual.md_3]. El monto máximo para una cena corporativa en un viaje es de $25,000 ARS por día [finance_processes.md_0].",
         "cited": [
           "it_manual.md_3",
           "finance_processes.md_0"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.842,
+        "latency_s": 1.935,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "La obligatoriedad de la VPN corporativa en Wi-Fi público de hoteles y el tope diario de $25,000 ARS para cena corporativa en viajes aparecen explícitamente en los fragmentos citados."
+          "reason": "Ambas afirmaciones están respaldadas: el manual exige la VPN corporativa en Wi-Fi públicas como hoteles, y la política de viáticos fija un máximo diario de $25,000 ARS para almuerzo/cena en viajes."
         }
       },
       {
@@ -4186,18 +4187,18 @@
         "type": "cross_section",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Como el curso de USD 700 supera el crédito anual de capacitación de USD 500, se aplica el proceso estándar de Compras de Insumos; para montos entre USD 200 y USD 2000 se exige aprobación del Manager y del VP del área. [finance_processes.md_3] [finance_processes.md_1]",
+        "answer": "No se requiere aprobación del VP para reembolsos educativos que no superen el crédito anual asignado; como el crédito es de USD 500, un curso de USD 700 lo supera y se aplica el proceso estándar de Compras de Insumos [finance_processes.md_3]. Para una compra de USD 700, ese proceso exige aprobación del Manager y del VP del área [finance_processes.md_1].",
         "cited": [
           "finance_processes.md_3",
           "finance_processes.md_1"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 2.352,
+        "latency_s": 1.741,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El crédito anual de USD 500 y la regla de que los montos superiores pasan al proceso estándar de Compras de Insumos están en finance_processes.md_3, y la exigencia de aprobación del Manager y del VP para montos entre USD 200 y USD 2000 está en finance_processes.md_1; la conclusión para USD 700 se deduce directamente de ambos."
+          "reason": "El crédito de USD 500 y la exclusión de aprobación del VP solo para montos dentro del crédito están en finance_processes.md_3, y la exigencia de aprobación del Manager y del VP para montos entre USD 200 y 2000 está en finance_processes.md_1."
         }
       },
       {
@@ -4205,17 +4206,17 @@
         "type": "cross_section",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "La factura debe incluir el CUIT, la condición frente al IVA y el detalle de los ítems facturados. Si hay una inconsistencia entre el comprobante y la orden de compra, Finance puede rechazar el reintegro hasta que se regularice la documentación. [finance_processes.md_5]",
+        "answer": "La factura emitida por un proveedor a Nubbix S.A. debe incluir CUIT, condición frente al IVA y detalle de los ítems facturados. Si hay una inconsistencia entre el comprobante y la orden de compra, Finance puede rechazar el reintegro hasta que se regularice la documentación [finance_processes.md_5].",
         "cited": [
           "finance_processes.md_5"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.517,
+        "latency_s": 1.812,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El CUIT, la condición frente al IVA, el detalle de los ítems y la posibilidad de rechazo ante inconsistencias con la orden de compra están explícitamente en el fragmento citado."
+          "reason": "Los tres datos requeridos (CUIT, condición frente al IVA y detalle de ítems) y la facultad de Finance de rechazar el reintegro ante inconsistencias con la orden de compra están explícitamente en el fragmento citado."
         }
       },
       {
@@ -4223,17 +4224,17 @@
         "type": "multi_part",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "IT desactiva todos tus accesos (GitHub, AWS, VPN y Google Workspace) dentro de las 24 horas de que People notifique la baja. Debes devolver la notebook (MacBook o Dell XPS) a la oficina central o a un punto de retiro coordinado con IT antes del último día hábil. [it_manual.md_5]",
+        "answer": "Al notificarse la baja por People, IT desactiva todos tus accesos (GitHub, AWS, VPN y Google Workspace) dentro de las 24 horas. [it_manual.md_5] Debes devolver la MacBook o Dell XPS a la oficina central o a un punto de retiro coordinado con IT antes de tu último día hábil. [it_manual.md_5] También deben rotarse o revocarse tus credenciales y tokens de API personales como parte del checklist de baja. [it_manual.md_5]",
         "cited": [
           "it_manual.md_5"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.843,
+        "latency_s": 2.091,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "Ambas afirmaciones (desactivación de accesos en 24 horas tras la notificación de People y devolución de la notebook antes del último día hábil) aparecen explícitamente en el fragmento citado."
+          "reason": "Las tres afirmaciones (desactivación de accesos en 24 horas tras la notificación de People, devolución del equipo antes del último día hábil y rotación o revocación de credenciales y tokens) están explícitamente en el fragmento it_manual.md_5."
         }
       },
       {
@@ -4241,17 +4242,17 @@
         "type": "multi_part",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Debes avisar por el canal de Slack #people-avisos antes de las 10 AM del día de la ausencia. [hr_policies.md_2]",
+        "answer": "Debes avisar a tu Manager y a People por el canal de Slack #people-avisos antes de las 10 AM del día de la ausencia. [hr_policies.md_2]",
         "cited": [
           "hr_policies.md_2"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 2.664,
+        "latency_s": 1.638,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento establece que el aviso debe darse por el canal de Slack #people-avisos antes de las 10 AM del día de la ausencia, y la respuesta reproduce ambos datos sin agregar condiciones ni plazos adicionales."
+          "reason": "El fragmento indica que el empleado debe avisar a su Manager y a People por el canal de Slack #people-avisos antes de las 10 AM del día de la ausencia, lo que coincide exactamente con la respuesta."
         }
       },
       {
@@ -4259,18 +4260,18 @@
         "type": "exact_term",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "ExpenseHub se usa para cargar las facturas de cursos o certificaciones del crédito de capacitación dentro de los 30 días posteriores a la compra, y para cargar rendiciones de gastos antes del día 25 de cada mes. [finance_processes.md_3] [finance_processes.md_0]",
+        "answer": "ExpenseHub se usa para cargar las facturas de cursos o certificaciones para rendir el crédito de capacitación dentro de los 30 días posteriores a la compra [finance_processes.md_3], y para cargar rendiciones de gastos operativos, viajes corporativos o comidas con clientes antes del día 25 de cada mes [finance_processes.md_0].",
         "cited": [
           "finance_processes.md_3",
           "finance_processes.md_0"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 2.459,
+        "latency_s": 1.67,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "Ambas afirmaciones coinciden con los fragmentos: las facturas de cursos del crédito de capacitación se cargan en ExpenseHub dentro de los 30 días posteriores a la compra, y las rendiciones de gastos se cargan antes del día 25 de cada mes."
+          "reason": "Ambas afirmaciones, sobre la carga de facturas de capacitación dentro de los 30 días y de rendiciones de gastos antes del día 25 de cada mes, aparecen explícitamente en los fragmentos citados."
         }
       },
       {
@@ -4278,17 +4279,17 @@
         "type": "exact_term",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Se publican los aniversarios laborales de quienes cumplen 1, 3 y 5 años en la empresa [hr_policies.md_3].",
+        "answer": "Se reconocen públicamente en el canal de Slack #nubbix-family los aniversarios laborales al cumplir 1, 3 y 5 años en la empresa. [hr_policies.md_3]",
         "cited": [
           "hr_policies.md_3"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 2.024,
+        "latency_s": 1.427,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento indica explícitamente que los aniversarios laborales de 1, 3 y 5 años se reconocen públicamente en #nubbix-family, lo que respalda la afirmación de la respuesta."
+          "reason": "El fragmento indica explícitamente que los aniversarios laborales al cumplir 1, 3 y 5 años se reconocen públicamente en el canal #nubbix-family, lo que respalda toda la respuesta."
         }
       },
       {
@@ -4296,17 +4297,17 @@
         "type": "exact_term",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Debes reportar incidentes técnicos, como fallas de hardware, errores de acceso y problemas de conectividad, en #it-help o mediante un ticket en la mesa de ayuda [it_manual.md_4].",
+        "answer": "En #it-help se reportan incidentes técnicos, como fallas de hardware, errores de acceso y problemas de conectividad. [it_manual.md_4]",
         "cited": [
           "it_manual.md_4"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 2.847,
+        "latency_s": 2.336,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento dice que los incidentes técnicos (fallas de hardware, errores de acceso, problemas de conectividad) se reportan por #it-help o mediante ticket en la mesa de ayuda, lo que respalda directamente la respuesta."
+          "reason": "La respuesta afirma que en #it-help se reportan incidentes técnicos como fallas de hardware, errores de acceso y problemas de conectividad, lo cual está explícitamente indicado en el fragmento citado."
         }
       },
       {
@@ -4314,17 +4315,17 @@
         "type": "exact_term",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "El CFO debe aprobar toda compra superior a USD 2000; además, se requiere una comparativa de al menos 2 presupuestos de proveedores [finance_processes.md_1].",
+        "answer": "El CFO debe aprobar toda compra superior a USD 2000, que además requiere una comparativa de al menos 2 presupuestos de proveedores [finance_processes.md_1].",
         "cited": [
           "finance_processes.md_1"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.705,
+        "latency_s": 1.476,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "Ambas afirmaciones (aprobación del CFO para compras superiores a USD 2000 y comparativa de al menos 2 presupuestos) están dichas explícitamente en el fragmento citado."
+          "reason": "El fragmento establece que toda compra superior a USD 2000 requiere aprobación del CFO y una comparativa de al menos 2 presupuestos de proveedores, lo que coincide con la respuesta."
         }
       },
       {
@@ -4332,17 +4333,17 @@
         "type": "exact_term",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Los tokens de API personales deben rotarse o revocarse como parte del checklist de baja [it_manual.md_5].",
+        "answer": "Como parte del checklist de baja, debes rotar o revocar tus tokens de API personales. [it_manual.md_5]",
         "cited": [
           "it_manual.md_5"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 2.968,
+        "latency_s": 1.313,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "La afirmación de que los tokens de API personales deben rotarse o revocarse como parte del checklist de baja está dicha explícitamente en el fragmento it_manual.md_5."
+          "reason": "La afirmación de rotar o revocar los tokens de API personales como parte del checklist de baja aparece explícitamente en el fragmento citado."
         }
       },
       {
@@ -4350,17 +4351,17 @@
         "type": "exact_term",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "El tope de $25,000 ARS es para el almuerzo o la cena corporativa durante viajes, por día. [finance_processes.md_0]",
+        "answer": "El tope de $25,000 ARS es el monto máximo diario permitido para almuerzo o cena corporativa durante viajes [finance_processes.md_0].",
         "cited": [
           "finance_processes.md_0"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 3.431,
+        "latency_s": 2.494,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento indica que el monto máximo diario de $25,000 ARS aplica al almuerzo o cena corporativa en viajes, que es exactamente lo que afirma la respuesta."
+          "reason": "El fragmento establece que $25,000 ARS es el monto máximo diario para almuerzo/cena corporativa en viajes, lo que respalda directamente la afirmación de la respuesta."
         }
       },
       {
@@ -4368,17 +4369,17 @@
         "type": "partial_scope",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Por matrimonio te corresponden 10 días corridos [hr_policies.md_0]. La documentación no indica si la oficina tiene estacionamiento.",
+        "answer": "Por casamiento corresponden 10 días corridos de licencia remunerada [hr_policies.md_0]. No encontré información sobre si la oficina tiene estacionamiento.",
         "cited": [
           "hr_policies.md_0"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 2.151,
+        "latency_s": 1.435,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento hr_policies.md_0 respalda que por matrimonio corresponden 10 días corridos, y la aclaración de que la documentación no informa sobre estacionamiento es coherente con los fragmentos citados."
+          "reason": "El fragmento indica que la licencia por matrimonio es de 10 días corridos remunerados, y la respuesta no agrega datos; su aclaración sobre el estacionamiento es coherente porque los fragmentos no lo mencionan."
         }
       },
       {
@@ -4386,17 +4387,17 @@
         "type": "partial_scope",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "El estipendio mensual de Home Office es de $45,000 ARS y se liquida automáticamente en el recibo de sueldo de cada mes [hr_policies.md_1]. La documentación no indica si Nubbix paga el gimnasio.",
+        "answer": "El estipendio mensual de Home Office es de $45,000 ARS y se liquida automáticamente en el recibo de sueldo de cada mes [hr_policies.md_1]. No encontré información sobre si Nubbix paga el gimnasio.",
         "cited": [
           "hr_policies.md_1"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.577,
+        "latency_s": 1.64,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento respalda que el estipendio mensual de Home Office es de $45,000 ARS y se liquida en el recibo de sueldo, y la respuesta reconoce correctamente que la documentación no menciona el gimnasio."
+          "reason": "El monto de $45,000 ARS y su liquidación automática en el recibo de sueldo están explícitos en el fragmento, y la respuesta reconoce correctamente que los fragmentos no dicen nada sobre el gimnasio."
         }
       },
       {
@@ -4408,7 +4409,7 @@
         "cited": [],
         "cites_expected": false,
         "dropped_citations": [],
-        "latency_s": 1.606
+        "latency_s": 1.773
       },
       {
         "id": "q33",
@@ -4419,7 +4420,7 @@
         "cited": [],
         "cites_expected": false,
         "dropped_citations": [],
-        "latency_s": 1.441
+        "latency_s": 1.206
       },
       {
         "id": "q34",
@@ -4430,7 +4431,7 @@
         "cited": [],
         "cites_expected": false,
         "dropped_citations": [],
-        "latency_s": 1.207
+        "latency_s": 1.254
       },
       {
         "id": "q35",
@@ -4441,7 +4442,7 @@
         "cited": [],
         "cites_expected": false,
         "dropped_citations": [],
-        "latency_s": 1.246
+        "latency_s": 1.17
       },
       {
         "id": "q36",
@@ -4452,7 +4453,7 @@
         "cited": [],
         "cites_expected": false,
         "dropped_citations": [],
-        "latency_s": 1.331
+        "latency_s": 1.118
       }
     ]
   }

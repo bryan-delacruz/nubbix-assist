@@ -12,42 +12,30 @@ el mismo. Consultar no vuelve a indexar: lee el índice persistido en data/chrom
 import argparse
 import time
 
-from ingest.chunking import STRATEGIES, build_chunks
-from src.config import load_settings
-from src.embeddings import Embedder
-from src.pricing import estimate_cost
-from src.vector_store import CHROMA_DIR, DISTANCE, rebuild_collection
+from ingest.chunking import STRATEGIES, get_strategy
+from src.infrastructure.chroma_index import CHROMA_DIR, DISTANCE
+from src.infrastructure.corpus_files import load_corpus
+from src.infrastructure.pricing import estimate_cost
+from src.interfaces.container import Container
 
 
-def ingest(strategy: str, embedder: Embedder) -> dict:
-    started = time.perf_counter()
-    chunks = build_chunks(strategy)
-    result = embedder.embed([chunk.content for chunk in chunks])
-    count = rebuild_collection(chunks, result.vectors, embedder.model)
-    return {
-        "strategy": strategy,
-        "chunks": count,
-        "dimensions": len(result.vectors[0]),
-        "tokens": result.tokens,
-        "cost_usd": estimate_cost(embedder.model, result.tokens, 0),
-        "seconds": round(time.perf_counter() - started, 2),
-    }
-
-
-def main() -> None:
+def main(argv: list[str] | None = None, container: Container | None = None) -> None:
     parser = argparse.ArgumentParser(description="Indexa el corpus en Chroma con la estrategia de chunking elegida.")
     parser.add_argument("--strategy", choices=[*STRATEGIES, "all"], required=True)
-    args = parser.parse_args()
-    settings = load_settings()
-    embedder = Embedder(settings.openai_api_key, settings.embedding_model)
-    strategies = STRATEGIES if args.strategy == "all" else (args.strategy,)
-    for strategy in strategies:
-        report = ingest(strategy, embedder)
+    args = parser.parse_args(argv)
+    container = container or Container()
+    corpus = load_corpus()
+    model = container.embedder().model
+    for name in STRATEGIES if args.strategy == "all" else (args.strategy,):
+        started = time.perf_counter()
+        report = container.ingest_corpus(name)(corpus, get_strategy(name))
+        cost = estimate_cost(model, report.tokens, 0)
         print(
-            f"{report['strategy']}: {report['chunks']} chunks indexados · {report['dimensions']} dimensiones · "
-            f"{report['tokens']} tokens · ${report['cost_usd']:.6f} · {report['seconds']} s"
+            f"{report.strategy}: {report.chunks} chunks indexados · {report.dimensions} dimensiones · "
+            f"{report.tokens} tokens · {'$' + format(cost, '.6f') if cost is not None else 'costo desconocido'} · "
+            f"{time.perf_counter() - started:.2f} s"
         )
-    print(f"Índice en {CHROMA_DIR} (modelo {embedder.model}, distancia {DISTANCE})")
+    print(f"Índice en {container.index_dir or CHROMA_DIR} (modelo {model}, distancia {DISTANCE})")
 
 
 if __name__ == "__main__":

@@ -1,10 +1,9 @@
-"""Embeddings con la API de OpenAI. El mismo modelo se usa para indexar y para consultar."""
-
-from dataclasses import dataclass
+"""Adaptador de embeddings con la API de OpenAI. Implementa el puerto Embedder."""
 
 import openai
 
-from src.providers.base import LLMError, describe_status
+from src.domain.errors import LLMError, describe_status
+from src.domain.models import EmbeddingResult
 
 OPENAI_API_URL = "https://api.openai.com/v1"
 TIMEOUT_S = 30.0
@@ -12,13 +11,7 @@ MAX_RETRIES = 2
 BATCH_SIZE = 100  # textos por request; el corpus completo entra en uno
 
 
-@dataclass(frozen=True)
-class EmbeddingResult:
-    vectors: list[list[float]]
-    tokens: int  # tokens cobrados (para el costo)
-
-
-class Embedder:
+class OpenAIEmbedder:
     name = "openai"
 
     def __init__(self, api_key: str | None, model: str):

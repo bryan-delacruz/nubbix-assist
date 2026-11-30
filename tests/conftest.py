@@ -5,6 +5,7 @@
   que comparten palabras quedan cerca, así la búsqueda vectorial se comporta de forma creíble.
 - index: un índice de Chroma real, armado con el corpus y el FakeEmbedder en una carpeta
   temporal. El índice real de data/chroma/ no se toca.
+- container: la composition root real, con el FakeEmbedder y el índice temporal.
 """
 
 import hashlib
@@ -14,10 +15,12 @@ import math
 import pytest
 
 from ingest.chunking import STRATEGIES, build_chunks
-from src import vector_store
-from src.embeddings import EmbeddingResult
-from src.providers.base import LLMProvider, LLMResponse
-from src.retriever import Retriever, tokenize
+from src.domain.models import EmbeddingResult, LLMResponse
+from src.domain.ports import LLMProvider
+from src.infrastructure.bm25_index import tokenize
+from src.infrastructure.chroma_index import ChromaIndex
+from src.infrastructure.config import load_settings
+from src.interfaces.container import Container
 
 DIMENSIONS = 512
 
@@ -74,15 +77,24 @@ def embedder():
 
 
 @pytest.fixture
-def index(tmp_path, monkeypatch, embedder):
+def index(tmp_path, embedder):
     """Índice de Chroma de las 2 estrategias en una carpeta temporal."""
-    monkeypatch.setattr(vector_store, "CHROMA_DIR", tmp_path / "chroma")
+    path = tmp_path / "chroma"
     for strategy in STRATEGIES:
         chunks = build_chunks(strategy)
-        vector_store.rebuild_collection(chunks, embedder.embed([c.content for c in chunks]).vectors, embedder.model)
-    return tmp_path / "chroma"
+        ChromaIndex(strategy, path).rebuild(chunks, embedder.embed([c.content for c in chunks]).vectors, embedder.model)
+    return path
 
 
 @pytest.fixture
-def retriever(index, embedder):
-    return Retriever("headings", embedder)
+def container(index, embedder, monkeypatch):
+    monkeypatch.setattr("src.infrastructure.config.load_dotenv", lambda: None)  # no leer el .env real
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    built = Container(settings=load_settings(), index_dir=index)
+    built._embedder = embedder
+    return built
+
+
+@pytest.fixture
+def retriever(container):
+    return container.retriever("headings")

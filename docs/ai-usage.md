@@ -8,6 +8,7 @@ El proyecto se construyó con **Claude Code** (Anthropic) como asistente de prog
 |---|---|
 | Se compartieron las 5 páginas de la consigna y se pidió revisar si continuar el M1 o empezar de nuevo | Repo nuevo con la estructura que pide la consigna (`ingest/`, `src/`, `evals/`), reutilizando del M1 los proveedores LLM, la configuración, los precios y el formato de métricas |
 | "Itera hasta terminar y entrégame la versión final; al término haremos un code review" | Desarrollo por commits chicos, cada uno verificado con comandos reales antes de seguir |
+| Code review del proyecto terminado, y después "apliquemos SOLID y Clean Architecture, respetando las reglas del proyecto" | 8 correcciones del review y una refactorización en capas dentro de `src/` (dominio, aplicación, infraestructura, interfaces), sin cambiar comandos, carpetas pedidas ni el contrato JSON. Un test verifica la regla de dependencias |
 | Usar los modelos más baratos, verificando antes de decidir (criterio heredado del M1) | Se verificó en la página oficial el precio de `text-embedding-3-small` ($0,02 por millón de tokens) antes de elegirlo |
 
 ## Lo que se decidió con datos y no por intuición
@@ -21,6 +22,8 @@ El proyecto se construyó con **Claude Code** (Anthropic) como asistente de prog
 - **El juez marcaba respuestas correctas como "sin fundamento":** en la primera corrida, 4 respuestas figuraban como `not_grounded`. Al leer el detalle, eran errores del juez (Haiku cortaba el JSON a los 500 tokens o devolvía texto vacío), no del asistente. Se subió el límite, se agregó un reintento y esos casos ahora se reportan como `judge_errors`, fuera del promedio.
 - **Los tests escribían en las métricas reales:** `ask()` fijaba la ruta de `data/metrics.jsonl` al definirse, así que redirigirla en los tests no tenía efecto. Se detectó revisando el archivo, se corrigió y se borraron las 12 líneas falsas.
 - **El dataset no tenía el caso que justifica la búsqueda léxica:** la primera versión no tenía preguntas con términos exactos (canales de Slack, plataformas, roles). Se agregaron 6 preguntas `exact_term` antes de decidir el peso de la fusión.
+- **`--retrieval-only` borraba los resultados de generación:** sobrescribía `evals/results/*.json`. Se detectó durante la refactorización y ahora guarda en archivos `*_retrieval.json` aparte.
+- **Una corrección del review perdía texto:** el primer arreglo del chunking fijo para palabras largas saltaba una URL entera. Lo detectó el test nuevo y se reescribió la regla.
 - **El primer chunk de `fixed` no tenía sección:** la ventana empezaba en el salto de línea anterior al primer `##`. Se vio leyendo los chunks, como recomienda la guía, antes de indexar.
 
 ## Quién decidió qué

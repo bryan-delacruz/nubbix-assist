@@ -1,7 +1,7 @@
 """Fuente del golden dataset: preguntas con la evidencia exacta del corpus que las responde.
 
 Cada pregunta tiene:
-- type: direct | synonym | distractor | cross_doc (otro documento) | cross_section (otra sección)
+- type: direct | synonym | exact_term | distractor | cross_doc (otro documento) | cross_section (otra sección)
   | multi_part | out_of_scope
 - evidence: frases copiadas tal cual del corpus. Cada frase es un dato que la respuesta necesita.
   Las preguntas out_of_scope no tienen evidencia: la respuesta correcta es el rechazo.
@@ -82,6 +82,20 @@ QUESTIONS = [
      ["IT desactiva todos sus accesos (GitHub, AWS, VPN, Google Workspace) dentro de las 24 horas", "debe devolverse a la oficina central o a un punto de retiro coordinado con IT"]),
     ("q31", "multi_part", "¿En qué canal de Slack aviso que estoy enfermo y hasta qué hora?",
      ["antes de las 10 AM del día de la ausencia, utilizando el canal de Slack #people-avisos"]),
+
+    # --- Con términos exactos: plataformas, canales de Slack, roles y montos ---
+    ("q37", "exact_term", "¿Para qué se usa ExpenseHub?",
+     ["Las rendiciones deben ser cargadas en la plataforma ExpenseHub", "se rinde cargando la factura del curso o certificación en ExpenseHub"]),
+    ("q38", "exact_term", "¿Qué se publica en #nubbix-family?",
+     ["se reconocen públicamente en el canal de Slack #nubbix-family"]),
+    ("q39", "exact_term", "¿Qué tengo que reportar en #it-help?",
+     ["Los incidentes técnicos (fallas de hardware, errores de acceso, problemas de conectividad) se reportan por el canal de Slack #it-help"]),
+    ("q40", "exact_term", "¿Qué compras tiene que aprobar el CFO?",
+     ["Toda compra superior a USD 2000 requiere comparativa de al menos 2 presupuestos de proveedores y aprobación del CFO"]),
+    ("q41", "exact_term", "¿Qué hago con mis tokens de API personales cuando dejo la empresa?",
+     ["Las credenciales y tokens de API personales deben rotarse o revocarse"]),
+    ("q42", "exact_term", "¿Para qué gasto es el tope de $25,000 ARS?",
+     ["almuerzo/cena corporativa en viajes es de $25,000 ARS"]),
 
     # --- Fuera de alcance: la respuesta correcta es el rechazo ---
     ("q32", "out_of_scope", "¿Nubbix tiene estacionamiento para empleados en la oficina?", []),

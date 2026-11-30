@@ -9,7 +9,8 @@
   RRF solo usa posiciones, no los puntajes: el coseno (0 a 1) y BM25 (sin tope) no son
   comparables, así que sumarlos con pesos exigiría normalizarlos y calibrar los pesos.
   RRF_K = 60 es el valor del paper original (Cormack et al., 2009): suaviza la diferencia
-  entre el puesto 1 y el 2 para que un solo ranking no domine.
+  entre el puesto 1 y el 2 para que un solo ranking no domine. LEXICAL_WEIGHT permite que el
+  ranking léxico pese menos que el vectorial (RRF ponderado).
 
 El índice BM25 se arma en memoria al abrir el retriever, con los textos guardados en Chroma:
 no hace falta re-indexar ni leer el corpus de nuevo.
@@ -28,6 +29,8 @@ from src.vector_store import all_chunks, open_collection
 MODES = ("hybrid", "vector", "lexical")
 RRF_K = 60
 DEFAULT_TOP_K = 4
+# Peso del ranking léxico en la fusión (el vectorial pesa 1). Elegido con los evals: ver README.
+LEXICAL_WEIGHT = 0.5
 
 # Palabras vacías frecuentes en las preguntas: no aportan para BM25 y aparecen en todos los chunks.
 STOPWORDS = set("""
@@ -53,12 +56,13 @@ def tokenize(text: str) -> list[str]:
     return [token for token in TOKEN.findall(text) if token not in STOPWORDS]
 
 
-def reciprocal_rank_fusion(rankings: list[list[str]], k: int = RRF_K) -> dict[str, float]:
-    """Combina rankings de IDs (el mejor primero) en un puntaje RRF por ID."""
+def reciprocal_rank_fusion(rankings: list[list[str]], weights: list[float] | None = None, k: int = RRF_K) -> dict[str, float]:
+    """Combina rankings de IDs (el mejor primero) en un puntaje RRF por ID: Σ peso / (k + posición)."""
+    weights = weights or [1.0] * len(rankings)
     scores: dict[str, float] = {}
-    for ranking in rankings:
+    for ranking, weight in zip(rankings, weights):
         for position, chunk_id in enumerate(ranking, start=1):
-            scores[chunk_id] = scores.get(chunk_id, 0.0) + 1 / (k + position)
+            scores[chunk_id] = scores.get(chunk_id, 0.0) + weight / (k + position)
     return scores
 
 
@@ -90,7 +94,7 @@ class Retriever:
         ranked = sorted(zip(self.ids, scores), key=lambda pair: pair[1], reverse=True)
         return [(chunk_id, float(score)) for chunk_id, score in ranked if score > 0]
 
-    def search(self, query: str, mode: str = "hybrid", top_k: int = DEFAULT_TOP_K) -> list[ScoredChunk]:
+    def search(self, query: str, mode: str = "hybrid", top_k: int = DEFAULT_TOP_K, lexical_weight: float = LEXICAL_WEIGHT) -> list[ScoredChunk]:
         if mode not in MODES:
             raise ValueError(f"Modo desconocido: {mode}. Opciones: {', '.join(MODES)}")
         vector = self.vector_ranking(query) if mode in ("hybrid", "vector") else []
@@ -103,7 +107,9 @@ class Retriever:
         elif mode == "lexical":
             ranked = lexical
         else:
-            fused = reciprocal_rank_fusion([[chunk_id for chunk_id, _ in vector], [chunk_id for chunk_id, _ in lexical]])
+            fused = reciprocal_rank_fusion(
+                [[chunk_id for chunk_id, _ in vector], [chunk_id for chunk_id, _ in lexical]], [1.0, lexical_weight]
+            )
             ranked = sorted(fused.items(), key=lambda pair: pair[1], reverse=True)
 
         return [

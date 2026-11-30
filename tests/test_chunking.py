@@ -71,3 +71,10 @@ def test_sections_and_word_boundary():
     assert [title for title, _, _ in sections(DOC)] == ["Uno", "Dos"]
     assert word_boundary("hola mundo", 7) == 4
     assert word_boundary("hola", 10) == 4
+
+
+def test_long_url_does_not_creep_char_by_char():
+    text = "# T\n## S\n" + "palabra " * 10 + "https://" + "x" * 380 + " fin " + "palabra " * 10
+    chunks = chunk_by_fixed_size("doc.md", text, size=400, overlap=100)
+    assert len(chunks) <= 6
+    assert "fin" in " ".join(c.content for c in chunks)  # no se pierde texto

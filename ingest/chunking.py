@@ -101,8 +101,10 @@ def chunk_by_fixed_size(source: str, text: str, size: int = CHUNK_SIZE, overlap:
     while start < len(text):
         while start < len(text) and text[start].isspace():  # no empezar en un salto de línea
             start += 1
+        if start >= len(text):
+            break
         end = word_boundary(text, start + size)
-        if end <= start:  # una "palabra" más larga que el chunk: cortar igual
+        if end - start < size // 2:  # una palabra muy larga (por ejemplo, una URL): cortar en el tamaño exacto
             end = min(start + size, len(text))
         section = section_at(text, start)
         window = text[start:end].strip()
@@ -115,7 +117,10 @@ def chunk_by_fixed_size(source: str, text: str, size: int = CHUNK_SIZE, overlap:
         ))
         if end >= len(text):
             break
-        start = max(word_boundary(text, end - overlap) + 1, start + 1)
+        next_start = word_boundary(text, end - overlap) + 1
+        # Si retroceder hasta un límite de palabra no deja avanzar al menos medio paso, se solapa
+        # exactamente `overlap` caracteres aunque se corte una palabra.
+        start = next_start if next_start >= start + (size - overlap) // 2 else end - overlap
     return chunks
 
 

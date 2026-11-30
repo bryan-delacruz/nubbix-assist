@@ -70,13 +70,6 @@ def mean(values: list[float]) -> float | None:
 
 # --- Retrieval ---
 
-def retrieval_row(case: dict, strategy: str, ranking: list) -> tuple[dict, dict]:
-    """Métricas de una pregunta. ranking = chunks recuperados en orden (hasta MRR_DEPTH)."""
-    expected = set(case["expected_chunks"][strategy])
-    ids = [item.chunk.chunk_id for item in ranking]
-    return ids, expected
-
-
 def score_retrieval(case: dict, strategy: str, ranking: list, top_k: int) -> dict:
     expected = set(case["expected_chunks"][strategy])
     ids = [item.chunk.chunk_id for item in ranking]
@@ -121,7 +114,7 @@ def run_retrieval(retriever: Retriever, cases: list[dict], top_k: int) -> dict:
     results = {}
     for name, mode, weight in variants:
         rows = [
-            score_retrieval(case, retriever.strategy, retriever.search(case["question"], mode, MRR_DEPTH, lexical_weight=weight), top_k)
+            score_retrieval(case, retriever.strategy, retriever.search(case["question"], mode, max(top_k, MRR_DEPTH), lexical_weight=weight), top_k)
             for case in answerable
         ]
         results[name] = {"summary": summarize_retrieval(rows), "cases": rows}
@@ -245,10 +238,17 @@ def print_generation(results: dict) -> None:
         )
 
 
+def positive_int(value: str) -> int:
+    number = int(value)
+    if number < 1:
+        raise argparse.ArgumentTypeError("debe ser un entero mayor o igual a 1")
+    return number
+
+
 def parse_args(default_provider: str) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Evals de retrieval y generación por estrategia de chunking.")
     parser.add_argument("--strategy", choices=[*STRATEGIES, "all"], default="all")
-    parser.add_argument("--top-k", type=int, default=DEFAULT_TOP_K)
+    parser.add_argument("--top-k", type=positive_int, default=DEFAULT_TOP_K)
     parser.add_argument("--retrieval-only", action="store_true", help="No llama al LLM: solo métricas de retrieval")
     parser.add_argument("--provider", choices=SUPPORTED_PROVIDERS, default=default_provider, help="LLM que responde")
     parser.add_argument("--judge-provider", choices=SUPPORTED_PROVIDERS, default=default_provider, help="LLM juez de groundedness")

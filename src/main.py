@@ -23,12 +23,19 @@ from src.retriever import DEFAULT_TOP_K, MODES, Retriever
 DEFAULT_STRATEGY = "headings"  # la elegida con los evals (ver README, "Comparación de chunking")
 
 
+def positive_int(value: str) -> int:
+    number = int(value)
+    if number < 1:
+        raise argparse.ArgumentTypeError("debe ser un entero mayor o igual a 1")
+    return number
+
+
 def parse_args(default_provider: str) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Pregunta a Nubbix Assist.")
     parser.add_argument("question", help="Pregunta en texto libre")
     parser.add_argument("--strategy", choices=STRATEGIES, default=DEFAULT_STRATEGY)
     parser.add_argument("--mode", choices=MODES, default="hybrid", help="Tipo de búsqueda")
-    parser.add_argument("--top-k", type=int, default=DEFAULT_TOP_K, help="Chunks que recibe el LLM")
+    parser.add_argument("--top-k", type=positive_int, default=DEFAULT_TOP_K, help="Chunks que recibe el LLM")
     parser.add_argument("--provider", choices=SUPPORTED_PROVIDERS, default=default_provider)
     return parser.parse_args()
 

@@ -6,7 +6,7 @@ Proyecto Integrador del Módulo 2 — AI Engineering (Henry). Es un sistema RAG:
 
 | Recall@4 (estrategia elegida) | Groundedness | Rechazo correcto fuera de alcance | Costo por consulta | Tests |
 |---|---|---|---|---|
-| 98,7 % | 100 % (juez: Claude Haiku) | 5/5, sin rechazos indebidos | ~$0,0002 | 110, sin APIs |
+| 98,7 % | 100 % (juez: Claude Haiku) | 5/5, sin rechazos indebidos | ~$0,0002 | 120, sin APIs |
 
 ## Cómo funciona
 
@@ -106,7 +106,7 @@ Guarda el detalle en [`evals/results/`](evals/results/).
 python -m pytest --cov
 ```
 
-110 tests en unos 3 segundos, con 88 % de cobertura de `src/`, `ingest/` y `evals/` (`src/` al 100 %). No llaman a ninguna API: usan un LLM falso, embeddings falsos de bolsa de palabras y un Chroma real en una carpeta temporal. No tocan `data/chroma/` ni `data/metrics.jsonl`.
+120 tests en unos 3 segundos, con 88 % de cobertura de `src/`, `ingest/` y `evals/` (`src/` al 100 %). No llaman a ninguna API: usan un LLM falso, embeddings falsos de bolsa de palabras y un Chroma real en una carpeta temporal. No tocan `data/chroma/` ni `data/metrics.jsonl`.
 
 ## Corpus
 
@@ -131,7 +131,7 @@ Por qué esos parámetros: una sección ocupa entre 300 y 650 caracteres, así q
 
 ## Golden dataset
 
-[`evals/dataset.jsonl`](evals/dataset.jsonl): **42 preguntas**, 37 con respuesta y 5 fuera de alcance.
+[`evals/dataset.jsonl`](evals/dataset.jsonl): **44 preguntas**, 39 con respuesta y 5 fuera de alcance.
 
 | Tipo | Cantidad | Ejemplo |
 |---|---|---|
@@ -142,37 +142,38 @@ Por qué esos parámetros: una sección ocupa entre 300 y 650 caracteres, así q
 | cross_doc | 3 | ¿Cuánta plata tengo por año para capacitación y cómo la rindo? (HR + Finance) |
 | cross_section | 3 | Si me roban la notebook en un viaje, ¿qué hago y puedo pedir reintegro? |
 | multi_part | 2 | Me voy de la empresa: ¿qué pasa con mis accesos y con la notebook? |
+| partial_scope | 2 | ¿Cuántos días me dan por casamiento y la oficina tiene estacionamiento? (responde una parte, no rechaza todo) |
 | out_of_scope | 5 | ¿Nubbix tiene estacionamiento para empleados? |
 
 **Cómo se etiquetó:** cada pregunta guarda la frase exacta del corpus que la responde ([`evals/questions.py`](evals/questions.py)). `python -m evals.label` marca como esperados, **para cada estrategia**, los chunks que contienen esa frase. Las 2 estrategias se etiquetan con el mismo criterio, y el script falla si una frase no aparece completa en algún chunk. Las preguntas las propuso la IA y se revisaron contra el corpus una por una.
 
 ## Resultados: comparación de chunking
 
-Mismo dataset, mismo `top_k = 4`, mismo modelo de embeddings. 37 preguntas con respuesta.
+Mismo dataset, mismo `top_k = 4`, mismo modelo de embeddings. 39 preguntas con respuesta.
 
 | Estrategia | Modo | Precision@4 | Recall@4 | Hit rate@4 | MRR |
 |---|---|---|---|---|---|
-| headings | vector | 29,7 % | 100 % | 100 % | 0,960 |
-| headings | lexical | 25,7 % | 87,8 % | 89,2 % | 0,824 |
-| **headings** | **hybrid (peso léxico 0,5)** | **29,0 %** | **98,7 %** | **100 %** | **0,905** |
-| fixed | vector | 33,8 % | 100 % | 100 % | 0,858 |
-| fixed | lexical | 27,7 % | 83,8 % | 89,2 % | 0,729 |
-| fixed | hybrid (peso léxico 0,5) | 31,1 % | 94,6 % | 97,3 % | 0,858 |
+| headings | vector | 29,5 % | 100 % | 100 % | 0,962 |
+| headings | lexical | 25,6 % | 88,5 % | 89,7 % | 0,814 |
+| **headings** | **hybrid (peso léxico 0,5)** | **28,8 %** | **98,7 %** | **100 %** | **0,910** |
+| fixed | vector | 34,0 % | 100 % | 100 % | 0,865 |
+| fixed | lexical | 26,9 % | 82,0 % | 87,2 % | 0,722 |
+| fixed | hybrid (peso léxico 0,5) | 32,0 % | 96,2 % | 97,4 % | 0,865 |
 
 Generación con búsqueda híbrida (respuestas de `gpt-6-luna`, juez `claude-haiku-5-5`):
 
 | Estrategia | Groundedness | Respuestas 100 % fundadas | Cita un chunk esperado | Rechazo correcto | Rechazo indebido | Costo de la corrida |
 |---|---|---|---|---|---|---|
-| **headings** | **100 %** | **100 %** | **100 %** | 5/5 | 0/37 | $0,0137 |
-| fixed | 98,6 % | 97,2 % | 94,4 % | 5/5 | 1/37 | $0,0130 |
+| **headings** | **100 %** | **100 %** | **100 %** | 5/5 | 0/39 | $0,0138 |
+| fixed | 94,7 % | 92,1 % | 92,1 % | 5/5 | 1/39 | $0,0135 |
 
 Fuente: [`evals/results/summary.json`](evals/results/summary.json) y el detalle por pregunta en `headings.json` y `fixed.json`.
 
 **Decisión: `headings`.** Gana en lo que más importa para un asistente que cita:
-- **Recall:** 98,7 % contra 94,6 % con búsqueda híbrida. Con `fixed`, una pregunta que necesita 2 secciones (q29, sobre facturas) pierde una de las 2: la ventana que la contiene empieza en otra sección.
-- **MRR:** 0,905 contra 0,858: el chunk correcto llega más arriba.
-- **Generación:** 100 % de respuestas fundadas contra 97,2 %. En `fixed` hubo una respuesta parcial (q22): la ventana citada terminaba justo antes de "canjeable en la plataforma de beneficios" y el modelo usó un dato de otra ventana sin citarla. Y un rechazo indebido (q29), por el recall que faltaba.
-- **Trade-off:** `fixed` tiene mejor precision (31,1 % contra 29,0 %), pero no porque recupere mejor: el solapamiento repite cada frase en hasta 2 chunks, así que hay más chunks que cuentan como esperados. El techo de precision@4 es 29,7 % para `headings` y 34,5 % para `fixed` (chunks esperados por pregunta ÷ 4): las 2 están cerca de su techo. Por eso precision se lee junto con recall y MRR.
+- **Recall:** 98,7 % contra 96,2 % con búsqueda híbrida. Con `fixed`, una pregunta que necesita 2 secciones (q29, sobre facturas) pierde una de las 2: la ventana que la contiene empieza en otra sección.
+- **MRR:** 0,910 contra 0,865: el chunk correcto llega más arriba.
+- **Generación:** 100 % de respuestas fundadas contra 92,1 %. Los problemas de `fixed` vienen de los cortes: en q22 la ventana citada terminaba justo antes de "canjeable en la plataforma de beneficios" y el modelo usó ese dato sin citar la ventana que lo tenía; en q18 citó la ventana vecina a la que contenía la licencia por fallecimiento. Y hubo un rechazo indebido (q29), por el recall que faltaba.
+- **Trade-off:** `fixed` tiene mejor precision (32,0 % contra 28,8 %), pero no porque recupere mejor: el solapamiento repite cada frase en hasta 2 chunks, así que hay más chunks que cuentan como esperados. El techo de precision@4 es 29,5 % para `headings` y 34,6 % para `fixed` (chunks esperados por pregunta ÷ 4): las 2 están cerca de su techo. Por eso precision se lee junto con recall y MRR.
 
 ## Búsqueda híbrida
 
@@ -182,8 +183,8 @@ Fuente: [`evals/results/summary.json`](evals/results/summary.json) y el detalle 
 
 - **Por qué RRF y no una suma de puntajes:** el coseno va de 0 a 1 y BM25 no tiene tope. RRF solo usa posiciones, así que no hace falta normalizar ni calibrar escalas.
 - **k = 60:** el valor del paper original (Cormack et al., 2009). Suaviza la diferencia entre el puesto 1 y el 2.
-- **Peso léxico 0,5:** se compararon 1, 0,5 y 0,25. Con 0,5 el recall es igual que con 1 y el MRR sube (0,892 a 0,905 en `headings`, 0,835 a 0,858 en `fixed`). Este peso se eligió con el mismo dataset que se reporta: es un ajuste chico, pero no es una medición independiente.
-- **Léxica:** BM25 (`rank-bm25`) sobre palabras en minúsculas y sin acentos, sin palabras vacías. Conserva términos como `#people-avisos`, `25,000` e `it@nubbix.com`. El índice BM25 se arma en memoria con los textos guardados en Chroma, sin re-indexar.
+- **Peso léxico 0,5:** se compararon 1, 0,5 y 0,25. Con 0,5 el MRR sube (0,897 a 0,910 en `headings`, 0,843 a 0,865 en `fixed`) y el recall se mantiene en `headings` y sube en `fixed` (94,9 % a 96,2 %). Este peso se eligió con el mismo dataset que se reporta: es un ajuste chico, pero no es una medición independiente.
+- **Léxica:** BM25 (`rank-bm25`) sobre palabras en minúsculas y sin acentos, sin palabras vacías. Conserva enteros términos como `#people-avisos`, `25,000` e `it@nubbix.com`. El índice BM25 se arma en memoria con los textos guardados en Chroma, sin re-indexar.
 
 **Dónde cada búsqueda rescata a la otra** (posición del primer chunk correcto, de `evals/results/*.json`):
 
@@ -203,8 +204,10 @@ El prompt define una frase fija de rechazo ([`prompts/answer.yaml`](prompts/answ
 
 | Estrategia | Fuera de alcance rechazadas | Preguntas con respuesta rechazadas por error |
 |---|---|---|
-| headings | 5/5 | 0/37 |
-| fixed | 5/5 | 1/37 (q29) |
+| headings | 5/5 | 0/39 |
+| fixed | 5/5 | 1/39 (q29) |
+
+Si solo una parte de la pregunta está fuera de alcance, el asistente responde la parte que sí está y aclara la otra (q43 y q44): solo cuenta como rechazo una respuesta que es únicamente la frase de rechazo.
 
 Ejemplo, una pregunta con una trampa: el corpus habla de la licencia del progenitor **no gestante**, pero no de la persona gestante.
 
@@ -248,14 +251,14 @@ Un LLM juez ([`prompts/judge.yaml`](prompts/judge.yaml)) recibe la pregunta, la 
 |---|---|
 | Indexar las 2 estrategias | ~$0,0001 |
 | Una consulta (embedding + respuesta) | ~$0,0001 a $0,0002 |
-| Evals completos (84 respuestas + 73 juicios) | ~$0,027 |
+| Evals completos (88 respuestas + 77 juicios) | ~$0,027 |
 
 ## Limitaciones
 
-- **Corpus y dataset chicos:** 18 secciones y 42 preguntas. Una pregunta equivale a 2,7 puntos de recall; las diferencias entre estrategias son consistentes, pero no estadísticamente fuertes.
+- **Corpus y dataset chicos:** 18 secciones y 44 preguntas. Una pregunta equivale a 2,6 puntos de recall; las diferencias entre estrategias son consistentes, pero no estadísticamente fuertes.
 - **El peso léxico se ajustó con el mismo dataset que se reporta.**
 - **Cada número sale de una corrida:** el LLM no responde siempre igual.
-- **El juez también es un LLM:** puede equivocarse. Sus veredictos `partial` se revisaron a mano (ver q22).
+- **El juez también es un LLM:** puede equivocarse. Sus veredictos `partial` y `not_grounded` se revisaron a mano (ver q18 y q22).
 - **Las preguntas las propuso la IA:** se revisaron contra el corpus, pero sin una segunda persona.
 - **La consulta no tiene guardrails de seguridad** como el M1 (injection, exfiltración): queda como trabajo futuro.
 - No se implementaron los extra credits (re-ranking, query rewriting, UI).
@@ -277,7 +280,7 @@ evals/questions.py  preguntas con su evidencia
 evals/label.py      genera dataset.jsonl con los chunks esperados por estrategia
 evals/runner.py     métricas de retrieval y generación
 evals/results/      resultados de cada corrida
-tests/              110 tests de pytest, sin APIs
+tests/              120 tests de pytest, sin APIs
 docs/ai-usage.md    cómo se usó IA en el desarrollo
 ```
 

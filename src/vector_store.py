@@ -44,12 +44,13 @@ def rebuild_collection(chunks: list[Chunk], vectors: list[list[float]], embeddin
 
 def open_collection(strategy: str, path: Path | None = None):
     """Abre la colección ya indexada. Falla con un mensaje claro si falta correr la ingesta."""
-    try:
-        return client(path).get_collection(collection_name(strategy), embedding_function=None)
-    except Exception as error:  # Chroma lanza distintos tipos según la versión
+    db = client(path)
+    name = collection_name(strategy)
+    if name not in [collection.name for collection in db.list_collections()]:
         raise RuntimeError(
             f"No existe el índice de la estrategia '{strategy}'. Corre primero: python -m ingest.ingest --strategy {strategy}"
-        ) from error
+        )
+    return db.get_collection(name, embedding_function=None)  # otros errores de Chroma se muestran tal cual
 
 
 def all_chunks(collection) -> list[Chunk]:

@@ -38,7 +38,7 @@ a al algo como con cual cuales cuando cuanto cuanta cuantos cuantas de del donde
 hay la las le lo los me mi mis o para pero por puedo que se si sin sobre su sus te tengo tiene tu un una
 uno y ya yo nubbix
 """.split())
-TOKEN = re.compile(r"#?[a-z0-9]+(?:[-.,][a-z0-9]+)*")
+TOKEN = re.compile(r"#?[a-z0-9]+(?:[-.,@][a-z0-9]+)*")
 
 
 @dataclass(frozen=True)
@@ -95,6 +95,8 @@ class Retriever:
         return [(chunk_id, float(score)) for chunk_id, score in ranked if score > 0]
 
     def search(self, query: str, mode: str = "hybrid", top_k: int = DEFAULT_TOP_K, lexical_weight: float = LEXICAL_WEIGHT) -> list[ScoredChunk]:
+        if top_k < 1:
+            raise ValueError(f"top_k debe ser al menos 1 (recibido: {top_k})")
         if mode not in MODES:
             raise ValueError(f"Modo desconocido: {mode}. Opciones: {', '.join(MODES)}")
         vector = self.vector_ranking(query) if mode in ("hybrid", "vector") else []

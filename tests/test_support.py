@@ -170,3 +170,9 @@ def test_cli_without_index_exits_2(tmp_path, embedder, monkeypatch, capsys):
     monkeypatch.setattr("src.vector_store.CHROMA_DIR", tmp_path / "vacío")
     code, out = run_cli(monkeypatch, capsys, embedder, FakeProvider(), "hola")
     assert code == 2 and "ingest" in out.err
+
+
+@pytest.mark.parametrize("value", ["0", "-3"])
+def test_cli_rejects_non_positive_top_k(index, embedder, monkeypatch, capsys, value):
+    code, out = run_cli(monkeypatch, capsys, embedder, FakeProvider(), "hola", "--top-k", value)
+    assert code == 2 and "mayor o igual a 1" in out.err

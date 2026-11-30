@@ -9,6 +9,7 @@ from src.retriever import Retriever, reciprocal_rank_fusion, tokenize
 def test_tokenize_keeps_exact_terms():
     tokens = tokenize("¿En qué canal aviso? #people-avisos, $25,000 ARS e it@nubbix.com")
     assert "#people-avisos" in tokens
+    assert "it@nubbix.com" in tokens
     assert "25,000" in tokens
     assert "canal" in tokens and "aviso" in tokens
     assert "que" not in tokens and "en" not in tokens  # palabras vacías
@@ -82,3 +83,18 @@ def test_embedding_tokens_are_counted(retriever):
 def test_unknown_mode(retriever):
     with pytest.raises(ValueError, match="Modo desconocido"):
         retriever.search("hola", mode="semantic")
+
+
+@pytest.mark.parametrize("top_k", [0, -1])
+def test_top_k_must_be_positive(retriever, top_k):
+    with pytest.raises(ValueError, match="top_k"):
+        retriever.search("vacaciones", top_k=top_k)
+
+
+def test_other_chroma_errors_are_not_hidden(index, monkeypatch):
+    def broken(*args, **kwargs):
+        raise OSError("disco bloqueado")
+
+    monkeypatch.setattr(vector_store.chromadb, "PersistentClient", broken)
+    with pytest.raises(OSError, match="disco bloqueado"):
+        vector_store.open_collection("headings")

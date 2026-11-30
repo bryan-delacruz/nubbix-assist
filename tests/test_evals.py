@@ -129,3 +129,9 @@ def test_summarize_generation_counts_false_refusals():
 
 def test_pct():
     assert runner.pct(None) == "-" and runner.pct(0.5) == "50.0%"
+
+
+def test_retrieval_depth_covers_large_top_k(retriever):
+    cases = [json.loads(line) for line in DATASET_PATH.read_text(encoding="utf-8").splitlines()][:2]
+    row = run_retrieval(retriever, cases, top_k=12)["vector"]["cases"][0]
+    assert len(row["retrieved"]) == 12

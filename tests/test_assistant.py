@@ -120,3 +120,22 @@ def test_extract_json_and_resolve_citations(retriever):
     assert [item.chunk.chunk_id for item in cited] == [first]  # sin repetidos
     assert dropped == ["nope.md_1"]
     assert isinstance(cited[0], ScoredChunk)
+
+
+def test_partial_refusal_keeps_answer_and_citations(retriever, prompt):
+    text = f"Te corresponden 10 días [{VACATIONS}]. Sobre el estacionamiento: {prompt.refusal}"
+    result = ask(QUESTION + " ¿Y hay estacionamiento?", retriever, FakeProvider(answer_json(text, [VACATIONS])), prompt, metrics_path=None)
+    assert result.status == "ok"
+    assert [ref.chunk_id for ref in result.response.chunks_related] == [VACATIONS]
+
+
+def test_refusal_with_extra_punctuation_still_counts(retriever, prompt):
+    result = ask("¿Gimnasio?", retriever, FakeProvider(answer_json(f"  {prompt.refusal.rstrip('.')}  ", [])), prompt, metrics_path=None)
+    assert result.status == "no_answer"
+
+
+def test_dropped_citation_is_removed_from_text(retriever, prompt):
+    text = f"Dato [{VACATIONS}] y otro [it_manual.md_99]."
+    result = ask(QUESTION, retriever, FakeProvider(answer_json(text, [VACATIONS])), prompt, metrics_path=None)
+    assert "it_manual.md_99" not in result.response.system_answer
+    assert f"[{VACATIONS}]" in result.response.system_answer

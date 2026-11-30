@@ -71,8 +71,24 @@ def to_ref(item: ScoredChunk) -> ChunkRef:
     return ChunkRef(chunk_id=chunk.chunk_id, source=chunk.source, section=chunk.section, content=chunk.content, score=item.score)
 
 
+def normalize_text(text: str) -> str:
+    return re.sub(r"[\W_]+", " ", text.lower()).strip()
+
+
 def is_refusal(answer: str, prompt: Prompt) -> bool:
-    return bool(prompt.refusal) and prompt.refusal.lower().rstrip(".") in answer.lower()
+    """Rechazo total: la respuesta es solo la frase de rechazo.
+
+    Una respuesta de varias partes puede incluir la frase para la parte que falta (regla 3 del
+    prompt) y seguir siendo una respuesta válida con citas: esa no cuenta como rechazo.
+    """
+    return bool(prompt.refusal) and normalize_text(answer) == normalize_text(prompt.refusal)
+
+
+def remove_citations(answer: str, chunk_ids: list[str]) -> str:
+    """Quita del texto las citas [id] que no se pueden rastrear (chunks que el modelo no recibió)."""
+    for chunk_id in chunk_ids:
+        answer = answer.replace(f" [{chunk_id}]", "").replace(f"[{chunk_id}]", "")
+    return answer
 
 
 def ask(
@@ -139,7 +155,8 @@ def _ask(question: str, retriever: Retriever, provider: LLMProvider, prompt: Pro
 
         refused = is_refusal(answer.answer, prompt)
         cited, dropped = ([], []) if refused else resolve_citations(answer, retrieved)
-        response = AssistResponse(user_question=question, system_answer=answer.answer, chunks_related=[to_ref(item) for item in cited])
+        text = remove_citations(answer.answer, dropped)
+        response = AssistResponse(user_question=question, system_answer=text, chunks_related=[to_ref(item) for item in cited])
         return AssistResult(
             response, "no_answer" if refused else "ok", retrieved, attempt, input_tokens, output_tokens,
             dropped_citations=dropped,

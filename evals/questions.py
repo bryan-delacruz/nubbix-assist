@@ -2,7 +2,7 @@
 
 Cada pregunta tiene:
 - type: direct | synonym | exact_term | distractor | cross_doc (otro documento) | cross_section (otra sección)
-  | multi_part | out_of_scope
+  | multi_part | partial_scope (una parte fuera de alcance) | out_of_scope
 - evidence: frases copiadas tal cual del corpus. Cada frase es un dato que la respuesta necesita.
   Las preguntas out_of_scope no tienen evidencia: la respuesta correcta es el rechazo.
 
@@ -96,6 +96,12 @@ QUESTIONS = [
      ["Las credenciales y tokens de API personales deben rotarse o revocarse"]),
     ("q42", "exact_term", "¿Para qué gasto es el tope de $25,000 ARS?",
      ["almuerzo/cena corporativa en viajes es de $25,000 ARS"]),
+
+    # --- Una parte con respuesta y otra fuera de alcance: responder la primera, no rechazar todo ---
+    ("q43", "partial_scope", "¿Cuántos días me dan por casamiento y la oficina tiene estacionamiento?",
+     ["Matrimonio: 10 días corridos"]),
+    ("q44", "partial_scope", "¿Cuánto es el estipendio de home office y Nubbix paga el gimnasio?",
+     ["El estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS"]),
 
     # --- Fuera de alcance: la respuesta correcta es el rechazo ---
     ("q32", "out_of_scope", "¿Nubbix tiene estacionamiento para empleados en la oficina?", []),

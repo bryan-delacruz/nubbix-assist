@@ -48,8 +48,12 @@ class AnswerQuestion:
         started = time.perf_counter()
         question = question.strip()
         tokens_before = self.retriever.embedding_tokens
+        rewrite_before = self.retriever.rewrite_tokens
         result = self._answer(question, mode, top_k)
         result.embedding_tokens = self.retriever.embedding_tokens - tokens_before
+        # La reformulación (multi-query) también usa el LLM: sus tokens se suman al costo de la consulta.
+        result.input_tokens += self.retriever.rewrite_tokens[0] - rewrite_before[0]
+        result.output_tokens += self.retriever.rewrite_tokens[1] - rewrite_before[1]
         result.latency_s = time.perf_counter() - started
         if self.metrics is not None:
             self.metrics.record(self._metrics_entry(result, mode, top_k))
@@ -58,6 +62,7 @@ class AnswerQuestion:
     def _metrics_entry(self, result: AssistResult, mode: str, top_k: int) -> dict:
         return {
             "strategy": self.retriever.strategy, "mode": mode, "top_k": top_k,
+            "rewrite": self.retriever.rewriter is not None, "rerank": self.retriever.reranker is not None,
             "provider": self.llm.name, "model": self.llm.model, "embedding_model": self.retriever.embedder.model,
             "prompt_version": self.prompt.version, "status": result.status, "attempts": result.attempts,
             "cited_chunks": len(result.response.chunks_related), "input_tokens": result.input_tokens,

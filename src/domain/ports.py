@@ -12,7 +12,7 @@ buscar no depende de los métodos para escribir el índice.
 from abc import ABC, abstractmethod
 from typing import Protocol
 
-from src.domain.models import Chunk, EmbeddingResult, LLMResponse, Prompt
+from src.domain.models import Chunk, EmbeddingResult, LLMResponse, Prompt, RewriteResult, ScoredChunk
 
 
 class Embedder(Protocol):
@@ -50,6 +50,22 @@ class LexicalSearch(Protocol):
 
     def rank(self, query: str) -> list[tuple[str, float]]:
         """IDs de chunks con puntaje mayor que 0, el mejor primero."""
+        ...
+
+
+class QueryRewriter(Protocol):
+    """Genera variantes de una pregunta mal formulada (multi-query). Extra credit."""
+
+    def rewrite(self, question: str) -> RewriteResult: ...
+
+
+class Reranker(Protocol):
+    """Reordena candidatos comparando la pregunta con cada chunk completo. Extra credit."""
+
+    model: str
+
+    def rerank(self, query: str, candidates: list[ScoredChunk]) -> list[ScoredChunk]:
+        """Los mismos chunks, del más relevante al menos, con el puntaje del reranker."""
         ...
 
 

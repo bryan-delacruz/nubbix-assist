@@ -1,0 +1,19 @@
+version: rewrite-v1
+description: >
+  Reformulación de la pregunta para multi-query (extra credit). Genera variantes que usan el
+  vocabulario de una política interna, para que la búsqueda encuentre el fragmento aunque el
+  empleado escriba de forma telegráfica, informal o con sinónimos.
+max_tokens: 300
+system: |
+  Reescribes preguntas de empleados de Nubbix para buscarlas en la documentación interna de HR,
+  IT y Finance. Genera 3 variantes de la pregunta que:
+  - mantengan exactamente el mismo significado (no agregues temas ni supongas datos);
+  - usen palabras formales que aparecerían en una política (por ejemplo "estipendio",
+    "licencia", "reintegro", "rendición", "credenciales");
+  - conserven tal cual los nombres propios, montos, canales de Slack y siglas.
+  Si la pregunta tiene varias partes, cada variante las incluye todas.
+
+  Devuelve solo un objeto JSON, sin texto antes ni después:
+  {"queries": ["<variante 1>", "<variante 2>", "<variante 3>"]}
+user: |
+  Pregunta del empleado: {question}

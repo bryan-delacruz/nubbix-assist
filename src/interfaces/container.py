@@ -13,8 +13,10 @@ from src.domain.ports import Embedder, LLMProvider, MetricsRecorder
 from src.infrastructure.bm25_index import BM25Index
 from src.infrastructure.chroma_index import ChromaIndex
 from src.infrastructure.config import Settings, load_settings
+from src.infrastructure.cross_encoder_reranker import CrossEncoderReranker
 from src.infrastructure.jsonl_metrics import JsonlMetricsRecorder
 from src.infrastructure.llm.factory import build_provider
+from src.infrastructure.llm_query_rewriter import LLMQueryRewriter
 from src.infrastructure.openai_embedder import OpenAIEmbedder
 from src.infrastructure.yaml_prompts import YamlPromptRepository
 
@@ -25,6 +27,7 @@ class Container:
         self.index_dir = index_dir
         self.prompts = YamlPromptRepository()
         self._embedder: Embedder | None = None
+        self._reranker: CrossEncoderReranker | None = None
 
     def embedder(self) -> Embedder:
         if self._embedder is None:
@@ -34,13 +37,26 @@ class Container:
     def llm(self, provider: str | None = None) -> LLMProvider:
         return build_provider(provider or self.settings.default_provider, self.settings)
 
-    def retriever(self, strategy: str) -> HybridRetriever:
+    def reranker(self) -> CrossEncoderReranker:
+        if self._reranker is None:  # el modelo pesa: se comparte entre retrievers
+            self._reranker = CrossEncoderReranker(self.settings.rerank_model)
+        return self._reranker
+
+    def retriever(self, strategy: str, rewrite: bool = False, rerank: bool = False, provider: str | None = None) -> HybridRetriever:
         index = ChromaIndex(strategy, self.index_dir)
         chunks = index.chunks()
-        return HybridRetriever(strategy, self.embedder(), index, BM25Index(chunks), chunks)
+        rewriter = LLMQueryRewriter(self.llm(provider), self.prompts.load("rewrite")) if rewrite else None
+        return HybridRetriever(
+            strategy, self.embedder(), index, BM25Index(chunks), chunks,
+            rewriter=rewriter, reranker=self.reranker() if rerank else None,
+        )
 
-    def answer_question(self, strategy: str, provider: str | None = None, metrics: MetricsRecorder | None = None) -> AnswerQuestion:
-        return AnswerQuestion(self.retriever(strategy), self.llm(provider), self.prompts.load("answer"), metrics)
+    def answer_question(
+        self, strategy: str, provider: str | None = None, metrics: MetricsRecorder | None = None,
+        rewrite: bool = False, rerank: bool = False,
+    ) -> AnswerQuestion:
+        retriever = self.retriever(strategy, rewrite, rerank, provider)
+        return AnswerQuestion(retriever, self.llm(provider), self.prompts.load("answer"), metrics)
 
     def metrics(self) -> MetricsRecorder:
         return JsonlMetricsRecorder()

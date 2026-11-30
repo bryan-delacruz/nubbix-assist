@@ -3,6 +3,7 @@
 Uso:
     python -m src.main "¿Con cuánta anticipación tengo que pedir las vacaciones?"
     python -m src.main "¿Qué hago si me roban la notebook?" --strategy fixed --mode vector --top-k 5
+    python -m src.main "plata internet casa" --rewrite --rerank       # extra credits
 
 stdout recibe solo el JSON {user_question, system_answer, chunks_related}. Los avisos van a stderr.
 Código de salida: 0 si respondió (también si respondió que no tiene la información), 1 si falló y
@@ -35,6 +36,8 @@ def parse_args(default_provider: str, argv: list[str] | None = None) -> argparse
     parser.add_argument("--mode", choices=MODES, default="hybrid", help="Tipo de búsqueda")
     parser.add_argument("--top-k", type=positive_int, default=DEFAULT_TOP_K, help="Chunks que recibe el LLM")
     parser.add_argument("--provider", choices=SUPPORTED_PROVIDERS, default=default_provider)
+    parser.add_argument("--rewrite", action="store_true", help="Extra credit: reformula la pregunta y busca con varias variantes")
+    parser.add_argument("--rerank", action="store_true", help="Extra credit: reordena los candidatos con un cross-encoder local")
     return parser.parse_args(argv)
 
 
@@ -42,7 +45,7 @@ def main(argv: list[str] | None = None, container: Container | None = None) -> N
     try:
         container = container or Container()
         args = parse_args(container.settings.default_provider, argv)
-        answer = container.answer_question(args.strategy, args.provider, container.metrics())
+        answer = container.answer_question(args.strategy, args.provider, container.metrics(), rewrite=args.rewrite, rerank=args.rerank)
     except (ValueError, RuntimeError) as error:
         print(f"Error de configuración: {error}", file=sys.stderr)
         sys.exit(2)

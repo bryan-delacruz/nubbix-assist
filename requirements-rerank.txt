@@ -1,0 +1,5 @@
+# Dependencias opcionales del re-ranking con cross-encoder (extra credit).
+# Instalar con: uv pip install -r requirements-rerank.txt
+# El modelo (~470 MB) se descarga de Hugging Face la primera vez que se usa.
+sentence-transformers==6.3.0
+torch==2.15.0

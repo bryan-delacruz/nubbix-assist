@@ -200,3 +200,15 @@ def test_container_builds_real_adapters(monkeypatch):
     assert container.embedder() is container.embedder()  # se crea una sola vez
     assert container.llm("openai").name == "openai"
     assert isinstance(container.metrics(), JsonlMetricsRecorder)
+
+
+# --- UI de Streamlit (solo las funciones puras; la UI se probó en el navegador) ---
+
+def test_streamlit_citations_become_links():
+    from src.interfaces.streamlit_app import anchor, highlight, link_citations
+
+    text = link_citations("10 días [hr_policies.md_0] y [it_manual.md_9].", {"hr_policies.md_0"})
+    assert f"[hr_policies.md_0](#{anchor('hr_policies.md_0')})" in text
+    assert "[it_manual.md_9]" in text and "(#chunk-it-manual-md-9)" not in text  # sin chunk citado, sin link
+    doc = "# Doc\n## S\nMatrimonio: 10 días corridos."
+    assert "<mark>## S\nMatrimonio: 10 días corridos.</mark>" in highlight(doc, "# Doc\n## S\nMatrimonio: 10 días corridos.")

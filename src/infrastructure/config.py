@@ -19,6 +19,7 @@ class Settings:
     openai_model: str
     openai_reasoning_effort: str
     embedding_model: str
+    rerank_model: str
 
 
 def load_settings() -> Settings:
@@ -41,6 +42,7 @@ def load_settings() -> Settings:
         openai_model=os.getenv("OPENAI_MODEL", "gpt-6-luna"),
         openai_reasoning_effort=os.getenv("OPENAI_REASONING_EFFORT", "none").strip().lower(),
         embedding_model=os.getenv("EMBEDDING_MODEL", "text-embedding-3-small"),
+        rerank_model=os.getenv("RERANK_MODEL", "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"),
     )
 
 

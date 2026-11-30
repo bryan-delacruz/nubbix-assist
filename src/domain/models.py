@@ -29,6 +29,13 @@ class EmbeddingResult:
 
 
 @dataclass(frozen=True)
+class RewriteResult:
+    queries: list[str]  # la pregunta original primero, después las variantes
+    input_tokens: int = 0
+    output_tokens: int = 0
+
+
+@dataclass(frozen=True)
 class LLMResponse:
     """Lo que devuelve cualquier proveedor de LLM, en el mismo formato."""
 

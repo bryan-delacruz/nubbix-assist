@@ -1,0 +1,29 @@
+# Credenciales: nunca se suben. Solo se versiona .env.example
+.env
+
+# Entorno virtual y dependencias instaladas
+.venv/
+
+# Índice vectorial: se regenera con la ingesta (python -m ingest.ingest)
+data/chroma/
+
+# Archivos generados por Python y pytest
+__pycache__/
+*.pyc
+.coverage
+.pytest_cache/
+
+# Archivos locales del sistema y del editor
+.DS_Store
+.vscode/
+.idea/
+
+# Corridas parciales de evals (--limit)
+evals/results/*_limit*.json
+
+# Zip original del corpus (los archivos ya están en data/corpus/)
+corpus-*.zip
+
+# Material local del curso (no se publica): consigna transcrita y corpus descomprimido
+consigna/
+/corpus/

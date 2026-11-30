@@ -30,3 +30,6 @@ consigna/
 
 # Corridas solo de retrieval (python -m evals.runner --retrieval-only)
 evals/results/*_retrieval.json
+
+# Configuración local de Claude Code
+.claude/

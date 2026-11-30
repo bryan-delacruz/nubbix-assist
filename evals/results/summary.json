@@ -1,8 +1,8 @@
 {
-  "run_at": "2026-11-30T04:35:09+00:00",
+  "run_at": "2026-11-30T05:15:00+00:00",
   "top_k": 4,
   "embedding_model": "text-embedding-3-small",
-  "dataset_size": 44,
+  "dataset_size": 52,
   "provider": "openai",
   "model": "gpt-6-luna",
   "judge_provider": "anthropic",
@@ -12,12 +12,19 @@
   "retrieval": {
     "headings": {
       "vector": {
-        "n": 39,
-        "precision": 0.2949,
-        "recall": 1.0,
-        "hit_rate": 1.0,
-        "mrr": 0.9615,
+        "n": 47,
+        "precision": 0.2819,
+        "recall": 0.9787,
+        "hit_rate": 0.9787,
+        "mrr": 0.9362,
         "by_type": {
+          "badly_phrased": {
+            "n": 8,
+            "precision": 0.2188,
+            "recall": 0.875,
+            "hit_rate": 0.875,
+            "mrr": 0.8125
+          },
           "cross_doc": {
             "n": 3,
             "precision": 0.5,
@@ -77,12 +84,19 @@
         }
       },
       "lexical": {
-        "n": 39,
-        "precision": 0.2564,
-        "recall": 0.8846,
-        "hit_rate": 0.8974,
-        "mrr": 0.8141,
+        "n": 47,
+        "precision": 0.2234,
+        "recall": 0.7766,
+        "hit_rate": 0.7872,
+        "mrr": 0.7105,
         "by_type": {
+          "badly_phrased": {
+            "n": 8,
+            "precision": 0.0625,
+            "recall": 0.25,
+            "hit_rate": 0.25,
+            "mrr": 0.2054
+          },
           "cross_doc": {
             "n": 3,
             "precision": 0.5,
@@ -142,12 +156,19 @@
         }
       },
       "hybrid_w1": {
-        "n": 39,
-        "precision": 0.2885,
-        "recall": 0.9872,
-        "hit_rate": 1.0,
-        "mrr": 0.8974,
+        "n": 47,
+        "precision": 0.2766,
+        "recall": 0.9681,
+        "hit_rate": 0.9787,
+        "mrr": 0.867,
         "by_type": {
+          "badly_phrased": {
+            "n": 8,
+            "precision": 0.2188,
+            "recall": 0.875,
+            "hit_rate": 0.875,
+            "mrr": 0.7188
+          },
           "cross_doc": {
             "n": 3,
             "precision": 0.5,
@@ -207,12 +228,19 @@
         }
       },
       "hybrid_w0.5": {
-        "n": 39,
-        "precision": 0.2885,
-        "recall": 0.9872,
-        "hit_rate": 1.0,
-        "mrr": 0.9103,
+        "n": 47,
+        "precision": 0.2766,
+        "recall": 0.9681,
+        "hit_rate": 0.9787,
+        "mrr": 0.8777,
         "by_type": {
+          "badly_phrased": {
+            "n": 8,
+            "precision": 0.2188,
+            "recall": 0.875,
+            "hit_rate": 0.875,
+            "mrr": 0.7188
+          },
           "cross_doc": {
             "n": 3,
             "precision": 0.5,
@@ -272,12 +300,19 @@
         }
       },
       "hybrid_w0.25": {
-        "n": 39,
-        "precision": 0.2885,
-        "recall": 0.9872,
-        "hit_rate": 1.0,
-        "mrr": 0.9103,
+        "n": 47,
+        "precision": 0.2766,
+        "recall": 0.9681,
+        "hit_rate": 0.9787,
+        "mrr": 0.8883,
         "by_type": {
+          "badly_phrased": {
+            "n": 8,
+            "precision": 0.2188,
+            "recall": 0.875,
+            "hit_rate": 0.875,
+            "mrr": 0.7812
+          },
           "cross_doc": {
             "n": 3,
             "precision": 0.5,
@@ -339,12 +374,19 @@
     },
     "fixed": {
       "vector": {
-        "n": 39,
-        "precision": 0.3397,
-        "recall": 1.0,
-        "hit_rate": 1.0,
-        "mrr": 0.8654,
+        "n": 47,
+        "precision": 0.3191,
+        "recall": 0.9574,
+        "hit_rate": 0.9574,
+        "mrr": 0.834,
         "by_type": {
+          "badly_phrased": {
+            "n": 8,
+            "precision": 0.2188,
+            "recall": 0.75,
+            "hit_rate": 0.75,
+            "mrr": 0.6813
+          },
           "cross_doc": {
             "n": 3,
             "precision": 0.5,
@@ -404,12 +446,19 @@
         }
       },
       "lexical": {
-        "n": 39,
-        "precision": 0.2692,
-        "recall": 0.8205,
-        "hit_rate": 0.8718,
-        "mrr": 0.722,
+        "n": 47,
+        "precision": 0.234,
+        "recall": 0.7234,
+        "hit_rate": 0.766,
+        "mrr": 0.6298,
         "by_type": {
+          "badly_phrased": {
+            "n": 8,
+            "precision": 0.0625,
+            "recall": 0.25,
+            "hit_rate": 0.25,
+            "mrr": 0.1806
+          },
           "cross_doc": {
             "n": 3,
             "precision": 0.3333,
@@ -469,12 +518,19 @@
         }
       },
       "hybrid_w1": {
-        "n": 39,
-        "precision": 0.3141,
-        "recall": 0.9487,
-        "hit_rate": 0.9744,
-        "mrr": 0.8434,
+        "n": 47,
+        "precision": 0.2979,
+        "recall": 0.9149,
+        "hit_rate": 0.9362,
+        "mrr": 0.7903,
         "by_type": {
+          "badly_phrased": {
+            "n": 8,
+            "precision": 0.2188,
+            "recall": 0.75,
+            "hit_rate": 0.75,
+            "mrr": 0.5312
+          },
           "cross_doc": {
             "n": 3,
             "precision": 0.5,
@@ -534,12 +590,19 @@
         }
       },
       "hybrid_w0.5": {
-        "n": 39,
-        "precision": 0.3205,
-        "recall": 0.9615,
-        "hit_rate": 0.9744,
-        "mrr": 0.8648,
+        "n": 47,
+        "precision": 0.3032,
+        "recall": 0.9255,
+        "hit_rate": 0.9362,
+        "mrr": 0.8328,
         "by_type": {
+          "badly_phrased": {
+            "n": 8,
+            "precision": 0.2188,
+            "recall": 0.75,
+            "hit_rate": 0.75,
+            "mrr": 0.6771
+          },
           "cross_doc": {
             "n": 3,
             "precision": 0.5,
@@ -599,12 +662,19 @@
         }
       },
       "hybrid_w0.25": {
-        "n": 39,
-        "precision": 0.3269,
-        "recall": 0.9744,
-        "hit_rate": 0.9744,
-        "mrr": 0.8547,
+        "n": 47,
+        "precision": 0.3085,
+        "recall": 0.9362,
+        "hit_rate": 0.9362,
+        "mrr": 0.8245,
         "by_type": {
+          "badly_phrased": {
+            "n": 8,
+            "precision": 0.2188,
+            "recall": 0.75,
+            "hit_rate": 0.75,
+            "mrr": 0.6771
+          },
           "cross_doc": {
             "n": 3,
             "precision": 0.5,
@@ -667,34 +737,34 @@
   },
   "generation": {
     "headings": {
-      "answered": 39,
-      "answerable": 39,
-      "groundedness": 0.9872,
-      "fully_grounded_rate": 0.9744,
-      "judged": 39,
+      "answered": 46,
+      "answerable": 47,
+      "groundedness": 0.9891,
+      "fully_grounded_rate": 0.9783,
+      "judged": 46,
       "judge_errors": 0,
       "cites_expected_rate": 1.0,
       "correct_refusals": 5,
       "out_of_scope": 5,
-      "false_refusals": 0,
-      "errors": 0,
-      "avg_latency_s": 1.6152,
-      "cost_usd": 0.01293
-    },
-    "fixed": {
-      "answered": 38,
-      "answerable": 39,
-      "groundedness": 0.9605,
-      "fully_grounded_rate": 0.9211,
-      "judged": 38,
-      "judge_errors": 0,
-      "cites_expected_rate": 0.9474,
-      "correct_refusals": 5,
-      "out_of_scope": 5,
       "false_refusals": 1,
       "errors": 0,
-      "avg_latency_s": 1.7268,
-      "cost_usd": 0.013379
+      "avg_latency_s": 1.9491,
+      "cost_usd": 0.016448
+    },
+    "fixed": {
+      "answered": 44,
+      "answerable": 47,
+      "groundedness": 0.9773,
+      "fully_grounded_rate": 0.9545,
+      "judged": 44,
+      "judge_errors": 0,
+      "cites_expected_rate": 0.9545,
+      "correct_refusals": 5,
+      "out_of_scope": 5,
+      "false_refusals": 3,
+      "errors": 0,
+      "avg_latency_s": 1.8475,
+      "cost_usd": 0.016088
     }
   }
 }

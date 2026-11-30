@@ -21,6 +21,10 @@ Uso:
    - rechazo honesto (bonus): fuera de alcance rechazadas / total fuera de alcance, y rechazos
      indebidos en preguntas que sí tienen respuesta.
 
+3. Extra credits (--extras): con la estrategia elegida y búsqueda híbrida, compara el retrieval
+   base contra multi-query (reformulación con LLM), re-ranking con cross-encoder y ambos juntos:
+   mismas métricas, más la latencia media de la búsqueda y el costo de la reformulación.
+
 Guarda el detalle en evals/results/<estrategia>.json y un resumen en evals/results/summary.json.
 """
 
@@ -120,6 +124,41 @@ def run_retrieval(retriever: HybridRetriever, cases: list[dict], top_k: int) -> 
         ]
         results[name] = {"summary": summarize_retrieval(rows), "cases": rows}
     return results
+
+
+# --- Extra credits: multi-query y re-ranking ---
+
+EXTRA_VARIANTS = (("base", False, False), ("multi_query", True, False), ("rerank", False, True), ("multi_query+rerank", True, True))
+
+
+def run_extras(retrievers: dict[str, HybridRetriever], cases: list[dict], top_k: int) -> dict:
+    """retrievers: un retriever ya armado por variante (mismo índice y misma estrategia)."""
+    answerable = [case for case in cases if not case["out_of_scope"]]
+    results = {}
+    for name, retriever in retrievers.items():
+        rows, latencies = [], []
+        for case in answerable:
+            started = time.perf_counter()
+            ranking = retriever.search(case["question"], "hybrid", max(top_k, MRR_DEPTH))
+            latencies.append(time.perf_counter() - started)
+            rows.append(score_retrieval(case, retriever.strategy, ranking, top_k))
+        tokens_in, tokens_out = retriever.rewrite_tokens
+        summary = summarize_retrieval(rows)
+        summary["avg_latency_s"] = mean(latencies)
+        summary["rewrite_tokens"] = {"input": tokens_in, "output": tokens_out}
+        results[name] = {"summary": summary, "cases": rows}
+        print(f"  [extras] {name}: listo", file=sys.stderr)
+    return results
+
+
+def print_extras(results: dict, strategy: str, top_k: int) -> None:
+    print(f"\n=== Extra credits ({strategy}, híbrida, top_k={top_k}) ===\n")
+    print(f"{'variante':<20} {'precision':>9} {'recall':>8} {'hit rate':>9} {'MRR':>7} {'mal formuladas (MRR)':>21} {'latencia':>9}")
+    for name, data in results.items():
+        s = data["summary"]
+        bad = s["by_type"].get("badly_phrased", {}).get("mrr")
+        print(f"{name:<20} {pct(s['precision']):>9} {pct(s['recall']):>8} {pct(s['hit_rate']):>9} {s['mrr']:>7.3f} "
+              f"{('-' if bad is None else format(bad, '.3f')):>21} {s['avg_latency_s']:>8.2f}s")
 
 
 # --- Generación ---
@@ -256,6 +295,8 @@ def parse_args(default_provider: str, argv: list[str] | None = None) -> argparse
     parser.add_argument("--provider", choices=SUPPORTED_PROVIDERS, default=default_provider, help="LLM que responde")
     parser.add_argument("--judge-provider", choices=SUPPORTED_PROVIDERS, default=default_provider, help="LLM juez de groundedness")
     parser.add_argument("--delay", type=float, default=0.0, help="Segundos entre preguntas (capa gratuita de Gemini)")
+    parser.add_argument("--extras", action="store_true", help="Solo extra credits: compara multi-query y re-ranking contra la búsqueda base")
+    parser.add_argument("--extras-strategy", choices=STRATEGIES, default="headings")
     return parser.parse_args(argv)
 
 
@@ -263,6 +304,22 @@ def main(argv: list[str] | None = None, container: Container | None = None) -> N
     container = container or Container()
     args = parse_args(container.settings.default_provider, argv)
     cases = load_dataset()
+    if args.extras:
+        retrievers = {
+            name: container.retriever(args.extras_strategy, rewrite=rewrite, rerank=rerank, provider=args.provider)
+            for name, rewrite, rerank in EXTRA_VARIANTS
+        }
+        extras = run_extras(retrievers, cases, args.top_k)
+        print_extras(extras, args.extras_strategy, args.top_k)
+        RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+        report = {
+            "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "strategy": args.extras_strategy,
+            "top_k": args.top_k, "rewrite_model": container.llm(args.provider).model,
+            "rerank_model": container.settings.rerank_model, "variants": extras,
+        }
+        (RESULTS_DIR / f"extras_{args.extras_strategy}.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        print("\nDetalle guardado en evals/results/")
+        return
     strategies = STRATEGIES if args.strategy == "all" else (args.strategy,)
     retrievers = {strategy: container.retriever(strategy) for strategy in strategies}
 

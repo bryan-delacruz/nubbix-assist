@@ -6,7 +6,7 @@ Proyecto Integrador del Módulo 2 — AI Engineering (Henry). Es un sistema RAG:
 
 | Recall@4 (estrategia elegida) | Groundedness | Rechazo correcto fuera de alcance | Costo por consulta | Tests |
 |---|---|---|---|---|
-| 98,7 % | 98,7 % (juez: Claude Haiku) | 5/5, sin rechazos indebidos | ~$0,0002 | 130, sin APIs |
+| 96,8 % (100 % con multi-query) | 98,9 % (juez: Claude Haiku) | 5/5 | ~$0,0002 | 141, sin APIs |
 
 ## Cómo funciona
 
@@ -96,6 +96,7 @@ python -m src.main "¿Cuántos días me corresponden por casamiento?"
 ```bash
 python -m evals.runner --retrieval-only                 # solo retrieval: centavos de embeddings (guarda *_retrieval.json)
 python -m evals.runner --judge-provider anthropic       # retrieval + generación (~$0,03)
+python -m evals.runner --extras                         # extra credits: multi-query y re-ranking contra la base
 ```
 
 Guarda el detalle en [`evals/results/`](evals/results/).
@@ -106,7 +107,7 @@ Guarda el detalle en [`evals/results/`](evals/results/).
 python -m pytest --cov
 ```
 
-130 tests en unos 3 segundos, con 91 % de cobertura de `src/`, `ingest/` y `evals/`. `tests/test_architecture.py` verifica la regla de dependencias de las capas (ver "Arquitectura"). No llaman a ninguna API: usan un LLM falso, embeddings falsos de bolsa de palabras y un Chroma real en una carpeta temporal. No tocan `data/chroma/` ni `data/metrics.jsonl`.
+141 tests en unos 3 segundos, con 86 % de cobertura de `src/`, `ingest/` y `evals/`. `tests/test_architecture.py` verifica la regla de dependencias de las capas (ver "Arquitectura"). No llaman a ninguna API: usan un LLM falso, embeddings falsos de bolsa de palabras y un Chroma real en una carpeta temporal. No tocan `data/chroma/` ni `data/metrics.jsonl`.
 
 ## Corpus
 
@@ -131,7 +132,7 @@ Por qué esos parámetros: una sección ocupa entre 300 y 650 caracteres, así q
 
 ## Golden dataset
 
-[`evals/dataset.jsonl`](evals/dataset.jsonl): **44 preguntas**, 39 con respuesta y 5 fuera de alcance.
+[`evals/dataset.jsonl`](evals/dataset.jsonl): **52 preguntas**, 47 con respuesta y 5 fuera de alcance.
 
 | Tipo | Cantidad | Ejemplo |
 |---|---|---|
@@ -142,6 +143,7 @@ Por qué esos parámetros: una sección ocupa entre 300 y 650 caracteres, así q
 | cross_doc | 3 | ¿Cuánta plata tengo por año para capacitación y cómo la rindo? (HR + Finance) |
 | cross_section | 3 | Si me roban la notebook en un viaje, ¿qué hago y puedo pedir reintegro? |
 | multi_part | 2 | Me voy de la empresa: ¿qué pasa con mis accesos y con la notebook? |
+| badly_phrased | 8 | "plata internet casa", "pass vence?", "me afanaron la compu q hago" (telegráficas, informales o con errores) |
 | partial_scope | 2 | ¿Cuántos días me dan por casamiento y la oficina tiene estacionamiento? (responde una parte, no rechaza todo) |
 | out_of_scope | 5 | ¿Nubbix tiene estacionamiento para empleados? |
 
@@ -149,32 +151,32 @@ Por qué esos parámetros: una sección ocupa entre 300 y 650 caracteres, así q
 
 ## Resultados: comparación de chunking
 
-Mismo dataset, mismo `top_k = 4`, mismo modelo de embeddings. 39 preguntas con respuesta.
+Mismo dataset, mismo `top_k = 4`, mismo modelo de embeddings. 47 preguntas con respuesta.
 
 | Estrategia | Modo | Precision@4 | Recall@4 | Hit rate@4 | MRR |
 |---|---|---|---|---|---|
-| headings | vector | 29,5 % | 100 % | 100 % | 0,962 |
-| headings | lexical | 25,6 % | 88,5 % | 89,7 % | 0,814 |
-| **headings** | **hybrid (peso léxico 0,5)** | **28,8 %** | **98,7 %** | **100 %** | **0,910** |
-| fixed | vector | 34,0 % | 100 % | 100 % | 0,865 |
-| fixed | lexical | 26,9 % | 82,0 % | 87,2 % | 0,722 |
-| fixed | hybrid (peso léxico 0,5) | 32,0 % | 96,2 % | 97,4 % | 0,865 |
+| headings | vector | 28,2 % | 97,9 % | 97,9 % | 0,936 |
+| headings | lexical | 22,3 % | 77,7 % | 78,7 % | 0,711 |
+| **headings** | **hybrid (peso léxico 0,5)** | **27,7 %** | **96,8 %** | **97,9 %** | **0,878** |
+| fixed | vector | 31,9 % | 95,7 % | 95,7 % | 0,834 |
+| fixed | lexical | 23,4 % | 72,3 % | 76,6 % | 0,630 |
+| fixed | hybrid (peso léxico 0,5) | 30,3 % | 92,5 % | 93,6 % | 0,833 |
 
 Generación con búsqueda híbrida (respuestas de `gpt-6-luna`, juez `claude-haiku-5-5`):
 
 | Estrategia | Groundedness | Respuestas 100 % fundadas | Cita un chunk esperado | Rechazo correcto | Rechazo indebido | Costo de la corrida |
 |---|---|---|---|---|---|---|
-| **headings** | **98,7 %** | **97,4 %** | **100 %** | 5/5 | 0/39 | $0,0129 |
-| fixed | 96,0 % | 92,1 % | 94,7 % | 5/5 | 1/39 | $0,0134 |
+| **headings** | **98,9 %** | **97,8 %** | **100 %** | 5/5 | 1/47 | $0,0164 |
+| fixed | 97,7 % | 95,5 % | 95,5 % | 5/5 | 3/47 | $0,0161 |
 
 Fuente: [`evals/results/summary.json`](evals/results/summary.json) y el detalle por pregunta en `headings.json` y `fixed.json`.
 
 **Decisión: `headings`.** Gana en lo que más importa para un asistente que cita:
-- **Recall:** 98,7 % contra 96,2 % con búsqueda híbrida. Con `fixed`, una pregunta que necesita 2 secciones (q29, sobre facturas) pierde una de las 2: la ventana que la contiene empieza en otra sección.
-- **MRR:** 0,910 contra 0,865: el chunk correcto llega más arriba.
-- **Generación:** 97,4 % de respuestas 100 % fundadas contra 92,1 %. Los problemas de `fixed` vienen de los cortes: en q22 la ventana citada terminaba justo antes de "canjeable en la plataforma de beneficios" y el modelo usó ese dato sin citar la ventana que lo tenía; en q28 razonó mal sobre el monto ("USD 700 no supera USD 500") con 2 ventanas parciales de la misma sección. Y hubo un rechazo indebido (q29), por el recall que faltaba. En `headings`, la única respuesta `partial` (q26) es una inferencia razonable que el juez marcó con rigor: "un curso de cocina no está relacionado con la función técnica".
-- **Variación entre corridas:** en una corrida anterior con el mismo código de retrieval, `headings` tuvo 100 % de groundedness y `fixed` 94,7 %. La ventaja de `headings` se repite en todas las corridas; el número exacto varía 1 o 2 puntos.
-- **Trade-off:** `fixed` tiene mejor precision (32,0 % contra 28,8 %), pero no porque recupere mejor: el solapamiento repite cada frase en hasta 2 chunks, así que hay más chunks que cuentan como esperados. El techo de precision@4 es 29,5 % para `headings` y 34,6 % para `fixed` (chunks esperados por pregunta ÷ 4): las 2 están cerca de su techo. Por eso precision se lee junto con recall y MRR.
+- **Recall:** 96,8 % contra 92,5 % con búsqueda híbrida. Con `fixed`, una pregunta que necesita 2 secciones (q29, sobre facturas) pierde una de las 2: la ventana que la contiene empieza en otra sección.
+- **MRR:** 0,878 contra 0,833: el chunk correcto llega más arriba.
+- **Generación:** 97,8 % de respuestas 100 % fundadas contra 95,5 %, y 1 rechazo indebido contra 3. Los problemas de `fixed` vienen de los cortes: en q28 razonó mal sobre el monto ("los USD 700 no superan el crédito de USD 500") con 2 ventanas parciales de la misma sección, y rechazó q29, q46 y q49 porque el chunk correcto no llegó al contexto. En `headings`, la respuesta `partial` (q26) es una inferencia razonable que el juez marcó con rigor ("un curso de cocina no está relacionado con la función técnica") y el rechazo indebido es q49, "pass vence?", la pregunta más telegráfica del dataset: con multi-query sí se encuentra (ver "Extra credits").
+- **Variación entre corridas:** en corridas anteriores, con 39 preguntas, `headings` tuvo entre 98,7 % y 100 % de groundedness y `fixed` entre 94,7 % y 96,0 %. La ventaja de `headings` se repite en todas las corridas; el número exacto varía 1 o 2 puntos.
+- **Trade-off:** `fixed` tiene mejor precision (30,3 % contra 27,7 %), pero no porque recupere mejor: el solapamiento repite cada frase en hasta 2 chunks, así que hay más chunks que cuentan como esperados. El techo de precision@4 es 28,7 % para `headings` y 33,5 % para `fixed` (chunks esperados por pregunta ÷ 4): las 2 están cerca de su techo. Por eso precision se lee junto con recall y MRR.
 
 ## Búsqueda híbrida
 
@@ -184,7 +186,7 @@ Fuente: [`evals/results/summary.json`](evals/results/summary.json) y el detalle 
 
 - **Por qué RRF y no una suma de puntajes:** el coseno va de 0 a 1 y BM25 no tiene tope. RRF solo usa posiciones, así que no hace falta normalizar ni calibrar escalas.
 - **k = 60:** el valor del paper original (Cormack et al., 2009). Suaviza la diferencia entre el puesto 1 y el 2.
-- **Peso léxico 0,5:** se compararon 1, 0,5 y 0,25. Con 0,5 el MRR sube (0,897 a 0,910 en `headings`, 0,843 a 0,865 en `fixed`) y el recall se mantiene en `headings` y sube en `fixed` (94,9 % a 96,2 %). Este peso se eligió con el mismo dataset que se reporta: es un ajuste chico, pero no es una medición independiente.
+- **Peso léxico 0,5:** se compararon 1, 0,5 y 0,25 con las primeras 44 preguntas, y 0,5 dio el mejor MRR sin perder recall. Con las 52 actuales, 0,5 sigue mejor que 1 (MRR 0,878 contra 0,867 en `headings`; 0,833 contra 0,790 en `fixed`), y 0,25 da un MRR apenas mayor en `headings` (0,888). Se mantuvo 0,5 para no volver a ajustar el peso con el mismo dataset que se reporta.
 - **Léxica:** BM25 (`rank-bm25`) sobre palabras en minúsculas y sin acentos, sin palabras vacías. Conserva enteros términos como `#people-avisos`, `25,000` e `it@nubbix.com`. El índice BM25 se arma en memoria con los textos guardados en Chroma, sin re-indexar.
 
 **Dónde cada búsqueda rescata a la otra** (posición del primer chunk correcto, de `evals/results/*.json`):
@@ -197,7 +199,7 @@ Fuente: [`evals/results/summary.json`](evals/results/summary.json) y el detalle 
 | q14 "café con wifi abierto... conectarme a laburar" | 1º | no aparece | 4º | Sinónimo de "Wi-Fi pública" y "VPN": la léxica no lo encuentra |
 | q13 "segundo factor al iniciar sesión" | 1º | no aparece | 2º | Sinónimo de "MFA" |
 
-**Resultado honesto:** en este corpus la búsqueda vectorial sola tiene el mejor recall (100 %) y MRR. El corpus es muy chico (18 a 27 chunks) y `text-embedding-3-small` ya resuelve casi todos los términos exactos. La híbrida queda por debajo porque en las preguntas con sinónimos BM25 empuja chunks que comparten palabras comunes ("factura", "conectar"). Se mantiene la híbrida porque lo pide la consigna y porque protege los términos exactos (q10, q25, q38), que en un corpus más grande serán más difíciles para los embeddings. Con `--mode vector` se puede usar solo la vectorial.
+**Resultado honesto:** en este corpus la búsqueda vectorial sola tiene el mejor recall (97,9 %) y MRR. El corpus es muy chico (18 a 27 chunks) y `text-embedding-3-small` ya resuelve casi todos los términos exactos. La híbrida queda por debajo porque en las preguntas con sinónimos BM25 empuja chunks que comparten palabras comunes ("factura", "conectar"). Se mantiene la híbrida porque lo pide la consigna y porque protege los términos exactos (q10, q25, q38), que en un corpus más grande serán más difíciles para los embeddings. Con `--mode vector` se puede usar solo la vectorial.
 
 ## Rechazo honesto (bonus)
 
@@ -205,8 +207,8 @@ El prompt define una frase fija de rechazo ([`prompts/answer.yaml`](prompts/answ
 
 | Estrategia | Fuera de alcance rechazadas | Preguntas con respuesta rechazadas por error |
 |---|---|---|
-| headings | 5/5 | 0/39 |
-| fixed | 5/5 | 1/39 (q29) |
+| headings | 5/5 | 1/47 (q49, "pass vence?") |
+| fixed | 5/5 | 3/47 (q29, q46, q49) |
 
 Si solo una parte de la pregunta está fuera de alcance, el asistente responde la parte que sí está y aclara la otra (q43 y q44): solo cuenta como rechazo una respuesta que es únicamente la frase de rechazo.
 
@@ -252,17 +254,57 @@ Un LLM juez ([`prompts/judge.yaml`](prompts/judge.yaml)) recibe la pregunta, la 
 |---|---|
 | Indexar las 2 estrategias | ~$0,0001 |
 | Una consulta (embedding + respuesta) | ~$0,0001 a $0,0002 |
-| Evals completos (88 respuestas + 77 juicios) | ~$0,026 |
+| Evals completos (104 respuestas + 92 juicios) | ~$0,033 |
+| Multi-query (extra credit), por consulta | ~$0,00005 más |
+| Re-ranking (extra credit) | $0: corre en la CPU |
 
 ## Limitaciones
 
-- **Corpus y dataset chicos:** 18 secciones y 44 preguntas. Una pregunta equivale a 2,6 puntos de recall; las diferencias entre estrategias son consistentes, pero no estadísticamente fuertes.
+- **Corpus y dataset chicos:** 18 secciones y 52 preguntas. Una pregunta equivale a 2,1 puntos de recall; las diferencias entre estrategias son consistentes, pero no estadísticamente fuertes.
 - **El peso léxico se ajustó con el mismo dataset que se reporta.**
 - **Cada número sale de una corrida:** el LLM no responde siempre igual.
 - **El juez también es un LLM:** puede equivocarse. Sus veredictos `partial` y `not_grounded` se revisaron a mano (ver q18 y q22).
 - **Las preguntas las propuso la IA:** se revisaron contra el corpus, pero sin una segunda persona.
 - **La consulta no tiene guardrails de seguridad** como el M1 (injection, exfiltración): queda como trabajo futuro.
-- No se implementaron los extra credits (re-ranking, query rewriting, UI).
+
+## Extra credits
+
+Los 3 están implementados y medidos. Ninguno cambia el comportamiento por defecto: se activan con una opción.
+
+### UI mínima con citas navegables
+
+```bash
+streamlit run src/interfaces/streamlit_app.py
+```
+
+Pregunta, respuesta y fuentes. Cada `[id]` de la respuesta es un link al chunk citado, y cada chunk abre su documento completo con el fragmento resaltado. La barra lateral elige estrategia, modo, `top_k` y los otros 2 extra credits, y muestra los chunks recuperados que no se citaron. Es otra interfaz sobre el mismo caso de uso que la CLI: no se tocó el dominio ni la aplicación para agregarla.
+
+### Multi-query y re-ranking
+
+```bash
+python -m src.main "plata internet casa" --rewrite             # multi-query
+python -m src.main "plata internet casa" --rerank              # re-ranking
+uv pip install -r requirements-rerank.txt                      # solo para --rerank (torch y sentence-transformers)
+python -m evals.runner --extras                                # la comparación de abajo
+```
+
+- **Multi-query** ([`prompts/rewrite.yaml`](prompts/rewrite.yaml)): `gpt-6-luna` genera 3 variantes de la pregunta con el vocabulario formal de una política ("estipendio", "licencia", "credenciales"). Se busca con la original y las variantes, y los 4 rankings se fusionan con RRF. Si el LLM falla, se busca solo con la original.
+- **Re-ranking**: el cross-encoder `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` (entrenado con mMARCO, que incluye español) lee la pregunta y cada chunk juntos y reordena los 10 mejores candidatos de la búsqueda híbrida. Corre en la CPU, sin costo; la primera vez descarga el modelo (unos 470 MB).
+
+Medición con `headings`, búsqueda híbrida, `top_k = 4` y las 47 preguntas con respuesta. La columna "mal formuladas" usa solo las 8 preguntas `badly_phrased`:
+
+| Variante | Precision@4 | Recall@4 | Hit rate@4 | MRR | MRR mal formuladas | Recall mal formuladas | Latencia de búsqueda |
+|---|---|---|---|---|---|---|---|
+| Base (híbrida) | 27,7 % | 96,8 % | 97,9 % | 0,878 | 0,719 | 87,5 % | 0,39 s |
+| **Multi-query** | **28,7 %** | **100 %** | **100 %** | **0,973** | **0,906** | **100 %** | 2,76 s |
+| Re-ranking | 27,7 % | 95,7 % | 95,7 % | 0,925 | 0,646 | 75,0 % | 1,02 s |
+| Multi-query + re-ranking | 28,2 % | 97,9 % | 97,9 % | 0,930 | 0,674 | 87,5 % | 2,90 s |
+
+Fuente: [`evals/results/extras_headings.json`](evals/results/extras_headings.json).
+
+- **Multi-query es la mejora más grande del proyecto:** el MRR pasa de 0,878 a 0,973 y el recall llega a 100 %. En las preguntas mal formuladas, el MRR sube de 0,719 a 0,906: "pass vence?" (q49), que la base no encontraba, aparece. Cuesta unos $0,00005 y unos 2,4 segundos más por consulta, por la llamada extra al LLM.
+- **El re-ranking ayuda con preguntas bien escritas y empeora con las mal escritas:** sube el MRR general (0,878 a 0,925) porque ordena mejor los candidatos que ya estaban, pero baja el de las mal formuladas (0,719 a 0,646). El cross-encoder compara contra la pregunta original: "pass vence?" no se parece a ningún chunk, así que reordena casi al azar. Por la misma razón, combinarlo con multi-query da menos que multi-query solo.
+- **Decisión:** los 2 quedan opcionales y apagados por defecto, porque la base ya cumple la rúbrica y los 2 suman latencia. Para un despliegue real con empleados que escriben rápido, conviene activar `--rewrite`. Una mejora posible, no implementada: que el re-ranking compare contra la primera variante reformulada y no contra la pregunta original.
 
 ## Arquitectura
 
@@ -304,7 +346,7 @@ flowchart LR
 
 | Capa | Qué contiene | Puede depender de |
 |---|---|---|
-| `src/domain/` | Entidades (`Chunk`, `ScoredChunk`, contrato JSON), reglas puras (RRF, citas, rechazo) y puertos (`Embedder`, `VectorSearch`, `LexicalSearch`, `LLMProvider`, `MetricsRecorder`, ...) | Nada del proyecto. Solo Pydantic para el contrato |
+| `src/domain/` | Entidades (`Chunk`, `ScoredChunk`, contrato JSON), reglas puras (RRF, citas, rechazo) y puertos (`Embedder`, `VectorSearch`, `LexicalSearch`, `QueryRewriter`, `Reranker`, `LLMProvider`, `MetricsRecorder`, ...) | Nada del proyecto. Solo Pydantic para el contrato |
 | `src/application/` | Casos de uso: `IngestCorpus`, `HybridRetriever`, `AnswerQuestion` | `domain` |
 | `src/infrastructure/` | Adaptadores: OpenAI, Chroma, BM25, proveedores LLM, prompts YAML, métricas JSONL, configuración y precios | `domain` |
 | `src/interfaces/` | CLI y `Container`, el único lugar que conoce las clases concretas | Todas |
@@ -319,7 +361,7 @@ flowchart LR
 
 La regla de dependencias no depende de la disciplina: [`tests/test_architecture.py`](tests/test_architecture.py) falla si `domain` o `application` importan una capa externa o un SDK.
 
-Se evitó armar un framework, como pide la guía: no hay librerías de inyección de dependencias ni registros genéricos. El `Container` es una clase de unas 40 líneas.
+Se evitó armar un framework, como pide la guía: no hay librerías de inyección de dependencias ni registros genéricos. El `Container` es una clase de unas 55 líneas, con un método por pieza.
 
 ## Estructura
 
@@ -331,13 +373,13 @@ src/main.py                  comando de consulta
 src/domain/                  modelos, reglas puras, errores y puertos
 src/application/             casos de uso: ingesta, retrieval híbrido y respuesta con citas
 src/infrastructure/          OpenAI, Chroma, BM25, proveedores LLM, prompts, métricas, config y precios
-src/interfaces/              CLI y composition root
-prompts/                     answer.yaml (respuesta) y judge.yaml (juez)
+src/interfaces/              CLI, UI de Streamlit y composition root
+prompts/                     answer.yaml (respuesta), judge.yaml (juez) y rewrite.yaml (multi-query)
 evals/questions.py           preguntas con su evidencia
 evals/label.py               genera dataset.jsonl con los chunks esperados por estrategia
 evals/runner.py              métricas de retrieval y generación
 evals/results/               resultados de cada corrida
-tests/                       130 tests de pytest, sin APIs
+tests/                       141 tests de pytest, sin APIs
 docs/ai-usage.md             cómo se usó IA en el desarrollo
 ```
 

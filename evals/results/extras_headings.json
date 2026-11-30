@@ -1,0 +1,3557 @@
+{
+  "run_at": "2026-11-30T05:06:18+00:00",
+  "strategy": "headings",
+  "top_k": 4,
+  "rewrite_model": "gpt-6-luna",
+  "rerank_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "variants": {
+    "base": {
+      "summary": {
+        "n": 47,
+        "precision": 0.2766,
+        "recall": 0.9681,
+        "hit_rate": 0.9787,
+        "mrr": 0.8777,
+        "by_type": {
+          "badly_phrased": {
+            "n": 8,
+            "precision": 0.2188,
+            "recall": 0.875,
+            "hit_rate": 0.875,
+            "mrr": 0.7188
+          },
+          "cross_doc": {
+            "n": 3,
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 1.0
+          },
+          "cross_section": {
+            "n": 3,
+            "precision": 0.4167,
+            "recall": 0.8333,
+            "hit_rate": 1.0,
+            "mrr": 0.75
+          },
+          "direct": {
+            "n": 8,
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 0.9375
+          },
+          "distractor": {
+            "n": 7,
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 0.9286
+          },
+          "exact_term": {
+            "n": 6,
+            "precision": 0.2917,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 1.0
+          },
+          "multi_part": {
+            "n": 2,
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 1.0
+          },
+          "partial_scope": {
+            "n": 2,
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 1.0
+          },
+          "synonym": {
+            "n": 8,
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 0.7812
+          }
+        },
+        "avg_latency_s": 0.3851,
+        "rewrite_tokens": {
+          "input": 0,
+          "output": 0
+        }
+      },
+      "cases": [
+        {
+          "id": "q01",
+          "type": "direct",
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_4",
+            "hr_policies.md_2",
+            "it_manual.md_4"
+          ],
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q02",
+          "type": "direct",
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_0",
+            "finance_processes.md_5",
+            "hr_policies.md_2"
+          ],
+          "expected": [
+            "finance_processes.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 0.5
+        },
+        {
+          "id": "q03",
+          "type": "direct",
+          "retrieved": [
+            "it_manual.md_2",
+            "it_manual.md_3",
+            "it_manual.md_5",
+            "it_manual.md_1"
+          ],
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q04",
+          "type": "direct",
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_5",
+            "it_manual.md_4",
+            "it_manual.md_1"
+          ],
+          "expected": [
+            "it_manual.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q05",
+          "type": "direct",
+          "retrieved": [
+            "it_manual.md_3",
+            "it_manual.md_1",
+            "it_manual.md_0",
+            "it_manual.md_2"
+          ],
+          "expected": [
+            "it_manual.md_3"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q06",
+          "type": "direct",
+          "retrieved": [
+            "hr_policies.md_1",
+            "hr_policies.md_2",
+            "finance_processes.md_1",
+            "it_manual.md_0"
+          ],
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q07",
+          "type": "direct",
+          "retrieved": [
+            "hr_policies.md_5",
+            "hr_policies.md_0",
+            "finance_processes.md_3",
+            "hr_policies.md_2"
+          ],
+          "expected": [
+            "hr_policies.md_5"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q08",
+          "type": "direct",
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "hr_policies.md_1",
+            "finance_processes.md_5"
+          ],
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q09",
+          "type": "synonym",
+          "retrieved": [
+            "hr_policies.md_1",
+            "finance_processes.md_2",
+            "finance_processes.md_0",
+            "finance_processes.md_4"
+          ],
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q10",
+          "type": "synonym",
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "finance_processes.md_0",
+            "hr_policies.md_3"
+          ],
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q11",
+          "type": "synonym",
+          "retrieved": [
+            "hr_policies.md_4",
+            "hr_policies.md_2",
+            "hr_policies.md_0",
+            "it_manual.md_1"
+          ],
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 0.5
+        },
+        {
+          "id": "q12",
+          "type": "synonym",
+          "retrieved": [
+            "it_manual.md_1",
+            "hr_policies.md_1",
+            "it_manual.md_4",
+            "finance_processes.md_4"
+          ],
+          "expected": [
+            "it_manual.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q13",
+          "type": "synonym",
+          "retrieved": [
+            "it_manual.md_3",
+            "it_manual.md_2",
+            "it_manual.md_1",
+            "it_manual.md_0"
+          ],
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 0.5
+        },
+        {
+          "id": "q14",
+          "type": "synonym",
+          "retrieved": [
+            "it_manual.md_5",
+            "hr_policies.md_2",
+            "finance_processes.md_0",
+            "it_manual.md_3"
+          ],
+          "expected": [
+            "it_manual.md_3"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 0.25
+        },
+        {
+          "id": "q15",
+          "type": "synonym",
+          "retrieved": [
+            "hr_policies.md_4",
+            "hr_policies.md_1",
+            "hr_policies.md_2",
+            "it_manual.md_4"
+          ],
+          "expected": [
+            "hr_policies.md_4"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q16",
+          "type": "synonym",
+          "retrieved": [
+            "hr_policies.md_2",
+            "finance_processes.md_2",
+            "hr_policies.md_4",
+            "hr_policies.md_0"
+          ],
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q17",
+          "type": "distractor",
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_4",
+            "hr_policies.md_2",
+            "hr_policies.md_1"
+          ],
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q18",
+          "type": "distractor",
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_2",
+            "hr_policies.md_4",
+            "hr_policies.md_1"
+          ],
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q19",
+          "type": "distractor",
+          "retrieved": [
+            "hr_policies.md_2",
+            "hr_policies.md_0",
+            "hr_policies.md_4",
+            "it_manual.md_4"
+          ],
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q20",
+          "type": "distractor",
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "it_manual.md_0"
+          ],
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q21",
+          "type": "distractor",
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_4",
+            "finance_processes.md_1",
+            "it_manual.md_2"
+          ],
+          "expected": [
+            "it_manual.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q22",
+          "type": "distractor",
+          "retrieved": [
+            "hr_policies.md_3",
+            "hr_policies.md_5",
+            "finance_processes.md_4",
+            "it_manual.md_1"
+          ],
+          "expected": [
+            "hr_policies.md_3"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q23",
+          "type": "distractor",
+          "retrieved": [
+            "hr_policies.md_1",
+            "finance_processes.md_4",
+            "finance_processes.md_2",
+            "hr_policies.md_4"
+          ],
+          "expected": [
+            "finance_processes.md_4"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 0.5
+        },
+        {
+          "id": "q24",
+          "type": "cross_section",
+          "retrieved": [
+            "it_manual.md_4",
+            "finance_processes.md_0",
+            "it_manual.md_1",
+            "finance_processes.md_5"
+          ],
+          "expected": [
+            "it_manual.md_1",
+            "it_manual.md_4"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q25",
+          "type": "cross_doc",
+          "retrieved": [
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "finance_processes.md_4",
+            "hr_policies.md_0"
+          ],
+          "expected": [
+            "finance_processes.md_3",
+            "hr_policies.md_5"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q26",
+          "type": "cross_doc",
+          "retrieved": [
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "finance_processes.md_0",
+            "finance_processes.md_1"
+          ],
+          "expected": [
+            "finance_processes.md_3",
+            "hr_policies.md_5"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q27",
+          "type": "cross_doc",
+          "retrieved": [
+            "it_manual.md_3",
+            "it_manual.md_4",
+            "finance_processes.md_0",
+            "hr_policies.md_1"
+          ],
+          "expected": [
+            "finance_processes.md_0",
+            "it_manual.md_3"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q28",
+          "type": "cross_section",
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "it_manual.md_0"
+          ],
+          "expected": [
+            "finance_processes.md_1",
+            "finance_processes.md_3"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q29",
+          "type": "cross_section",
+          "retrieved": [
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "it_manual.md_3",
+            "finance_processes.md_5"
+          ],
+          "expected": [
+            "finance_processes.md_0",
+            "finance_processes.md_5"
+          ],
+          "precision": 0.25,
+          "recall": 0.5,
+          "hit": true,
+          "reciprocal_rank": 0.25
+        },
+        {
+          "id": "q30",
+          "type": "multi_part",
+          "retrieved": [
+            "it_manual.md_5",
+            "it_manual.md_0",
+            "hr_policies.md_3",
+            "it_manual.md_1"
+          ],
+          "expected": [
+            "it_manual.md_5"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q31",
+          "type": "multi_part",
+          "retrieved": [
+            "hr_policies.md_2",
+            "it_manual.md_4",
+            "hr_policies.md_3",
+            "it_manual.md_1"
+          ],
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q37",
+          "type": "exact_term",
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_0",
+            "hr_policies.md_5",
+            "finance_processes.md_1"
+          ],
+          "expected": [
+            "finance_processes.md_0",
+            "finance_processes.md_3"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q38",
+          "type": "exact_term",
+          "retrieved": [
+            "hr_policies.md_3",
+            "hr_policies.md_0",
+            "finance_processes.md_5",
+            "hr_policies.md_5"
+          ],
+          "expected": [
+            "hr_policies.md_3"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q39",
+          "type": "exact_term",
+          "retrieved": [
+            "it_manual.md_4",
+            "it_manual.md_1",
+            "it_manual.md_0",
+            "it_manual.md_5"
+          ],
+          "expected": [
+            "it_manual.md_4"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q40",
+          "type": "exact_term",
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_3",
+            "finance_processes.md_5",
+            "finance_processes.md_4"
+          ],
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q41",
+          "type": "exact_term",
+          "retrieved": [
+            "it_manual.md_5",
+            "hr_policies.md_3",
+            "it_manual.md_2",
+            "finance_processes.md_4"
+          ],
+          "expected": [
+            "it_manual.md_5"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q42",
+          "type": "exact_term",
+          "retrieved": [
+            "finance_processes.md_0",
+            "hr_policies.md_5",
+            "hr_policies.md_1",
+            "hr_policies.md_3"
+          ],
+          "expected": [
+            "finance_processes.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q45",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_1",
+            "it_manual.md_4",
+            "hr_policies.md_5",
+            "it_manual.md_3"
+          ],
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q46",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_2",
+            "it_manual.md_5",
+            "finance_processes.md_0",
+            "hr_policies.md_0"
+          ],
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 0.25
+        },
+        {
+          "id": "q47",
+          "type": "badly_phrased",
+          "retrieved": [
+            "it_manual.md_1",
+            "it_manual.md_4",
+            "it_manual.md_5",
+            "it_manual.md_0"
+          ],
+          "expected": [
+            "it_manual.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q48",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_2",
+            "finance_processes.md_0",
+            "finance_processes.md_4"
+          ],
+          "expected": [
+            "finance_processes.md_3"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q49",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_3",
+            "it_manual.md_5",
+            "finance_processes.md_5",
+            "finance_processes.md_0"
+          ],
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit": false,
+          "reciprocal_rank": 0.0
+        },
+        {
+          "id": "q50",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_4",
+            "hr_policies.md_2",
+            "hr_policies.md_3",
+            "finance_processes.md_2"
+          ],
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 0.5
+        },
+        {
+          "id": "q51",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_2",
+            "hr_policies.md_3",
+            "finance_processes.md_4",
+            "hr_policies.md_0"
+          ],
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q52",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_5",
+            "finance_processes.md_3",
+            "hr_policies.md_3"
+          ],
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q43",
+          "type": "partial_scope",
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_1",
+            "hr_policies.md_2",
+            "hr_policies.md_4"
+          ],
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q44",
+          "type": "partial_scope",
+          "retrieved": [
+            "hr_policies.md_1",
+            "finance_processes.md_4",
+            "hr_policies.md_4",
+            "hr_policies.md_5"
+          ],
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        }
+      ]
+    },
+    "multi_query": {
+      "summary": {
+        "n": 47,
+        "precision": 0.2872,
+        "recall": 1.0,
+        "hit_rate": 1.0,
+        "mrr": 0.9734,
+        "by_type": {
+          "badly_phrased": {
+            "n": 8,
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 0.9062
+          },
+          "cross_doc": {
+            "n": 3,
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 1.0
+          },
+          "cross_section": {
+            "n": 3,
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 1.0
+          },
+          "direct": {
+            "n": 8,
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 1.0
+          },
+          "distractor": {
+            "n": 7,
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 0.9286
+          },
+          "exact_term": {
+            "n": 6,
+            "precision": 0.2917,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 1.0
+          },
+          "multi_part": {
+            "n": 2,
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 1.0
+          },
+          "partial_scope": {
+            "n": 2,
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 1.0
+          },
+          "synonym": {
+            "n": 8,
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 1.0
+          }
+        },
+        "avg_latency_s": 2.7621,
+        "rewrite_tokens": {
+          "input": 8833,
+          "output": 2958
+        }
+      },
+      "cases": [
+        {
+          "id": "q01",
+          "type": "direct",
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_4",
+            "hr_policies.md_2",
+            "it_manual.md_4"
+          ],
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q02",
+          "type": "direct",
+          "retrieved": [
+            "finance_processes.md_0",
+            "finance_processes.md_2",
+            "hr_policies.md_1",
+            "finance_processes.md_5"
+          ],
+          "expected": [
+            "finance_processes.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q03",
+          "type": "direct",
+          "retrieved": [
+            "it_manual.md_2",
+            "it_manual.md_3",
+            "it_manual.md_5",
+            "it_manual.md_1"
+          ],
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q04",
+          "type": "direct",
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_5",
+            "it_manual.md_4",
+            "it_manual.md_1"
+          ],
+          "expected": [
+            "it_manual.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q05",
+          "type": "direct",
+          "retrieved": [
+            "it_manual.md_3",
+            "it_manual.md_1",
+            "it_manual.md_5",
+            "it_manual.md_0"
+          ],
+          "expected": [
+            "it_manual.md_3"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q06",
+          "type": "direct",
+          "retrieved": [
+            "hr_policies.md_1",
+            "hr_policies.md_2",
+            "hr_policies.md_0",
+            "hr_policies.md_4"
+          ],
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q07",
+          "type": "direct",
+          "retrieved": [
+            "hr_policies.md_5",
+            "hr_policies.md_0",
+            "finance_processes.md_3",
+            "hr_policies.md_2"
+          ],
+          "expected": [
+            "hr_policies.md_5"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q08",
+          "type": "direct",
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "hr_policies.md_1",
+            "finance_processes.md_5"
+          ],
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q09",
+          "type": "synonym",
+          "retrieved": [
+            "hr_policies.md_1",
+            "finance_processes.md_2",
+            "finance_processes.md_0",
+            "hr_policies.md_5"
+          ],
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q10",
+          "type": "synonym",
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "hr_policies.md_3",
+            "finance_processes.md_0"
+          ],
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q11",
+          "type": "synonym",
+          "retrieved": [
+            "hr_policies.md_2",
+            "hr_policies.md_4",
+            "hr_policies.md_0",
+            "it_manual.md_2"
+          ],
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q12",
+          "type": "synonym",
+          "retrieved": [
+            "it_manual.md_1",
+            "hr_policies.md_1",
+            "finance_processes.md_4",
+            "it_manual.md_4"
+          ],
+          "expected": [
+            "it_manual.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q13",
+          "type": "synonym",
+          "retrieved": [
+            "it_manual.md_2",
+            "it_manual.md_3",
+            "it_manual.md_0",
+            "it_manual.md_5"
+          ],
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q14",
+          "type": "synonym",
+          "retrieved": [
+            "it_manual.md_3",
+            "it_manual.md_5",
+            "hr_policies.md_2",
+            "hr_policies.md_1"
+          ],
+          "expected": [
+            "it_manual.md_3"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q15",
+          "type": "synonym",
+          "retrieved": [
+            "hr_policies.md_4",
+            "hr_policies.md_1",
+            "hr_policies.md_2",
+            "hr_policies.md_3"
+          ],
+          "expected": [
+            "hr_policies.md_4"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q16",
+          "type": "synonym",
+          "retrieved": [
+            "hr_policies.md_2",
+            "hr_policies.md_0",
+            "hr_policies.md_4",
+            "hr_policies.md_1"
+          ],
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q17",
+          "type": "distractor",
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_2",
+            "hr_policies.md_4",
+            "hr_policies.md_1"
+          ],
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q18",
+          "type": "distractor",
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_2",
+            "hr_policies.md_4",
+            "hr_policies.md_1"
+          ],
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q19",
+          "type": "distractor",
+          "retrieved": [
+            "hr_policies.md_2",
+            "hr_policies.md_0",
+            "hr_policies.md_4",
+            "it_manual.md_4"
+          ],
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q20",
+          "type": "distractor",
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "it_manual.md_0"
+          ],
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q21",
+          "type": "distractor",
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_4",
+            "finance_processes.md_1",
+            "it_manual.md_1"
+          ],
+          "expected": [
+            "it_manual.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q22",
+          "type": "distractor",
+          "retrieved": [
+            "hr_policies.md_3",
+            "hr_policies.md_5",
+            "finance_processes.md_4",
+            "hr_policies.md_0"
+          ],
+          "expected": [
+            "hr_policies.md_3"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q23",
+          "type": "distractor",
+          "retrieved": [
+            "hr_policies.md_1",
+            "finance_processes.md_4",
+            "hr_policies.md_4",
+            "hr_policies.md_3"
+          ],
+          "expected": [
+            "finance_processes.md_4"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 0.5
+        },
+        {
+          "id": "q24",
+          "type": "cross_section",
+          "retrieved": [
+            "it_manual.md_4",
+            "it_manual.md_1",
+            "finance_processes.md_0",
+            "finance_processes.md_5"
+          ],
+          "expected": [
+            "it_manual.md_1",
+            "it_manual.md_4"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q25",
+          "type": "cross_doc",
+          "retrieved": [
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "finance_processes.md_4",
+            "hr_policies.md_1"
+          ],
+          "expected": [
+            "finance_processes.md_3",
+            "hr_policies.md_5"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q26",
+          "type": "cross_doc",
+          "retrieved": [
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "finance_processes.md_0",
+            "finance_processes.md_5"
+          ],
+          "expected": [
+            "finance_processes.md_3",
+            "hr_policies.md_5"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q27",
+          "type": "cross_doc",
+          "retrieved": [
+            "it_manual.md_3",
+            "it_manual.md_4",
+            "finance_processes.md_0",
+            "hr_policies.md_1"
+          ],
+          "expected": [
+            "finance_processes.md_0",
+            "it_manual.md_3"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q28",
+          "type": "cross_section",
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_1",
+            "hr_policies.md_5",
+            "finance_processes.md_0"
+          ],
+          "expected": [
+            "finance_processes.md_1",
+            "finance_processes.md_3"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q29",
+          "type": "cross_section",
+          "retrieved": [
+            "finance_processes.md_0",
+            "finance_processes.md_5",
+            "finance_processes.md_3",
+            "hr_policies.md_5"
+          ],
+          "expected": [
+            "finance_processes.md_0",
+            "finance_processes.md_5"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q30",
+          "type": "multi_part",
+          "retrieved": [
+            "it_manual.md_5",
+            "it_manual.md_0",
+            "hr_policies.md_3",
+            "it_manual.md_4"
+          ],
+          "expected": [
+            "it_manual.md_5"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q31",
+          "type": "multi_part",
+          "retrieved": [
+            "hr_policies.md_2",
+            "it_manual.md_4",
+            "hr_policies.md_3",
+            "it_manual.md_1"
+          ],
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q37",
+          "type": "exact_term",
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_0",
+            "hr_policies.md_5",
+            "finance_processes.md_1"
+          ],
+          "expected": [
+            "finance_processes.md_0",
+            "finance_processes.md_3"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q38",
+          "type": "exact_term",
+          "retrieved": [
+            "hr_policies.md_3",
+            "hr_policies.md_0",
+            "finance_processes.md_5",
+            "hr_policies.md_5"
+          ],
+          "expected": [
+            "hr_policies.md_3"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q39",
+          "type": "exact_term",
+          "retrieved": [
+            "it_manual.md_4",
+            "it_manual.md_1",
+            "it_manual.md_0",
+            "it_manual.md_3"
+          ],
+          "expected": [
+            "it_manual.md_4"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q40",
+          "type": "exact_term",
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_3",
+            "finance_processes.md_5",
+            "it_manual.md_0"
+          ],
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q41",
+          "type": "exact_term",
+          "retrieved": [
+            "it_manual.md_5",
+            "hr_policies.md_3",
+            "it_manual.md_2",
+            "hr_policies.md_2"
+          ],
+          "expected": [
+            "it_manual.md_5"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q42",
+          "type": "exact_term",
+          "retrieved": [
+            "finance_processes.md_0",
+            "hr_policies.md_1",
+            "hr_policies.md_5",
+            "hr_policies.md_3"
+          ],
+          "expected": [
+            "finance_processes.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q45",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_1",
+            "finance_processes.md_0",
+            "it_manual.md_4",
+            "finance_processes.md_2"
+          ],
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q46",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_2",
+            "hr_policies.md_4",
+            "it_manual.md_4"
+          ],
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q47",
+          "type": "badly_phrased",
+          "retrieved": [
+            "it_manual.md_1",
+            "it_manual.md_4",
+            "it_manual.md_5",
+            "it_manual.md_3"
+          ],
+          "expected": [
+            "it_manual.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q48",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_2",
+            "finance_processes.md_0",
+            "finance_processes.md_5"
+          ],
+          "expected": [
+            "finance_processes.md_3"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q49",
+          "type": "badly_phrased",
+          "retrieved": [
+            "it_manual.md_5",
+            "it_manual.md_0",
+            "finance_processes.md_3",
+            "it_manual.md_2"
+          ],
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 0.25
+        },
+        {
+          "id": "q50",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_2",
+            "hr_policies.md_4",
+            "it_manual.md_5",
+            "finance_processes.md_2"
+          ],
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q51",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "finance_processes.md_0",
+            "hr_policies.md_3"
+          ],
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q52",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_5",
+            "finance_processes.md_3",
+            "hr_policies.md_3"
+          ],
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q43",
+          "type": "partial_scope",
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_1",
+            "hr_policies.md_2",
+            "hr_policies.md_4"
+          ],
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q44",
+          "type": "partial_scope",
+          "retrieved": [
+            "hr_policies.md_1",
+            "finance_processes.md_4",
+            "hr_policies.md_4",
+            "finance_processes.md_0"
+          ],
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        }
+      ]
+    },
+    "rerank": {
+      "summary": {
+        "n": 47,
+        "precision": 0.2766,
+        "recall": 0.9574,
+        "hit_rate": 0.9574,
+        "mrr": 0.9255,
+        "by_type": {
+          "badly_phrased": {
+            "n": 8,
+            "precision": 0.1875,
+            "recall": 0.75,
+            "hit_rate": 0.75,
+            "mrr": 0.6458
+          },
+          "cross_doc": {
+            "n": 3,
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 1.0
+          },
+          "cross_section": {
+            "n": 3,
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 1.0
+          },
+          "direct": {
+            "n": 8,
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 1.0
+          },
+          "distractor": {
+            "n": 7,
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 1.0
+          },
+          "exact_term": {
+            "n": 6,
+            "precision": 0.2917,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 1.0
+          },
+          "multi_part": {
+            "n": 2,
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 1.0
+          },
+          "partial_scope": {
+            "n": 2,
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 0.6667
+          },
+          "synonym": {
+            "n": 8,
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 1.0
+          }
+        },
+        "avg_latency_s": 1.0194,
+        "rewrite_tokens": {
+          "input": 0,
+          "output": 0
+        }
+      },
+      "cases": [
+        {
+          "id": "q01",
+          "type": "direct",
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_4",
+            "hr_policies.md_2",
+            "it_manual.md_0"
+          ],
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q02",
+          "type": "direct",
+          "retrieved": [
+            "finance_processes.md_0",
+            "finance_processes.md_2",
+            "hr_policies.md_2",
+            "hr_policies.md_0"
+          ],
+          "expected": [
+            "finance_processes.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q03",
+          "type": "direct",
+          "retrieved": [
+            "it_manual.md_2",
+            "it_manual.md_5",
+            "finance_processes.md_5",
+            "hr_policies.md_1"
+          ],
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q04",
+          "type": "direct",
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_5",
+            "finance_processes.md_3",
+            "it_manual.md_2"
+          ],
+          "expected": [
+            "it_manual.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q05",
+          "type": "direct",
+          "retrieved": [
+            "it_manual.md_3",
+            "it_manual.md_1",
+            "it_manual.md_0",
+            "it_manual.md_2"
+          ],
+          "expected": [
+            "it_manual.md_3"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q06",
+          "type": "direct",
+          "retrieved": [
+            "hr_policies.md_1",
+            "hr_policies.md_2",
+            "hr_policies.md_0",
+            "finance_processes.md_3"
+          ],
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q07",
+          "type": "direct",
+          "retrieved": [
+            "hr_policies.md_5",
+            "hr_policies.md_1",
+            "hr_policies.md_3",
+            "hr_policies.md_0"
+          ],
+          "expected": [
+            "hr_policies.md_5"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q08",
+          "type": "direct",
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_3",
+            "hr_policies.md_2",
+            "finance_processes.md_4"
+          ],
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q09",
+          "type": "synonym",
+          "retrieved": [
+            "hr_policies.md_1",
+            "finance_processes.md_1",
+            "finance_processes.md_0",
+            "hr_policies.md_5"
+          ],
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q10",
+          "type": "synonym",
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "finance_processes.md_0",
+            "hr_policies.md_1"
+          ],
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q11",
+          "type": "synonym",
+          "retrieved": [
+            "hr_policies.md_2",
+            "hr_policies.md_4",
+            "hr_policies.md_0",
+            "it_manual.md_1"
+          ],
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q12",
+          "type": "synonym",
+          "retrieved": [
+            "it_manual.md_1",
+            "hr_policies.md_1",
+            "it_manual.md_2",
+            "finance_processes.md_0"
+          ],
+          "expected": [
+            "it_manual.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q13",
+          "type": "synonym",
+          "retrieved": [
+            "it_manual.md_2",
+            "it_manual.md_3",
+            "it_manual.md_4",
+            "it_manual.md_5"
+          ],
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q14",
+          "type": "synonym",
+          "retrieved": [
+            "it_manual.md_3",
+            "hr_policies.md_2",
+            "it_manual.md_4",
+            "it_manual.md_1"
+          ],
+          "expected": [
+            "it_manual.md_3"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q15",
+          "type": "synonym",
+          "retrieved": [
+            "hr_policies.md_4",
+            "hr_policies.md_2",
+            "it_manual.md_5",
+            "it_manual.md_4"
+          ],
+          "expected": [
+            "hr_policies.md_4"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q16",
+          "type": "synonym",
+          "retrieved": [
+            "hr_policies.md_2",
+            "finance_processes.md_3",
+            "hr_policies.md_0",
+            "hr_policies.md_1"
+          ],
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q17",
+          "type": "distractor",
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_2",
+            "hr_policies.md_3",
+            "hr_policies.md_1"
+          ],
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q18",
+          "type": "distractor",
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_2",
+            "it_manual.md_3",
+            "hr_policies.md_1"
+          ],
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q19",
+          "type": "distractor",
+          "retrieved": [
+            "hr_policies.md_2",
+            "it_manual.md_4",
+            "hr_policies.md_0",
+            "it_manual.md_1"
+          ],
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q20",
+          "type": "distractor",
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_3",
+            "it_manual.md_3",
+            "finance_processes.md_5"
+          ],
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q21",
+          "type": "distractor",
+          "retrieved": [
+            "it_manual.md_0",
+            "finance_processes.md_1",
+            "hr_policies.md_2",
+            "finance_processes.md_3"
+          ],
+          "expected": [
+            "it_manual.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q22",
+          "type": "distractor",
+          "retrieved": [
+            "hr_policies.md_3",
+            "hr_policies.md_0",
+            "finance_processes.md_3",
+            "finance_processes.md_4"
+          ],
+          "expected": [
+            "hr_policies.md_3"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q23",
+          "type": "distractor",
+          "retrieved": [
+            "finance_processes.md_4",
+            "hr_policies.md_1",
+            "finance_processes.md_2",
+            "hr_policies.md_4"
+          ],
+          "expected": [
+            "finance_processes.md_4"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q24",
+          "type": "cross_section",
+          "retrieved": [
+            "it_manual.md_4",
+            "it_manual.md_1",
+            "finance_processes.md_0",
+            "it_manual.md_5"
+          ],
+          "expected": [
+            "it_manual.md_1",
+            "it_manual.md_4"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q25",
+          "type": "cross_doc",
+          "retrieved": [
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "hr_policies.md_1",
+            "finance_processes.md_1"
+          ],
+          "expected": [
+            "finance_processes.md_3",
+            "hr_policies.md_5"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q26",
+          "type": "cross_doc",
+          "retrieved": [
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "finance_processes.md_0",
+            "hr_policies.md_0"
+          ],
+          "expected": [
+            "finance_processes.md_3",
+            "hr_policies.md_5"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q27",
+          "type": "cross_doc",
+          "retrieved": [
+            "it_manual.md_3",
+            "finance_processes.md_0",
+            "hr_policies.md_1",
+            "it_manual.md_4"
+          ],
+          "expected": [
+            "finance_processes.md_0",
+            "it_manual.md_3"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q28",
+          "type": "cross_section",
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_1",
+            "finance_processes.md_4",
+            "hr_policies.md_5"
+          ],
+          "expected": [
+            "finance_processes.md_1",
+            "finance_processes.md_3"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q29",
+          "type": "cross_section",
+          "retrieved": [
+            "finance_processes.md_0",
+            "finance_processes.md_5",
+            "finance_processes.md_1",
+            "finance_processes.md_2"
+          ],
+          "expected": [
+            "finance_processes.md_0",
+            "finance_processes.md_5"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q30",
+          "type": "multi_part",
+          "retrieved": [
+            "it_manual.md_5",
+            "it_manual.md_0",
+            "it_manual.md_4",
+            "it_manual.md_3"
+          ],
+          "expected": [
+            "it_manual.md_5"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q31",
+          "type": "multi_part",
+          "retrieved": [
+            "hr_policies.md_2",
+            "it_manual.md_4",
+            "it_manual.md_1",
+            "hr_policies.md_3"
+          ],
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q37",
+          "type": "exact_term",
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_0",
+            "it_manual.md_4",
+            "finance_processes.md_2"
+          ],
+          "expected": [
+            "finance_processes.md_0",
+            "finance_processes.md_3"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q38",
+          "type": "exact_term",
+          "retrieved": [
+            "hr_policies.md_3",
+            "hr_policies.md_0",
+            "finance_processes.md_5",
+            "hr_policies.md_1"
+          ],
+          "expected": [
+            "hr_policies.md_3"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q39",
+          "type": "exact_term",
+          "retrieved": [
+            "it_manual.md_4",
+            "it_manual.md_0",
+            "hr_policies.md_2",
+            "it_manual.md_3"
+          ],
+          "expected": [
+            "it_manual.md_4"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q40",
+          "type": "exact_term",
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_3",
+            "finance_processes.md_4",
+            "finance_processes.md_2"
+          ],
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q41",
+          "type": "exact_term",
+          "retrieved": [
+            "it_manual.md_5",
+            "it_manual.md_3",
+            "hr_policies.md_2",
+            "it_manual.md_2"
+          ],
+          "expected": [
+            "it_manual.md_5"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q42",
+          "type": "exact_term",
+          "retrieved": [
+            "finance_processes.md_0",
+            "hr_policies.md_1",
+            "hr_policies.md_3",
+            "finance_processes.md_4"
+          ],
+          "expected": [
+            "finance_processes.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q45",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_1",
+            "finance_processes.md_2",
+            "finance_processes.md_0",
+            "finance_processes.md_1"
+          ],
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q46",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_2",
+            "hr_policies.md_0",
+            "it_manual.md_4",
+            "it_manual.md_5"
+          ],
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 0.5
+        },
+        {
+          "id": "q47",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_2",
+            "it_manual.md_3",
+            "hr_policies.md_1",
+            "it_manual.md_4"
+          ],
+          "expected": [
+            "it_manual.md_1"
+          ],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit": false,
+          "reciprocal_rank": 0.16666666666666666
+        },
+        {
+          "id": "q48",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "finance_processes.md_2",
+            "finance_processes.md_4"
+          ],
+          "expected": [
+            "finance_processes.md_3"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q49",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_0",
+            "finance_processes.md_4",
+            "it_manual.md_0",
+            "finance_processes.md_3"
+          ],
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit": false,
+          "reciprocal_rank": 0.0
+        },
+        {
+          "id": "q50",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_2",
+            "it_manual.md_4",
+            "hr_policies.md_0",
+            "hr_policies.md_4"
+          ],
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q51",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "hr_policies.md_0",
+            "hr_policies.md_1"
+          ],
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q52",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_0",
+            "finance_processes.md_1",
+            "finance_processes.md_5",
+            "finance_processes.md_3"
+          ],
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 0.5
+        },
+        {
+          "id": "q43",
+          "type": "partial_scope",
+          "retrieved": [
+            "hr_policies.md_1",
+            "hr_policies.md_2",
+            "hr_policies.md_0",
+            "hr_policies.md_4"
+          ],
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 0.3333333333333333
+        },
+        {
+          "id": "q44",
+          "type": "partial_scope",
+          "retrieved": [
+            "hr_policies.md_1",
+            "hr_policies.md_5",
+            "finance_processes.md_0",
+            "finance_processes.md_3"
+          ],
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        }
+      ]
+    },
+    "multi_query+rerank": {
+      "summary": {
+        "n": 47,
+        "precision": 0.2819,
+        "recall": 0.9787,
+        "hit_rate": 0.9787,
+        "mrr": 0.9303,
+        "by_type": {
+          "badly_phrased": {
+            "n": 8,
+            "precision": 0.2188,
+            "recall": 0.875,
+            "hit_rate": 0.875,
+            "mrr": 0.6741
+          },
+          "cross_doc": {
+            "n": 3,
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 1.0
+          },
+          "cross_section": {
+            "n": 3,
+            "precision": 0.5,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 1.0
+          },
+          "direct": {
+            "n": 8,
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 1.0
+          },
+          "distractor": {
+            "n": 7,
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 1.0
+          },
+          "exact_term": {
+            "n": 6,
+            "precision": 0.2917,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 1.0
+          },
+          "multi_part": {
+            "n": 2,
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 1.0
+          },
+          "partial_scope": {
+            "n": 2,
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 0.6667
+          },
+          "synonym": {
+            "n": 8,
+            "precision": 0.25,
+            "recall": 1.0,
+            "hit_rate": 1.0,
+            "mrr": 1.0
+          }
+        },
+        "avg_latency_s": 2.9014,
+        "rewrite_tokens": {
+          "input": 8833,
+          "output": 2981
+        }
+      },
+      "cases": [
+        {
+          "id": "q01",
+          "type": "direct",
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_4",
+            "hr_policies.md_2",
+            "it_manual.md_0"
+          ],
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q02",
+          "type": "direct",
+          "retrieved": [
+            "finance_processes.md_0",
+            "finance_processes.md_2",
+            "hr_policies.md_2",
+            "hr_policies.md_0"
+          ],
+          "expected": [
+            "finance_processes.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q03",
+          "type": "direct",
+          "retrieved": [
+            "it_manual.md_2",
+            "it_manual.md_5",
+            "it_manual.md_4",
+            "finance_processes.md_5"
+          ],
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q04",
+          "type": "direct",
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_5",
+            "finance_processes.md_3",
+            "it_manual.md_2"
+          ],
+          "expected": [
+            "it_manual.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q05",
+          "type": "direct",
+          "retrieved": [
+            "it_manual.md_3",
+            "it_manual.md_1",
+            "it_manual.md_0",
+            "finance_processes.md_5"
+          ],
+          "expected": [
+            "it_manual.md_3"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q06",
+          "type": "direct",
+          "retrieved": [
+            "hr_policies.md_1",
+            "hr_policies.md_2",
+            "hr_policies.md_0",
+            "it_manual.md_0"
+          ],
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q07",
+          "type": "direct",
+          "retrieved": [
+            "hr_policies.md_5",
+            "hr_policies.md_1",
+            "hr_policies.md_3",
+            "hr_policies.md_0"
+          ],
+          "expected": [
+            "hr_policies.md_5"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q08",
+          "type": "direct",
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_3",
+            "hr_policies.md_2",
+            "finance_processes.md_4"
+          ],
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q09",
+          "type": "synonym",
+          "retrieved": [
+            "hr_policies.md_1",
+            "finance_processes.md_1",
+            "finance_processes.md_3",
+            "finance_processes.md_0"
+          ],
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q10",
+          "type": "synonym",
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "finance_processes.md_0",
+            "hr_policies.md_1"
+          ],
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q11",
+          "type": "synonym",
+          "retrieved": [
+            "hr_policies.md_2",
+            "hr_policies.md_4",
+            "hr_policies.md_0",
+            "it_manual.md_1"
+          ],
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q12",
+          "type": "synonym",
+          "retrieved": [
+            "it_manual.md_1",
+            "hr_policies.md_1",
+            "it_manual.md_2",
+            "finance_processes.md_4"
+          ],
+          "expected": [
+            "it_manual.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q13",
+          "type": "synonym",
+          "retrieved": [
+            "it_manual.md_2",
+            "finance_processes.md_1",
+            "it_manual.md_3",
+            "it_manual.md_4"
+          ],
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q14",
+          "type": "synonym",
+          "retrieved": [
+            "it_manual.md_3",
+            "hr_policies.md_2",
+            "it_manual.md_4",
+            "it_manual.md_1"
+          ],
+          "expected": [
+            "it_manual.md_3"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q15",
+          "type": "synonym",
+          "retrieved": [
+            "hr_policies.md_4",
+            "hr_policies.md_2",
+            "it_manual.md_5",
+            "it_manual.md_4"
+          ],
+          "expected": [
+            "hr_policies.md_4"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q16",
+          "type": "synonym",
+          "retrieved": [
+            "hr_policies.md_2",
+            "finance_processes.md_3",
+            "hr_policies.md_0",
+            "hr_policies.md_1"
+          ],
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q17",
+          "type": "distractor",
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_2",
+            "hr_policies.md_3",
+            "hr_policies.md_1"
+          ],
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q18",
+          "type": "distractor",
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_2",
+            "it_manual.md_3",
+            "hr_policies.md_1"
+          ],
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q19",
+          "type": "distractor",
+          "retrieved": [
+            "hr_policies.md_2",
+            "it_manual.md_4",
+            "hr_policies.md_0",
+            "it_manual.md_1"
+          ],
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q20",
+          "type": "distractor",
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_3",
+            "it_manual.md_3",
+            "finance_processes.md_5"
+          ],
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q21",
+          "type": "distractor",
+          "retrieved": [
+            "it_manual.md_0",
+            "finance_processes.md_1",
+            "hr_policies.md_2",
+            "finance_processes.md_3"
+          ],
+          "expected": [
+            "it_manual.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q22",
+          "type": "distractor",
+          "retrieved": [
+            "hr_policies.md_3",
+            "hr_policies.md_0",
+            "finance_processes.md_3",
+            "finance_processes.md_4"
+          ],
+          "expected": [
+            "hr_policies.md_3"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q23",
+          "type": "distractor",
+          "retrieved": [
+            "finance_processes.md_4",
+            "hr_policies.md_1",
+            "finance_processes.md_2",
+            "hr_policies.md_4"
+          ],
+          "expected": [
+            "finance_processes.md_4"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q24",
+          "type": "cross_section",
+          "retrieved": [
+            "it_manual.md_4",
+            "it_manual.md_1",
+            "finance_processes.md_0",
+            "it_manual.md_5"
+          ],
+          "expected": [
+            "it_manual.md_1",
+            "it_manual.md_4"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q25",
+          "type": "cross_doc",
+          "retrieved": [
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "hr_policies.md_1",
+            "finance_processes.md_1"
+          ],
+          "expected": [
+            "finance_processes.md_3",
+            "hr_policies.md_5"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q26",
+          "type": "cross_doc",
+          "retrieved": [
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "finance_processes.md_0",
+            "finance_processes.md_1"
+          ],
+          "expected": [
+            "finance_processes.md_3",
+            "hr_policies.md_5"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q27",
+          "type": "cross_doc",
+          "retrieved": [
+            "it_manual.md_3",
+            "finance_processes.md_0",
+            "hr_policies.md_1",
+            "it_manual.md_4"
+          ],
+          "expected": [
+            "finance_processes.md_0",
+            "it_manual.md_3"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q28",
+          "type": "cross_section",
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_1",
+            "finance_processes.md_4",
+            "hr_policies.md_5"
+          ],
+          "expected": [
+            "finance_processes.md_1",
+            "finance_processes.md_3"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q29",
+          "type": "cross_section",
+          "retrieved": [
+            "finance_processes.md_0",
+            "finance_processes.md_5",
+            "finance_processes.md_3",
+            "it_manual.md_4"
+          ],
+          "expected": [
+            "finance_processes.md_0",
+            "finance_processes.md_5"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q30",
+          "type": "multi_part",
+          "retrieved": [
+            "it_manual.md_5",
+            "it_manual.md_0",
+            "it_manual.md_4",
+            "it_manual.md_3"
+          ],
+          "expected": [
+            "it_manual.md_5"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q31",
+          "type": "multi_part",
+          "retrieved": [
+            "hr_policies.md_2",
+            "it_manual.md_4",
+            "it_manual.md_1",
+            "hr_policies.md_3"
+          ],
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q37",
+          "type": "exact_term",
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_0",
+            "it_manual.md_4",
+            "finance_processes.md_2"
+          ],
+          "expected": [
+            "finance_processes.md_0",
+            "finance_processes.md_3"
+          ],
+          "precision": 0.5,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q38",
+          "type": "exact_term",
+          "retrieved": [
+            "hr_policies.md_3",
+            "hr_policies.md_0",
+            "finance_processes.md_5",
+            "hr_policies.md_1"
+          ],
+          "expected": [
+            "hr_policies.md_3"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q39",
+          "type": "exact_term",
+          "retrieved": [
+            "it_manual.md_4",
+            "it_manual.md_0",
+            "hr_policies.md_2",
+            "it_manual.md_3"
+          ],
+          "expected": [
+            "it_manual.md_4"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q40",
+          "type": "exact_term",
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_3",
+            "finance_processes.md_4",
+            "hr_policies.md_1"
+          ],
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q41",
+          "type": "exact_term",
+          "retrieved": [
+            "it_manual.md_5",
+            "it_manual.md_3",
+            "hr_policies.md_2",
+            "it_manual.md_2"
+          ],
+          "expected": [
+            "it_manual.md_5"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q42",
+          "type": "exact_term",
+          "retrieved": [
+            "finance_processes.md_0",
+            "hr_policies.md_1",
+            "hr_policies.md_3",
+            "finance_processes.md_4"
+          ],
+          "expected": [
+            "finance_processes.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q45",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_1",
+            "finance_processes.md_2",
+            "finance_processes.md_0",
+            "finance_processes.md_3"
+          ],
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q46",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_2",
+            "hr_policies.md_0",
+            "it_manual.md_4",
+            "hr_policies.md_1"
+          ],
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 0.5
+        },
+        {
+          "id": "q47",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_2",
+            "it_manual.md_3",
+            "it_manual.md_4",
+            "it_manual.md_1"
+          ],
+          "expected": [
+            "it_manual.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 0.25
+        },
+        {
+          "id": "q48",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "finance_processes.md_2",
+            "finance_processes.md_4"
+          ],
+          "expected": [
+            "finance_processes.md_3"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q49",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_0",
+            "it_manual.md_4",
+            "it_manual.md_0",
+            "finance_processes.md_3"
+          ],
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit": false,
+          "reciprocal_rank": 0.14285714285714285
+        },
+        {
+          "id": "q50",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_2",
+            "it_manual.md_4",
+            "hr_policies.md_0",
+            "hr_policies.md_4"
+          ],
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q51",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "hr_policies.md_0",
+            "hr_policies.md_3"
+          ],
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q52",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_0",
+            "finance_processes.md_1",
+            "finance_processes.md_4",
+            "finance_processes.md_5"
+          ],
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 0.5
+        },
+        {
+          "id": "q43",
+          "type": "partial_scope",
+          "retrieved": [
+            "hr_policies.md_1",
+            "hr_policies.md_2",
+            "hr_policies.md_0",
+            "hr_policies.md_4"
+          ],
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 0.3333333333333333
+        },
+        {
+          "id": "q44",
+          "type": "partial_scope",
+          "retrieved": [
+            "hr_policies.md_1",
+            "hr_policies.md_5",
+            "finance_processes.md_0",
+            "finance_processes.md_3"
+          ],
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        }
+      ]
+    }
+  }
+}

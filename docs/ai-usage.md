@@ -9,6 +9,7 @@ El proyecto se construyó con **Claude Code** (Anthropic) como asistente de prog
 | Se compartieron las 5 páginas de la consigna y se pidió revisar si continuar el M1 o empezar de nuevo | Repo nuevo con la estructura que pide la consigna (`ingest/`, `src/`, `evals/`), reutilizando del M1 los proveedores LLM, la configuración, los precios y el formato de métricas |
 | "Itera hasta terminar y entrégame la versión final; al término haremos un code review" | Desarrollo por commits chicos, cada uno verificado con comandos reales antes de seguir |
 | Code review del proyecto terminado, y después "apliquemos SOLID y Clean Architecture, respetando las reglas del proyecto" | 8 correcciones del review y una refactorización en capas dentro de `src/` (dominio, aplicación, infraestructura, interfaces), sin cambiar comandos, carpetas pedidas ni el contrato JSON. Un test verifica la regla de dependencias |
+| "Apliquemos todas [las extra credits] 1 x 1 hasta terminar" | UI con Streamlit, multi-query y re-ranking con cross-encoder, cada uno detrás de un puerto y medido con `python -m evals.runner --extras`. Se sumaron 8 preguntas mal formuladas para que la reformulación tuviera algo que medir |
 | Usar los modelos más baratos, verificando antes de decidir (criterio heredado del M1) | Se verificó en la página oficial el precio de `text-embedding-3-small` ($0,02 por millón de tokens) antes de elegirlo |
 
 ## Lo que se decidió con datos y no por intuición

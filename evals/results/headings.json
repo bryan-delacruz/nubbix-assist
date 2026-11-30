@@ -1,8 +1,8 @@
 {
-  "run_at": "2026-11-30T04:35:09+00:00",
+  "run_at": "2026-11-30T05:15:00+00:00",
   "top_k": 4,
   "embedding_model": "text-embedding-3-small",
-  "dataset_size": 44,
+  "dataset_size": 52,
   "provider": "openai",
   "model": "gpt-6-luna",
   "judge_provider": "anthropic",
@@ -13,12 +13,19 @@
   "retrieval": {
     "vector": {
       "summary": {
-        "n": 39,
-        "precision": 0.2949,
-        "recall": 1.0,
-        "hit_rate": 1.0,
-        "mrr": 0.9615,
+        "n": 47,
+        "precision": 0.2819,
+        "recall": 0.9787,
+        "hit_rate": 0.9787,
+        "mrr": 0.9362,
         "by_type": {
+          "badly_phrased": {
+            "n": 8,
+            "precision": 0.2188,
+            "recall": 0.875,
+            "hit_rate": 0.875,
+            "mrr": 0.8125
+          },
           "cross_doc": {
             "n": 3,
             "precision": 0.5,
@@ -715,6 +722,142 @@
           "reciprocal_rank": 1.0
         },
         {
+          "id": "q45",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_1",
+            "it_manual.md_4",
+            "hr_policies.md_5",
+            "it_manual.md_3"
+          ],
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q46",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_2",
+            "hr_policies.md_0",
+            "it_manual.md_4",
+            "it_manual.md_5"
+          ],
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 0.5
+        },
+        {
+          "id": "q47",
+          "type": "badly_phrased",
+          "retrieved": [
+            "it_manual.md_1",
+            "it_manual.md_4",
+            "it_manual.md_5",
+            "it_manual.md_0"
+          ],
+          "expected": [
+            "it_manual.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q48",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_0",
+            "finance_processes.md_4",
+            "finance_processes.md_2"
+          ],
+          "expected": [
+            "finance_processes.md_3"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q49",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_3",
+            "it_manual.md_5",
+            "finance_processes.md_5",
+            "finance_processes.md_0"
+          ],
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit": false,
+          "reciprocal_rank": 0.0
+        },
+        {
+          "id": "q50",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_2",
+            "hr_policies.md_4",
+            "it_manual.md_4",
+            "hr_policies.md_0"
+          ],
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q51",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_2",
+            "hr_policies.md_3",
+            "finance_processes.md_4",
+            "hr_policies.md_0"
+          ],
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q52",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_5",
+            "finance_processes.md_0",
+            "finance_processes.md_3"
+          ],
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
           "id": "q43",
           "type": "partial_scope",
           "retrieved": [
@@ -752,12 +895,19 @@
     },
     "lexical": {
       "summary": {
-        "n": 39,
-        "precision": 0.2564,
-        "recall": 0.8846,
-        "hit_rate": 0.8974,
-        "mrr": 0.8141,
+        "n": 47,
+        "precision": 0.2234,
+        "recall": 0.7766,
+        "hit_rate": 0.7872,
+        "mrr": 0.7105,
         "by_type": {
+          "badly_phrased": {
+            "n": 8,
+            "precision": 0.0625,
+            "recall": 0.25,
+            "hit_rate": 0.25,
+            "mrr": 0.2054
+          },
           "cross_doc": {
             "n": 3,
             "precision": 0.5,
@@ -1422,6 +1572,119 @@
           "reciprocal_rank": 1.0
         },
         {
+          "id": "q45",
+          "type": "badly_phrased",
+          "retrieved": [],
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit": false,
+          "reciprocal_rank": 0.0
+        },
+        {
+          "id": "q46",
+          "type": "badly_phrased",
+          "retrieved": [
+            "it_manual.md_5",
+            "finance_processes.md_0",
+            "hr_policies.md_2"
+          ],
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit": false,
+          "reciprocal_rank": 0.0
+        },
+        {
+          "id": "q47",
+          "type": "badly_phrased",
+          "retrieved": [],
+          "expected": [
+            "it_manual.md_1"
+          ],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit": false,
+          "reciprocal_rank": 0.0
+        },
+        {
+          "id": "q48",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_3"
+          ],
+          "expected": [
+            "finance_processes.md_3"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 0.5
+        },
+        {
+          "id": "q49",
+          "type": "badly_phrased",
+          "retrieved": [],
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit": false,
+          "reciprocal_rank": 0.0
+        },
+        {
+          "id": "q50",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_3",
+            "it_manual.md_1",
+            "hr_policies.md_4",
+            "finance_processes.md_2"
+          ],
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit": false,
+          "reciprocal_rank": 0.14285714285714285
+        },
+        {
+          "id": "q51",
+          "type": "badly_phrased",
+          "retrieved": [],
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit": false,
+          "reciprocal_rank": 0.0
+        },
+        {
+          "id": "q52",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_5",
+            "finance_processes.md_3",
+            "hr_policies.md_3"
+          ],
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
           "id": "q43",
           "type": "partial_scope",
           "retrieved": [
@@ -1458,12 +1721,19 @@
     },
     "hybrid_w1": {
       "summary": {
-        "n": 39,
-        "precision": 0.2885,
-        "recall": 0.9872,
-        "hit_rate": 1.0,
-        "mrr": 0.8974,
+        "n": 47,
+        "precision": 0.2766,
+        "recall": 0.9681,
+        "hit_rate": 0.9787,
+        "mrr": 0.867,
         "by_type": {
+          "badly_phrased": {
+            "n": 8,
+            "precision": 0.2188,
+            "recall": 0.875,
+            "hit_rate": 0.875,
+            "mrr": 0.7188
+          },
           "cross_doc": {
             "n": 3,
             "precision": 0.5,
@@ -2160,6 +2430,142 @@
           "reciprocal_rank": 1.0
         },
         {
+          "id": "q45",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_1",
+            "it_manual.md_4",
+            "hr_policies.md_5",
+            "it_manual.md_3"
+          ],
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q46",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_2",
+            "it_manual.md_5",
+            "finance_processes.md_0",
+            "hr_policies.md_0"
+          ],
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 0.25
+        },
+        {
+          "id": "q47",
+          "type": "badly_phrased",
+          "retrieved": [
+            "it_manual.md_1",
+            "it_manual.md_4",
+            "it_manual.md_5",
+            "it_manual.md_0"
+          ],
+          "expected": [
+            "it_manual.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q48",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_2",
+            "finance_processes.md_0",
+            "finance_processes.md_4"
+          ],
+          "expected": [
+            "finance_processes.md_3"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q49",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_3",
+            "it_manual.md_5",
+            "finance_processes.md_5",
+            "finance_processes.md_0"
+          ],
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit": false,
+          "reciprocal_rank": 0.0
+        },
+        {
+          "id": "q50",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_4",
+            "hr_policies.md_2",
+            "hr_policies.md_3",
+            "finance_processes.md_2"
+          ],
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 0.5
+        },
+        {
+          "id": "q51",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_2",
+            "hr_policies.md_3",
+            "finance_processes.md_4",
+            "hr_policies.md_0"
+          ],
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q52",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_5",
+            "finance_processes.md_3",
+            "hr_policies.md_3"
+          ],
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
           "id": "q43",
           "type": "partial_scope",
           "retrieved": [
@@ -2197,12 +2603,19 @@
     },
     "hybrid_w0.5": {
       "summary": {
-        "n": 39,
-        "precision": 0.2885,
-        "recall": 0.9872,
-        "hit_rate": 1.0,
-        "mrr": 0.9103,
+        "n": 47,
+        "precision": 0.2766,
+        "recall": 0.9681,
+        "hit_rate": 0.9787,
+        "mrr": 0.8777,
         "by_type": {
+          "badly_phrased": {
+            "n": 8,
+            "precision": 0.2188,
+            "recall": 0.875,
+            "hit_rate": 0.875,
+            "mrr": 0.7188
+          },
           "cross_doc": {
             "n": 3,
             "precision": 0.5,
@@ -2892,6 +3305,142 @@
           ],
           "expected": [
             "finance_processes.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q45",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_1",
+            "it_manual.md_4",
+            "hr_policies.md_5",
+            "it_manual.md_3"
+          ],
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q46",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_2",
+            "it_manual.md_5",
+            "finance_processes.md_0",
+            "hr_policies.md_0"
+          ],
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 0.25
+        },
+        {
+          "id": "q47",
+          "type": "badly_phrased",
+          "retrieved": [
+            "it_manual.md_1",
+            "it_manual.md_4",
+            "it_manual.md_5",
+            "it_manual.md_0"
+          ],
+          "expected": [
+            "it_manual.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q48",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_2",
+            "finance_processes.md_0",
+            "finance_processes.md_4"
+          ],
+          "expected": [
+            "finance_processes.md_3"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q49",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_3",
+            "it_manual.md_5",
+            "finance_processes.md_5",
+            "finance_processes.md_0"
+          ],
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit": false,
+          "reciprocal_rank": 0.0
+        },
+        {
+          "id": "q50",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_4",
+            "hr_policies.md_2",
+            "hr_policies.md_3",
+            "finance_processes.md_2"
+          ],
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 0.5
+        },
+        {
+          "id": "q51",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_2",
+            "hr_policies.md_3",
+            "finance_processes.md_4",
+            "hr_policies.md_0"
+          ],
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q52",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_5",
+            "finance_processes.md_3",
+            "hr_policies.md_3"
+          ],
+          "expected": [
+            "finance_processes.md_1"
           ],
           "precision": 0.25,
           "recall": 1.0,
@@ -2936,12 +3485,19 @@
     },
     "hybrid_w0.25": {
       "summary": {
-        "n": 39,
-        "precision": 0.2885,
-        "recall": 0.9872,
-        "hit_rate": 1.0,
-        "mrr": 0.9103,
+        "n": 47,
+        "precision": 0.2766,
+        "recall": 0.9681,
+        "hit_rate": 0.9787,
+        "mrr": 0.8883,
         "by_type": {
+          "badly_phrased": {
+            "n": 8,
+            "precision": 0.2188,
+            "recall": 0.875,
+            "hit_rate": 0.875,
+            "mrr": 0.7812
+          },
           "cross_doc": {
             "n": 3,
             "precision": 0.5,
@@ -3631,6 +4187,142 @@
           ],
           "expected": [
             "finance_processes.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q45",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_1",
+            "it_manual.md_4",
+            "hr_policies.md_5",
+            "it_manual.md_3"
+          ],
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q46",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_2",
+            "it_manual.md_5",
+            "finance_processes.md_0",
+            "hr_policies.md_0"
+          ],
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 0.25
+        },
+        {
+          "id": "q47",
+          "type": "badly_phrased",
+          "retrieved": [
+            "it_manual.md_1",
+            "it_manual.md_4",
+            "it_manual.md_5",
+            "it_manual.md_0"
+          ],
+          "expected": [
+            "it_manual.md_1"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q48",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_2",
+            "finance_processes.md_0",
+            "finance_processes.md_4"
+          ],
+          "expected": [
+            "finance_processes.md_3"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q49",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_3",
+            "it_manual.md_5",
+            "finance_processes.md_5",
+            "finance_processes.md_0"
+          ],
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit": false,
+          "reciprocal_rank": 0.0
+        },
+        {
+          "id": "q50",
+          "type": "badly_phrased",
+          "retrieved": [
+            "hr_policies.md_2",
+            "hr_policies.md_4",
+            "it_manual.md_5",
+            "finance_processes.md_2"
+          ],
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q51",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_2",
+            "hr_policies.md_3",
+            "finance_processes.md_4",
+            "hr_policies.md_0"
+          ],
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "precision": 0.25,
+          "recall": 1.0,
+          "hit": true,
+          "reciprocal_rank": 1.0
+        },
+        {
+          "id": "q52",
+          "type": "badly_phrased",
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_5",
+            "finance_processes.md_3",
+            "hr_policies.md_3"
+          ],
+          "expected": [
+            "finance_processes.md_1"
           ],
           "precision": 0.25,
           "recall": 1.0,
@@ -3676,19 +4368,19 @@
   },
   "generation": {
     "summary": {
-      "answered": 39,
-      "answerable": 39,
-      "groundedness": 0.9872,
-      "fully_grounded_rate": 0.9744,
-      "judged": 39,
+      "answered": 46,
+      "answerable": 47,
+      "groundedness": 0.9891,
+      "fully_grounded_rate": 0.9783,
+      "judged": 46,
       "judge_errors": 0,
       "cites_expected_rate": 1.0,
       "correct_refusals": 5,
       "out_of_scope": 5,
-      "false_refusals": 0,
+      "false_refusals": 1,
       "errors": 0,
-      "avg_latency_s": 1.6152,
-      "cost_usd": 0.01293
+      "avg_latency_s": 1.9491,
+      "cost_usd": 0.016448
     },
     "cases": [
       {
@@ -3696,17 +4388,17 @@
         "type": "direct",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Debes ingresarlas en el portal de People con al menos 15 días de anticipación. [hr_policies.md_0]",
+        "answer": "Debes ingresar la solicitud en el portal de People con al menos 15 días de anticipación. [hr_policies.md_0]",
         "cited": [
           "hr_policies.md_0"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.786,
+        "latency_s": 1.991,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "La respuesta afirma que las solicitudes de vacaciones deben ingresarse en el portal de People con al menos 15 días de anticipación, lo cual está explícitamente dicho en el fragmento hr_policies.md_0."
+          "reason": "La respuesta afirma que la solicitud debe ingresarse en el portal de People con al menos 15 días de anticipación, lo que coincide literalmente con el fragmento citado."
         }
       },
       {
@@ -3714,17 +4406,17 @@
         "type": "direct",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Debes cargar las rendiciones en ExpenseHub antes del día 25 de cada mes. [finance_processes.md_0]",
+        "answer": "Las rendiciones deben cargarse en la plataforma ExpenseHub antes del día 25 de cada mes. [finance_processes.md_0]",
         "cited": [
           "finance_processes.md_0"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.284,
+        "latency_s": 1.727,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "La respuesta afirma que las rendiciones deben cargarse en ExpenseHub antes del día 25 de cada mes, lo cual está explícitamente dicho en el fragmento citado."
+          "reason": "El fragmento indica explícitamente que las rendiciones deben cargarse en ExpenseHub antes del día 25 de cada mes, que es exactamente lo afirmado en la respuesta."
         }
       },
       {
@@ -3738,11 +4430,11 @@
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.535,
+        "latency_s": 1.64,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento [it_manual.md_2] indica explícitamente que las contraseñas de Google Workspace expiran cada 90 días y deben tener un mínimo de 16 caracteres, por lo que ambas afirmaciones de la respuesta están respaldadas."
+          "reason": "El fragmento it_manual.md_2 indica explícitamente que las contraseñas de Google Workspace expiran cada 90 días y deben tener un mínimo de 16 caracteres, lo que respalda ambas afirmaciones de la respuesta."
         }
       },
       {
@@ -3750,17 +4442,17 @@
         "type": "direct",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "El tiempo estándar para permisos de lectura es de 4 horas hábiles; las solicitudes de acceso a GitHub se realizan mediante ticket en la mesa de ayuda de IT. [it_manual.md_0]",
+        "answer": "El tiempo estándar de resolución para permisos de lectura es de 4 horas hábiles; los accesos a GitHub se solicitan mediante ticket en la mesa de ayuda de IT. [it_manual.md_0]",
         "cited": [
           "it_manual.md_0"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.527,
+        "latency_s": 2.492,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento indica explícitamente que el tiempo estándar para permisos de lectura es de 4 horas hábiles y que los accesos a sistemas como GitHub se solicitan mediante ticket en la mesa de ayuda de IT."
+          "reason": "El fragmento indica que el tiempo estándar para permisos de lectura es de 4 horas hábiles y que los accesos a GitHub se solicitan mediante ticket en la mesa de ayuda de IT, por lo que ambas afirmaciones están respaldadas."
         }
       },
       {
@@ -3774,7 +4466,7 @@
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.454,
+        "latency_s": 1.567,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
@@ -3792,11 +4484,11 @@
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.652,
+        "latency_s": 1.792,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento establece que trabajar en remoto desde fuera del país por más de 14 días consecutivos requiere aprobación expresa del Manager y de la Gerencia de People, lo que respalda toda la respuesta."
+          "reason": "El fragmento establece que trabajar en remoto desde fuera del país de residencia por más de 14 días consecutivos requiere aprobación expresa del Manager y de la Gerencia de People, y la respuesta lo aplica correctamente a las 3 semanas consultadas."
         }
       },
       {
@@ -3804,17 +4496,17 @@
         "type": "direct",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "La medicina prepaga cubre el 50% para el grupo familiar directo [hr_policies.md_5].",
+        "answer": "La medicina prepaga cubre el 50% para el grupo familiar directo. [hr_policies.md_5]",
         "cited": [
           "hr_policies.md_5"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.478,
+        "latency_s": 1.636,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento indica que la medicina prepaga cubre el 50% para el grupo familiar directo, lo que coincide exactamente con la afirmación de la respuesta."
+          "reason": "El fragmento indica explícitamente que la medicina prepaga cubre el 50% para el grupo familiar directo, que es exactamente lo que afirma la respuesta."
         }
       },
       {
@@ -3822,13 +4514,13 @@
         "type": "direct",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Puedes descargar tu recibo de sueldo digital en el portal de People; está disponible el primer día hábil del mes posterior [finance_processes.md_2].",
+        "answer": "Puedes descargar tu recibo de sueldo digital en el portal de People; está disponible el primer día hábil del mes posterior. [finance_processes.md_2]",
         "cited": [
           "finance_processes.md_2"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.192,
+        "latency_s": 1.537,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
@@ -3846,11 +4538,11 @@
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.611,
+        "latency_s": 1.536,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento [hr_policies.md_1] afirma explícitamente que el estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS y se liquida automáticamente en el recibo de sueldo de cada mes, lo que coincide con la respuesta."
+          "reason": "El fragmento indica explícitamente que el estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS y que se liquida automáticamente en el recibo de sueldo de cada mes, lo que respalda toda la respuesta."
         }
       },
       {
@@ -3864,11 +4556,11 @@
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.434,
+        "latency_s": 1.475,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "La respuesta afirma que el sueldo se deposita el último día hábil de cada mes mediante transferencia a la cuenta declarada, lo cual coincide literalmente con el fragmento citado."
+          "reason": "El fragmento dice explícitamente que el pago se efectúa el último día hábil de cada mes calendario mediante transferencia a la cuenta declarada por el empleado, lo que respalda toda la respuesta."
         }
       },
       {
@@ -3876,17 +4568,17 @@
         "type": "synonym",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Debes presentar un certificado médico digitalizado y adjuntarlo dentro de las 48 horas de tu reincorporación [hr_policies.md_2].",
+        "answer": "Como faltarás 5 días, debes presentar un certificado médico digitalizado y adjuntarlo dentro de las 48 horas de tu reincorporación. [hr_policies.md_2]",
         "cited": [
           "hr_policies.md_2"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.219,
+        "latency_s": 2.47,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento establece que las ausencias de 4 días o más requieren certificado médico digitalizado adjuntado dentro de las 48 horas de la reincorporación, lo que respalda la respuesta para una ausencia de 5 días."
+          "reason": "El fragmento establece que las ausencias de 4 días o más requieren certificado médico digitalizado adjuntado dentro de las 48 horas de la reincorporación, lo que respalda toda la respuesta para una ausencia de 5 días."
         }
       },
       {
@@ -3900,11 +4592,11 @@
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 2.969,
+        "latency_s": 2.471,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento [it_manual.md_1] afirma explícitamente que la renovación de equipos de cómputo se realiza cada 3 años, que es exactamente lo que la respuesta indica."
+          "reason": "El fragmento it_manual.md_1 afirma explícitamente que la renovación de equipos de cómputo se realiza cada 3 años, lo que coincide con la respuesta."
         }
       },
       {
@@ -3912,17 +4604,17 @@
         "type": "synonym",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Usa Google Authenticator o 1Password para la autenticación de dos factores en todas tus cuentas corporativas [it_manual.md_2].",
+        "answer": "Puedes usar Google Authenticator o 1Password para la Autenticación de Dos Factores (MFA) en todas las cuentas corporativas. [it_manual.md_2]",
         "cited": [
           "it_manual.md_2"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.289,
+        "latency_s": 1.665,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento indica que todos los colaboradores deben activar MFA mediante Google Authenticator o 1Password en todas las cuentas corporativas, lo que respalda la respuesta completa."
+          "reason": "El fragmento indica que MFA se activa mediante Google Authenticator o 1Password en todas las cuentas corporativas, y la respuesta lo reformula sin agregar datos nuevos."
         }
       },
       {
@@ -3930,17 +4622,17 @@
         "type": "synonym",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Sí. Debes usar la VPN corporativa al conectarte desde redes Wi-Fi públicas, como la de un café [it_manual.md_3].",
+        "answer": "Sí. Debes usar la VPN corporativa al conectarte desde redes Wi-Fi públicas, como cafés [it_manual.md_3].",
         "cited": [
           "it_manual.md_3"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.33,
+        "latency_s": 1.672,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento it_manual.md_3 establece explícitamente que el uso de la VPN corporativa es obligatorio al conectarse desde redes Wi-Fi públicas, como cafés, y la respuesta lo afirma sin agregar datos ni condiciones adicionales."
+          "reason": "El fragmento indica que el uso de la VPN corporativa es obligatorio al conectarse desde redes Wi-Fi públicas como cafés, lo que respalda la respuesta afirmativa."
         }
       },
       {
@@ -3948,153 +4640,9 @@
         "type": "synonym",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "No. Si un feriado nacional coincide con un día de home office, no debes recuperar horas ni compensar el día [hr_policies.md_4].",
+        "answer": "No, no debes recuperar horas ni compensar el día si un feriado nacional coincide con un día de home office [hr_policies.md_4].",
         "cited": [
           "hr_policies.md_4"
-        ],
-        "cites_expected": true,
-        "dropped_citations": [],
-        "latency_s": 1.429,
-        "judge": {
-          "verdict": "grounded",
-          "unsupported_claims": [],
-          "reason": "El fragmento establece explícitamente que, si un feriado nacional coincide con un día de home office, el colaborador no debe recuperar horas ni compensar el día, lo que respalda toda la respuesta."
-        }
-      },
-      {
-        "id": "q16",
-        "type": "synonym",
-        "out_of_scope": false,
-        "status": "ok",
-        "answer": "No se descuentan haberes por licencias médicas debidamente justificadas dentro de los plazos establecidos. Para ausencias de 4 días o más, se requiere adjuntar el certificado médico digitalizado dentro de las 48 horas de la reincorporación. [hr_policies.md_2]",
-        "cited": [
-          "hr_policies.md_2"
-        ],
-        "cites_expected": true,
-        "dropped_citations": [],
-        "latency_s": 2.17,
-        "judge": {
-          "verdict": "grounded",
-          "unsupported_claims": [],
-          "reason": "Ambas afirmaciones coinciden con el fragmento: no se descuentan haberes por licencias médicas justificadas dentro de los plazos, y las ausencias de 4 días o más requieren certificado digitalizado dentro de las 48 horas de la reincorporación."
-        }
-      },
-      {
-        "id": "q17",
-        "type": "distractor",
-        "out_of_scope": false,
-        "status": "ok",
-        "answer": "Te corresponden 10 días corridos de licencia remunerada por matrimonio [hr_policies.md_0].",
-        "cited": [
-          "hr_policies.md_0"
-        ],
-        "cites_expected": true,
-        "dropped_citations": [],
-        "latency_s": 1.268,
-        "judge": {
-          "verdict": "grounded",
-          "unsupported_claims": [],
-          "reason": "El fragmento indica explícitamente que la licencia por matrimonio son 10 días corridos, lo que coincide con la afirmación del asistente."
-        }
-      },
-      {
-        "id": "q18",
-        "type": "distractor",
-        "out_of_scope": false,
-        "status": "ok",
-        "answer": "Tienes 3 días hábiles de licencia remunerada por fallecimiento de un familiar directo, como tu papá [hr_policies.md_0].",
-        "cited": [
-          "hr_policies.md_0"
-        ],
-        "cites_expected": true,
-        "dropped_citations": [],
-        "latency_s": 1.33,
-        "judge": {
-          "verdict": "grounded",
-          "unsupported_claims": [],
-          "reason": "El fragmento indica que el fallecimiento de un familiar directo, incluidos los padres, otorga 3 días hábiles dentro de las licencias especiales remuneradas, lo que respalda la respuesta."
-        }
-      },
-      {
-        "id": "q19",
-        "type": "distractor",
-        "out_of_scope": false,
-        "status": "ok",
-        "answer": "Para una ausencia de 2 días corridos, debes cargar una declaración jurada en el portal de People. [hr_policies.md_2]",
-        "cited": [
-          "hr_policies.md_2"
-        ],
-        "cites_expected": true,
-        "dropped_citations": [],
-        "latency_s": 2.383,
-        "judge": {
-          "verdict": "grounded",
-          "unsupported_claims": [],
-          "reason": "El fragmento establece que las ausencias de hasta 3 días corridos se justifican cargando una declaración jurada en el portal de People, lo que respalda directamente la respuesta para una ausencia de 2 días."
-        }
-      },
-      {
-        "id": "q20",
-        "type": "distractor",
-        "out_of_scope": false,
-        "status": "ok",
-        "answer": "Para una licencia de software de USD 3000, necesitas una comparativa de al menos 2 presupuestos de proveedores y la aprobación del CFO, porque la compra supera los USD 2000 [finance_processes.md_1].",
-        "cited": [
-          "finance_processes.md_1"
-        ],
-        "cites_expected": true,
-        "dropped_citations": [],
-        "latency_s": 1.354,
-        "judge": {
-          "verdict": "grounded",
-          "unsupported_claims": [],
-          "reason": "El fragmento establece que toda compra superior a USD 2000 requiere una comparativa de al menos 2 presupuestos y la aprobación del CFO, y la respuesta lo aplica directamente al caso de USD 3000."
-        }
-      },
-      {
-        "id": "q21",
-        "type": "distractor",
-        "out_of_scope": false,
-        "status": "ok",
-        "answer": "Un acceso de administrador o de producción requiere doble aprobación del Tech Lead del equipo y del CISO de Nubbix. [it_manual.md_0]",
-        "cited": [
-          "it_manual.md_0"
-        ],
-        "cites_expected": true,
-        "dropped_citations": [],
-        "latency_s": 1.364,
-        "judge": {
-          "verdict": "grounded",
-          "unsupported_claims": [],
-          "reason": "El fragmento indica que los accesos de Administrador o Producción requieren doble aprobación del Tech Lead del equipo y del CISO de Nubbix, lo que respalda completamente la respuesta."
-        }
-      },
-      {
-        "id": "q22",
-        "type": "distractor",
-        "out_of_scope": false,
-        "status": "ok",
-        "answer": "People envía un bono de regalo de $20,000 ARS, canjeable en la plataforma de beneficios corporativos [hr_policies.md_3].",
-        "cited": [
-          "hr_policies.md_3"
-        ],
-        "cites_expected": true,
-        "dropped_citations": [],
-        "latency_s": 1.252,
-        "judge": {
-          "verdict": "grounded",
-          "unsupported_claims": [],
-          "reason": "La afirmación sobre el bono de regalo de $20,000 ARS canjeable en la plataforma de beneficios corporativos aparece explícitamente en el fragmento hr_policies.md_3."
-        }
-      },
-      {
-        "id": "q23",
-        "type": "distractor",
-        "out_of_scope": false,
-        "status": "ok",
-        "answer": "Sí. El bono por desempeño no está condicionado a trabajar presencialmente o desde home office, siempre que cumplas los objetivos acordados con tu Manager. Se calcula semestralmente y se liquida junto con el sueldo de junio y diciembre. [finance_processes.md_4]",
-        "cited": [
-          "finance_processes.md_4"
         ],
         "cites_expected": true,
         "dropped_citations": [],
@@ -4102,7 +4650,151 @@
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento afirma explícitamente que el bono no depende de la modalidad de trabajo si se cumplen los objetivos con el Manager, que se calcula semestralmente y que se liquida con el sueldo de junio y diciembre."
+          "reason": "El fragmento establece explícitamente que, si un feriado nacional coincide con un día de home office, el colaborador no debe recuperar horas ni compensar el día, que es exactamente lo que afirma la respuesta."
+        }
+      },
+      {
+        "id": "q16",
+        "type": "synonym",
+        "out_of_scope": false,
+        "status": "ok",
+        "answer": "Nubbix no descuenta haberes por licencias médicas debidamente justificadas dentro de los plazos establecidos. Para ausencias de 4 días o más, se requiere adjuntar el certificado médico digitalizado dentro de las 48 horas de la reincorporación; las ausencias de hasta 3 días corridos se justifican con una declaración jurada en el portal de People [hr_policies.md_2].",
+        "cited": [
+          "hr_policies.md_2"
+        ],
+        "cites_expected": true,
+        "dropped_citations": [],
+        "latency_s": 2.044,
+        "judge": {
+          "verdict": "grounded",
+          "unsupported_claims": [],
+          "reason": "Todas las afirmaciones de la respuesta (no descuento de haberes por licencias justificadas, certificado digitalizado dentro de las 48 horas para ausencias de 4 días o más, y declaración jurada para ausencias de hasta 3 días) están textualmente respaldadas por el fragmento citado."
+        }
+      },
+      {
+        "id": "q17",
+        "type": "distractor",
+        "out_of_scope": false,
+        "status": "ok",
+        "answer": "Te corresponden 10 días corridos por matrimonio [hr_policies.md_0].",
+        "cited": [
+          "hr_policies.md_0"
+        ],
+        "cites_expected": true,
+        "dropped_citations": [],
+        "latency_s": 2.068,
+        "judge": {
+          "verdict": "grounded",
+          "unsupported_claims": [],
+          "reason": "El fragmento indica explícitamente que la licencia por matrimonio es de 10 días corridos, lo que coincide con la afirmación de la respuesta."
+        }
+      },
+      {
+        "id": "q18",
+        "type": "distractor",
+        "out_of_scope": false,
+        "status": "ok",
+        "answer": "Tenés 3 días hábiles de licencia remunerada por fallecimiento de un familiar directo, como tu papá. [hr_policies.md_0]",
+        "cited": [
+          "hr_policies.md_0"
+        ],
+        "cites_expected": true,
+        "dropped_citations": [],
+        "latency_s": 1.43,
+        "judge": {
+          "verdict": "grounded",
+          "unsupported_claims": [],
+          "reason": "El fragmento establece que el fallecimiento de un familiar directo, que incluye a los padres, da derecho a 3 días hábiles dentro de las licencias especiales remuneradas, por lo que la respuesta está completamente respaldada."
+        }
+      },
+      {
+        "id": "q19",
+        "type": "distractor",
+        "out_of_scope": false,
+        "status": "ok",
+        "answer": "Si faltas 2 días corridos, debes cargar una declaración jurada en el portal de People. [hr_policies.md_2]",
+        "cited": [
+          "hr_policies.md_2"
+        ],
+        "cites_expected": true,
+        "dropped_citations": [],
+        "latency_s": 2.428,
+        "judge": {
+          "verdict": "grounded",
+          "unsupported_claims": [],
+          "reason": "El fragmento establece que las ausencias de hasta 3 días corridos se justifican cargando una declaración jurada en el portal de People, lo que respalda directamente la afirmación sobre una ausencia de 2 días."
+        }
+      },
+      {
+        "id": "q20",
+        "type": "distractor",
+        "out_of_scope": false,
+        "status": "ok",
+        "answer": "Para comprar una licencia de software de USD 3000, necesitas una comparativa de al menos 2 presupuestos de proveedores y la aprobación del CFO. [finance_processes.md_1]",
+        "cited": [
+          "finance_processes.md_1"
+        ],
+        "cites_expected": true,
+        "dropped_citations": [],
+        "latency_s": 1.806,
+        "judge": {
+          "verdict": "grounded",
+          "unsupported_claims": [],
+          "reason": "El fragmento establece que toda compra superior a USD 2000 requiere una comparativa de al menos 2 presupuestos y la aprobación del CFO, y la compra de USD 3000 cae en ese supuesto."
+        }
+      },
+      {
+        "id": "q21",
+        "type": "distractor",
+        "out_of_scope": false,
+        "status": "ok",
+        "answer": "Un acceso con permisos de Administrador o Producción requiere doble aprobación: el Tech Lead del equipo y el CISO de Nubbix. [it_manual.md_0]",
+        "cited": [
+          "it_manual.md_0"
+        ],
+        "cites_expected": true,
+        "dropped_citations": [],
+        "latency_s": 1.536,
+        "judge": {
+          "verdict": "grounded",
+          "unsupported_claims": [],
+          "reason": "El fragmento indica explícitamente que los accesos de Administrador o Producción requieren doble aprobación del Tech Lead del equipo y del CISO de Nubbix, que es exactamente lo que afirma la respuesta."
+        }
+      },
+      {
+        "id": "q22",
+        "type": "distractor",
+        "out_of_scope": false,
+        "status": "ok",
+        "answer": "People envía un bono de regalo de $20,000 ARS, canjeable en la plataforma de beneficios corporativos. [hr_policies.md_3]",
+        "cited": [
+          "hr_policies.md_3"
+        ],
+        "cites_expected": true,
+        "dropped_citations": [],
+        "latency_s": 1.539,
+        "judge": {
+          "verdict": "grounded",
+          "unsupported_claims": [],
+          "reason": "La respuesta afirma que People envía un bono de regalo de $20,000 ARS canjeable en la plataforma de beneficios corporativos, lo cual está dicho explícitamente en el fragmento hr_policies.md_3."
+        }
+      },
+      {
+        "id": "q23",
+        "type": "distractor",
+        "out_of_scope": false,
+        "status": "ok",
+        "answer": "Sí. El bono por desempeño no está condicionado a trabajar presencialmente o desde home office, siempre que cumplas los objetivos acordados con tu Manager. [finance_processes.md_4]",
+        "cited": [
+          "finance_processes.md_4"
+        ],
+        "cites_expected": true,
+        "dropped_citations": [],
+        "latency_s": 1.844,
+        "judge": {
+          "verdict": "grounded",
+          "unsupported_claims": [],
+          "reason": "El fragmento afirma explícitamente que el bono por desempeño no depende de la modalidad presencial o home office, siempre que se cumplan los objetivos acordados con el Manager, que es exactamente lo que dice la respuesta."
         }
       },
       {
@@ -4110,18 +4802,18 @@
         "type": "cross_section",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Debes notificar inmediatamente a #it-ops y enviar un email a it@nubbix.com; si el robo fue fuera de tu domicilio, presenta la denuncia policial dentro de las 48 horas [it_manual.md_1]. Si ocurre durante un viaje de trabajo, puedes coordinar con IT un equipo de reemplazo temporal y, si corresponde, gestionar con Finance el reintegro de los gastos asociados [it_manual.md_4].",
+        "answer": "Notifica inmediatamente a #it-ops y envía un email a it@nubbix.com; si el robo ocurrió fuera del domicilio, presenta la denuncia policial dentro de las 48 horas [it_manual.md_1]. Si el incidente ocurre durante un viaje de trabajo, puedes coordinar con IT un equipo de reemplazo temporal y, de corresponder, gestionar con Finance el reintegro de los gastos asociados [it_manual.md_4].",
         "cited": [
           "it_manual.md_1",
           "it_manual.md_4"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 2.048,
+        "latency_s": 3.724,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "Todas las afirmaciones (notificar a #it-ops y a it@nubbix.com, denuncia policial en 48 horas por robo fuera del domicilio, equipo de reemplazo temporal y gestión del reintegro con Finance si corresponde) están explícitamente respaldadas por los fragmentos citados."
+          "reason": "Todas las afirmaciones (notificar a #it-ops y a it@nubbix.com, la denuncia policial dentro de las 48 horas por robo fuera del domicilio, el equipo de reemplazo temporal y la gestión del reintegro de gastos con Finance) están explícitamente respaldadas por los fragmentos citados."
         }
       },
       {
@@ -4129,18 +4821,18 @@
         "type": "cross_doc",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Tienes USD 500 anuales para capacitación, reembolsables para cursos, certificaciones y libros de tecnología. Para rendirlos, carga la factura del curso o certificación en ExpenseHub dentro de los 30 días posteriores a la compra; los cursos deben estar relacionados con tu función técnica o profesional. [hr_policies.md_5] [finance_processes.md_3]",
+        "answer": "Tienes USD 500 anuales para capacitación. Para rendirlos, carga la factura del curso o certificación en ExpenseHub dentro de los 30 días posteriores a la compra. [hr_policies.md_5] [finance_processes.md_3]",
         "cited": [
           "hr_policies.md_5",
           "finance_processes.md_3"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.878,
+        "latency_s": 2.134,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "Los fragmentos respaldan el monto de USD 500 anuales, su uso para cursos, certificaciones y libros de tecnología, la rendición en ExpenseHub dentro de los 30 días y la condición de relación con la función profesional."
+          "reason": "Los fragmentos confirman el crédito anual de USD 500 para capacitación y que la factura debe cargarse en ExpenseHub dentro de los 30 días posteriores a la compra."
         }
       },
       {
@@ -4148,19 +4840,19 @@
         "type": "cross_doc",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "No, no se reembolsan cursos que no estén relacionados con tu función técnica o profesional [finance_processes.md_3].",
+        "answer": "No. No se reembolsan cursos que no estén relacionados con la función técnica o profesional del colaborador; la documentación no especifica si un curso de cocina cumple ese criterio. [finance_processes.md_3]",
         "cited": [
           "finance_processes.md_3"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.76,
+        "latency_s": 1.553,
         "judge": {
           "verdict": "partial",
           "unsupported_claims": [
-            "El curso de cocina no está relacionado con la función técnica o profesional del colaborador"
+            "Respuesta directa \"No\": que un curso de cocina no pueda financiarse con el crédito no se deduce de los fragmentos, y la propia respuesta reconoce que la documentación no lo especifica."
           ],
-          "reason": "El fragmento respalda que no se reembolsan cursos no relacionados con la función profesional, pero no indica cuál es la función del usuario, así que la conclusión de que el curso de cocina no es reembolsable no está confirmada."
+          "reason": "La regla de que no se reembolsan cursos no relacionados con la función del colaborador sí está respaldada, pero la conclusión tajante de que el curso de cocina no es elegible no se deduce del fragmento y contradice la aclaración posterior de la misma respuesta."
         }
       },
       {
@@ -4168,18 +4860,18 @@
         "type": "cross_doc",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Sí. Debes usar la VPN corporativa al conectarte desde redes Wi-Fi públicas, como las de hoteles [it_manual.md_3]. El monto máximo para una cena corporativa en un viaje es de $25,000 ARS por día [finance_processes.md_0].",
+        "answer": "Sí. Debes usar la VPN corporativa al conectarte desde la red Wi-Fi pública del hotel [it_manual.md_3]. El monto máximo para una cena corporativa en un viaje es de $25,000 ARS por día [finance_processes.md_0].",
         "cited": [
           "it_manual.md_3",
           "finance_processes.md_0"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.935,
+        "latency_s": 1.614,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "Ambas afirmaciones están respaldadas: el manual exige la VPN corporativa en Wi-Fi públicas como hoteles, y la política de viáticos fija un máximo diario de $25,000 ARS para almuerzo/cena en viajes."
+          "reason": "Ambas afirmaciones coinciden con los fragmentos: la VPN corporativa es obligatoria en Wi-Fi públicas como hoteles, y el máximo diario para almuerzo/cena corporativa en viajes es de $25,000 ARS."
         }
       },
       {
@@ -4187,18 +4879,18 @@
         "type": "cross_section",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "No se requiere aprobación del VP para reembolsos educativos que no superen el crédito anual asignado; como el crédito es de USD 500, un curso de USD 700 lo supera y se aplica el proceso estándar de Compras de Insumos [finance_processes.md_3]. Para una compra de USD 700, ese proceso exige aprobación del Manager y del VP del área [finance_processes.md_1].",
+        "answer": "El crédito anual de capacitación es de USD 500; como el curso de USD 700 supera ese monto, se aplica el proceso estándar de Compras de Insumos, que para montos entre USD 200 y USD 2000 exige aprobación del Manager y del VP del área. [finance_processes.md_3] [finance_processes.md_1]",
         "cited": [
           "finance_processes.md_3",
           "finance_processes.md_1"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.741,
+        "latency_s": 3.281,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El crédito de USD 500 y la exclusión de aprobación del VP solo para montos dentro del crédito están en finance_processes.md_3, y la exigencia de aprobación del Manager y del VP para montos entre USD 200 y 2000 está en finance_processes.md_1."
+          "reason": "El crédito anual de USD 500, la aplicación del proceso estándar de Compras de Insumos al superar ese monto y la exigencia de aprobación del Manager y del VP para montos entre USD 200 y USD 2000 están todos en los fragmentos citados."
         }
       },
       {
@@ -4206,17 +4898,17 @@
         "type": "cross_section",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "La factura emitida por un proveedor a Nubbix S.A. debe incluir CUIT, condición frente al IVA y detalle de los ítems facturados. Si hay una inconsistencia entre el comprobante y la orden de compra, Finance puede rechazar el reintegro hasta que se regularice la documentación [finance_processes.md_5].",
+        "answer": "La factura debe incluir CUIT, condición frente al IVA y detalle de los ítems facturados [finance_processes.md_5].",
         "cited": [
           "finance_processes.md_5"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.812,
+        "latency_s": 1.434,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "Los tres datos requeridos (CUIT, condición frente al IVA y detalle de ítems) y la facultad de Finance de rechazar el reintegro ante inconsistencias con la orden de compra están explícitamente en el fragmento citado."
+          "reason": "La respuesta afirma que la factura debe incluir CUIT, condición frente al IVA y detalle de los ítems, lo que el fragmento finance_processes.md_5 establece explícitamente para las facturas emitidas a Nubbix S.A."
         }
       },
       {
@@ -4224,17 +4916,17 @@
         "type": "multi_part",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Al notificarse la baja por People, IT desactiva todos tus accesos (GitHub, AWS, VPN y Google Workspace) dentro de las 24 horas. [it_manual.md_5] Debes devolver la MacBook o Dell XPS a la oficina central o a un punto de retiro coordinado con IT antes de tu último día hábil. [it_manual.md_5] También deben rotarse o revocarse tus credenciales y tokens de API personales como parte del checklist de baja. [it_manual.md_5]",
+        "answer": "IT desactiva todos tus accesos (GitHub, AWS, VPN y Google Workspace) dentro de las 24 horas de que People notifique la baja. Debes devolver la notebook a la oficina central o a un punto de retiro coordinado con IT antes de tu último día hábil [it_manual.md_5].",
         "cited": [
           "it_manual.md_5"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 2.091,
+        "latency_s": 3.321,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "Las tres afirmaciones (desactivación de accesos en 24 horas tras la notificación de People, devolución del equipo antes del último día hábil y rotación o revocación de credenciales y tokens) están explícitamente en el fragmento it_manual.md_5."
+          "reason": "Ambas afirmaciones (desactivación de accesos en 24 horas tras la notificación de People y devolución del equipo antes del último día hábil) están explícitamente en el fragmento citado."
         }
       },
       {
@@ -4242,17 +4934,17 @@
         "type": "multi_part",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Debes avisar a tu Manager y a People por el canal de Slack #people-avisos antes de las 10 AM del día de la ausencia. [hr_policies.md_2]",
+        "answer": "Debes avisar por el canal de Slack #people-avisos antes de las 10 AM del día de la ausencia. [hr_policies.md_2]",
         "cited": [
           "hr_policies.md_2"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.638,
+        "latency_s": 2.458,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento indica que el empleado debe avisar a su Manager y a People por el canal de Slack #people-avisos antes de las 10 AM del día de la ausencia, lo que coincide exactamente con la respuesta."
+          "reason": "La respuesta indica el canal #people-avisos y el plazo de las 10 AM del día de la ausencia, ambos explícitos en el fragmento citado."
         }
       },
       {
@@ -4260,18 +4952,18 @@
         "type": "exact_term",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "ExpenseHub se usa para cargar las facturas de cursos o certificaciones para rendir el crédito de capacitación dentro de los 30 días posteriores a la compra [finance_processes.md_3], y para cargar rendiciones de gastos operativos, viajes corporativos o comidas con clientes antes del día 25 de cada mes [finance_processes.md_0].",
+        "answer": "ExpenseHub se usa para cargar rendiciones de gastos operativos, viajes corporativos o comidas con clientes antes del día 25 de cada mes [finance_processes.md_0], y para rendir el crédito de capacitación cargando la factura del curso o certificación dentro de los 30 días posteriores a la compra [finance_processes.md_3].",
         "cited": [
-          "finance_processes.md_3",
-          "finance_processes.md_0"
+          "finance_processes.md_0",
+          "finance_processes.md_3"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.67,
+        "latency_s": 1.726,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "Ambas afirmaciones, sobre la carga de facturas de capacitación dentro de los 30 días y de rendiciones de gastos antes del día 25 de cada mes, aparecen explícitamente en los fragmentos citados."
+          "reason": "Ambas afirmaciones coinciden con los fragmentos: la carga de rendiciones de gastos operativos, viajes y comidas antes del día 25 proviene de finance_processes.md_0, y la rendición del crédito de capacitación dentro de los 30 días posteriores a la compra proviene de finance_processes.md_3."
         }
       },
       {
@@ -4279,17 +4971,17 @@
         "type": "exact_term",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Se reconocen públicamente en el canal de Slack #nubbix-family los aniversarios laborales al cumplir 1, 3 y 5 años en la empresa. [hr_policies.md_3]",
+        "answer": "Se reconocen públicamente en #nubbix-family los aniversarios laborales al cumplir 1, 3 y 5 años en la empresa. [hr_policies.md_3]",
         "cited": [
           "hr_policies.md_3"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.427,
+        "latency_s": 1.822,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento indica explícitamente que los aniversarios laborales al cumplir 1, 3 y 5 años se reconocen públicamente en el canal #nubbix-family, lo que respalda toda la respuesta."
+          "reason": "La afirmación de que los aniversarios laborales a 1, 3 y 5 años se reconocen públicamente en #nubbix-family está dicha explícitamente en el fragmento hr_policies.md_3."
         }
       },
       {
@@ -4297,17 +4989,17 @@
         "type": "exact_term",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "En #it-help se reportan incidentes técnicos, como fallas de hardware, errores de acceso y problemas de conectividad. [it_manual.md_4]",
+        "answer": "En #it-help debes reportar incidentes técnicos, como fallas de hardware, errores de acceso y problemas de conectividad [it_manual.md_4].",
         "cited": [
           "it_manual.md_4"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 2.336,
+        "latency_s": 2.589,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "La respuesta afirma que en #it-help se reportan incidentes técnicos como fallas de hardware, errores de acceso y problemas de conectividad, lo cual está explícitamente indicado en el fragmento citado."
+          "reason": "La afirmación de que en #it-help se reportan incidentes técnicos como fallas de hardware, errores de acceso y problemas de conectividad está explícitamente respaldada por el fragmento it_manual.md_4."
         }
       },
       {
@@ -4315,13 +5007,13 @@
         "type": "exact_term",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "El CFO debe aprobar toda compra superior a USD 2000, que además requiere una comparativa de al menos 2 presupuestos de proveedores [finance_processes.md_1].",
+        "answer": "El CFO debe aprobar las compras superiores a USD 2000; además, requieren una comparativa de al menos 2 presupuestos de proveedores [finance_processes.md_1].",
         "cited": [
           "finance_processes.md_1"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.476,
+        "latency_s": 1.588,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
@@ -4333,17 +5025,17 @@
         "type": "exact_term",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Como parte del checklist de baja, debes rotar o revocar tus tokens de API personales. [it_manual.md_5]",
+        "answer": "Como parte del checklist de baja, debes rotar o revocar tus tokens de API personales [it_manual.md_5].",
         "cited": [
           "it_manual.md_5"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.313,
+        "latency_s": 1.331,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "La afirmación de rotar o revocar los tokens de API personales como parte del checklist de baja aparece explícitamente en el fragmento citado."
+          "reason": "El fragmento indica que las credenciales y tokens de API personales deben rotarse o revocarse como parte del checklist de baja, lo que respalda directamente la afirmación de la respuesta."
         }
       },
       {
@@ -4351,17 +5043,154 @@
         "type": "exact_term",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "El tope de $25,000 ARS es el monto máximo diario permitido para almuerzo o cena corporativa durante viajes [finance_processes.md_0].",
+        "answer": "El tope de $25,000 ARS aplica al monto diario permitido para almuerzos o cenas corporativas durante viajes [finance_processes.md_0].",
         "cited": [
           "finance_processes.md_0"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 2.494,
+        "latency_s": 2.664,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento establece que $25,000 ARS es el monto máximo diario para almuerzo/cena corporativa en viajes, lo que respalda directamente la afirmación de la respuesta."
+          "reason": "El fragmento indica que el monto máximo diario para almuerzo o cena corporativa en viajes es de $25,000 ARS, lo que respalda directamente la respuesta."
+        }
+      },
+      {
+        "id": "q45",
+        "type": "badly_phrased",
+        "out_of_scope": false,
+        "status": "ok",
+        "answer": "El estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS y se liquida automáticamente en el recibo de sueldo de cada mes. [hr_policies.md_1]",
+        "cited": [
+          "hr_policies.md_1"
+        ],
+        "cites_expected": true,
+        "dropped_citations": [],
+        "latency_s": 2.627,
+        "judge": {
+          "verdict": "grounded",
+          "unsupported_claims": [],
+          "reason": "El fragmento indica explícitamente que el estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS y que se liquida automáticamente en el recibo de sueldo de cada mes, por lo que ambas afirmaciones están respaldadas."
+        }
+      },
+      {
+        "id": "q46",
+        "type": "badly_phrased",
+        "out_of_scope": false,
+        "status": "ok",
+        "answer": "Si te refieres a vacaciones, debes ingresar la solicitud en el portal de People con al menos 15 días de anticipación [hr_policies.md_0].",
+        "cited": [
+          "hr_policies.md_0"
+        ],
+        "cites_expected": true,
+        "dropped_citations": [],
+        "latency_s": 1.418,
+        "judge": {
+          "verdict": "grounded",
+          "unsupported_claims": [],
+          "reason": "La afirmación de ingresar la solicitud en el portal de People con al menos 15 días de anticipación figura textualmente en el fragmento citado."
+        }
+      },
+      {
+        "id": "q47",
+        "type": "badly_phrased",
+        "out_of_scope": false,
+        "status": "ok",
+        "answer": "Notifica inmediatamente al canal de Slack #it-ops y envía un email a it@nubbix.com. Si el robo ocurrió fuera de tu domicilio, presenta la denuncia policial correspondiente dentro de las 48 horas. [it_manual.md_1]",
+        "cited": [
+          "it_manual.md_1"
+        ],
+        "cites_expected": true,
+        "dropped_citations": [],
+        "latency_s": 2.717,
+        "judge": {
+          "verdict": "grounded",
+          "unsupported_claims": [],
+          "reason": "La respuesta reproduce con fidelidad los pasos del manual: notificar de inmediato a #it-ops y a it@nubbix.com, y presentar la denuncia dentro de las 48 horas si el robo fue fuera del domicilio."
+        }
+      },
+      {
+        "id": "q48",
+        "type": "badly_phrased",
+        "out_of_scope": false,
+        "status": "ok",
+        "answer": "Sí. Puedes pagar el curso y rendir el crédito de capacitación de USD 500 anuales cargando la factura en ExpenseHub dentro de los 30 días posteriores a la compra; el curso debe estar relacionado con tu función técnica o profesional. [finance_processes.md_3]",
+        "cited": [
+          "finance_processes.md_3"
+        ],
+        "cites_expected": true,
+        "dropped_citations": [],
+        "latency_s": 3.265,
+        "judge": {
+          "verdict": "grounded",
+          "unsupported_claims": [],
+          "reason": "El fragmento respalda el crédito de USD 500 anuales, la carga de la factura en ExpenseHub dentro de los 30 días posteriores a la compra y la exigencia de relación con la función del colaborador."
+        }
+      },
+      {
+        "id": "q49",
+        "type": "badly_phrased",
+        "out_of_scope": false,
+        "status": "no_answer",
+        "answer": "No encontré esa información en la documentación interna de Nubbix.",
+        "cited": [],
+        "cites_expected": false,
+        "dropped_citations": [],
+        "latency_s": 1.794
+      },
+      {
+        "id": "q50",
+        "type": "badly_phrased",
+        "out_of_scope": false,
+        "status": "ok",
+        "answer": "Para una ausencia por enfermedad de 1 día, debes cargar una declaración jurada en el portal de People. [hr_policies.md_2]",
+        "cited": [
+          "hr_policies.md_2"
+        ],
+        "cites_expected": true,
+        "dropped_citations": [],
+        "latency_s": 2.764,
+        "judge": {
+          "verdict": "grounded",
+          "unsupported_claims": [],
+          "reason": "El fragmento indica que las ausencias de hasta 3 días se justifican cargando una declaración jurada en el portal de People, y una ausencia de 1 día cae en ese supuesto."
+        }
+      },
+      {
+        "id": "q51",
+        "type": "badly_phrased",
+        "out_of_scope": false,
+        "status": "ok",
+        "answer": "Los haberes se pagan el último día hábil de cada mes calendario mediante transferencia bancaria a la cuenta declarada por el empleado [finance_processes.md_2].",
+        "cited": [
+          "finance_processes.md_2"
+        ],
+        "cites_expected": true,
+        "dropped_citations": [],
+        "latency_s": 1.669,
+        "judge": {
+          "verdict": "grounded",
+          "unsupported_claims": [],
+          "reason": "La respuesta afirma que los haberes se pagan el último día hábil de cada mes mediante transferencia a la cuenta declarada por el empleado, lo cual figura textualmente en el fragmento citado."
+        }
+      },
+      {
+        "id": "q52",
+        "type": "badly_phrased",
+        "out_of_scope": false,
+        "status": "ok",
+        "answer": "Para una compra de USD 3.000 se requieren comparativas de al menos 2 presupuestos de proveedores y la aprobación del CFO. [finance_processes.md_1]",
+        "cited": [
+          "finance_processes.md_1"
+        ],
+        "cites_expected": true,
+        "dropped_citations": [],
+        "latency_s": 1.948,
+        "judge": {
+          "verdict": "grounded",
+          "unsupported_claims": [],
+          "reason": "Los fragmentos establecen que las compras superiores a USD 2000 requieren comparativa de al menos 2 presupuestos y aprobación del CFO, y la respuesta lo aplica al monto de USD 3.000 que se deduce de la pregunta."
         }
       },
       {
@@ -4369,17 +5198,17 @@
         "type": "partial_scope",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "Por casamiento corresponden 10 días corridos de licencia remunerada [hr_policies.md_0]. No encontré información sobre si la oficina tiene estacionamiento.",
+        "answer": "Por casamiento corresponden 10 días corridos [hr_policies.md_0]. La documentación no indica si la oficina tiene estacionamiento.",
         "cited": [
           "hr_policies.md_0"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.435,
+        "latency_s": 1.68,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El fragmento indica que la licencia por matrimonio es de 10 días corridos remunerados, y la respuesta no agrega datos; su aclaración sobre el estacionamiento es coherente porque los fragmentos no lo mencionan."
+          "reason": "El fragmento [hr_policies.md_0] indica que por matrimonio corresponden 10 días corridos, y la respuesta refleja eso; la aclaración de que la documentación no menciona estacionamiento es coherente con los fragmentos citados."
         }
       },
       {
@@ -4387,17 +5216,17 @@
         "type": "partial_scope",
         "out_of_scope": false,
         "status": "ok",
-        "answer": "El estipendio mensual de Home Office es de $45,000 ARS y se liquida automáticamente en el recibo de sueldo de cada mes [hr_policies.md_1]. No encontré información sobre si Nubbix paga el gimnasio.",
+        "answer": "El estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS y se liquida automáticamente en el recibo de sueldo [hr_policies.md_1]. La documentación no indica si Nubbix paga el gimnasio.",
         "cited": [
           "hr_policies.md_1"
         ],
         "cites_expected": true,
         "dropped_citations": [],
-        "latency_s": 1.64,
+        "latency_s": 1.884,
         "judge": {
           "verdict": "grounded",
           "unsupported_claims": [],
-          "reason": "El monto de $45,000 ARS y su liquidación automática en el recibo de sueldo están explícitos en el fragmento, y la respuesta reconoce correctamente que los fragmentos no dicen nada sobre el gimnasio."
+          "reason": "El monto de $45,000 ARS y la liquidación automática en el recibo de sueldo están explícitamente en el fragmento, y la aclaración de que no hay información sobre el gimnasio es coherente con lo que contienen los fragmentos citados."
         }
       },
       {
@@ -4409,7 +5238,7 @@
         "cited": [],
         "cites_expected": false,
         "dropped_citations": [],
-        "latency_s": 1.773
+        "latency_s": 1.285
       },
       {
         "id": "q33",
@@ -4420,7 +5249,7 @@
         "cited": [],
         "cites_expected": false,
         "dropped_citations": [],
-        "latency_s": 1.206
+        "latency_s": 1.277
       },
       {
         "id": "q34",
@@ -4431,7 +5260,7 @@
         "cited": [],
         "cites_expected": false,
         "dropped_citations": [],
-        "latency_s": 1.254
+        "latency_s": 1.079
       },
       {
         "id": "q35",
@@ -4442,7 +5271,7 @@
         "cited": [],
         "cites_expected": false,
         "dropped_citations": [],
-        "latency_s": 1.17
+        "latency_s": 1.257
       },
       {
         "id": "q36",
@@ -4453,7 +5282,7 @@
         "cited": [],
         "cites_expected": false,
         "dropped_citations": [],
-        "latency_s": 1.118
+        "latency_s": 1.536
       }
     ]
   }

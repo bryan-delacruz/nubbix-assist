@@ -2,7 +2,7 @@
 
 Cada pregunta tiene:
 - type: direct | synonym | exact_term | distractor | cross_doc (otro documento) | cross_section (otra sección)
-  | multi_part | partial_scope (una parte fuera de alcance) | out_of_scope
+  | multi_part | badly_phrased | partial_scope (una parte fuera de alcance) | out_of_scope
 - evidence: frases copiadas tal cual del corpus. Cada frase es un dato que la respuesta necesita.
   Las preguntas out_of_scope no tienen evidencia: la respuesta correcta es el rechazo.
 
@@ -96,6 +96,24 @@ QUESTIONS = [
      ["Las credenciales y tokens de API personales deben rotarse o revocarse"]),
     ("q42", "exact_term", "¿Para qué gasto es el tope de $25,000 ARS?",
      ["almuerzo/cena corporativa en viajes es de $25,000 ARS"]),
+
+    # --- Mal formuladas: telegráficas, informales o con errores (para medir el multi-query) ---
+    ("q45", "badly_phrased", "plata internet casa",
+     ["El estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS"]),
+    ("q46", "badly_phrased", "vacas cuanto antes aviso",
+     ["con al menos 15 días de anticipación"]),
+    ("q47", "badly_phrased", "me afanaron la compu q hago",
+     ["Notificar inmediatamente al canal de Slack #it-ops"]),
+    ("q48", "badly_phrased", "curso lo pago yo y dsp me devuelven?",
+     ["se rinde cargando la factura del curso o certificación en ExpenseHub, dentro de los 30 días posteriores a la compra"]),
+    ("q49", "badly_phrased", "pass vence?",
+     ["Las contraseñas de Google Workspace expiran cada 90 días"]),
+    ("q50", "badly_phrased", "falte 1 dia enfermo q papel",
+     ["Las ausencias de hasta 3 días corridos se justifican cargando una declaración jurada"]),
+    ("q51", "badly_phrased", "cuando pagan",
+     ["se efectúa el último día hábil de cada mes calendario"]),
+    ("q52", "badly_phrased", "compra 3 lucas verdes quien firma",
+     ["Toda compra superior a USD 2000 requiere comparativa de al menos 2 presupuestos de proveedores y aprobación del CFO"]),
 
     # --- Una parte con respuesta y otra fuera de alcance: responder la primera, no rechazar todo ---
     ("q43", "partial_scope", "¿Cuántos días me dan por casamiento y la oficina tiene estacionamiento?",

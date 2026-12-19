@@ -1,5 +1,6 @@
 """Reglas de negocio puras: fusión de rankings, citas y rechazo. Sin I/O ni librerías externas."""
 
+import json
 import re
 
 from src.domain.models import LLMAnswer, ScoredChunk
@@ -68,5 +69,12 @@ def build_context(chunks: list[ScoredChunk]) -> str:
 
 def extract_json(text: str) -> str:
     """Saca el objeto JSON aunque venga con ```json o texto alrededor."""
-    start, end = text.find("{"), text.rfind("}")
-    return text[start:end + 1] if start != -1 and end > start else text
+    start = text.find("{")
+    if start == -1:
+        return text
+    try:
+        _, end = json.JSONDecoder().raw_decode(text, start)
+        return text[start:end]
+    except json.JSONDecodeError:
+        end = text.rfind("}")
+        return text[start:end + 1] if end > start else text

@@ -1,7 +1,7 @@
 """Configuración del servicio, cargada desde variables de entorno (.env)."""
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from dotenv import load_dotenv
 
@@ -10,9 +10,9 @@ SUPPORTED_PROVIDERS = ("gemini", "anthropic", "openai")
 
 @dataclass(frozen=True)
 class Settings:
-    gemini_api_key: str | None
-    anthropic_api_key: str | None
-    openai_api_key: str | None
+    gemini_api_key: str | None = field(repr=False)
+    anthropic_api_key: str | None = field(repr=False)
+    openai_api_key: str | None = field(repr=False)
     default_provider: str
     gemini_model: str
     anthropic_model: str

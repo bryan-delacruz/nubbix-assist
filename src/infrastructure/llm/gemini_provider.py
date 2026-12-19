@@ -44,8 +44,9 @@ class GeminiProvider(LLMProvider):
                 ),
             )
         except errors.APIError as error:
-            # Gemini responde 400 (no 401) ante una key inválida: sumamos su mensaje para que se entienda.
-            detail = f"{describe_status(error.code)} (HTTP {error.code}): {error.message}"
+            # Gemini responde 400 (no 401) ante una key inválida: sumamos su mensaje solo en 400.
+            suffix = f": {error.message}" if error.code == 400 and error.message else ""
+            detail = f"{describe_status(error.code)} (HTTP {error.code}){suffix}"
             raise LLMError(self.name, detail) from error
         except Exception as error:
             # Errores de red (sin conexión, timeout): el SDK no los envuelve en APIError.

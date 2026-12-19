@@ -30,9 +30,11 @@ def tokenize(text: str) -> list[str]:
 class BM25Index:
     def __init__(self, chunks: list[Chunk]):
         self.ids = [chunk.chunk_id for chunk in chunks]
-        self.bm25 = BM25Okapi([tokenize(chunk.content) for chunk in chunks])
+        self.bm25 = BM25Okapi([tokenize(chunk.content) for chunk in chunks]) if chunks else None
 
     def rank(self, query: str) -> list[tuple[str, float]]:
+        if not self.ids or self.bm25 is None:
+            return []
         scores = self.bm25.get_scores(tokenize(query))
         ranked = sorted(zip(self.ids, scores), key=lambda pair: pair[1], reverse=True)
         return [(chunk_id, float(score)) for chunk_id, score in ranked if score > 0]

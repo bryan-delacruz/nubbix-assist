@@ -4,6 +4,7 @@ Implementa el puerto MetricsRecorder. Agrega lo que el caso de uso no tiene por 
 fecha y el costo, calculado con los precios de src/infrastructure/pricing.py.
 """
 
+import fcntl
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -30,7 +31,12 @@ def log_request(record: dict, path: Path = METRICS_PATH) -> None:
     """Agrega una línea al final del archivo. Nunca modifica las líneas anteriores."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as file:
-        file.write(json.dumps(record, ensure_ascii=False) + "\n")
+        fcntl.flock(file.fileno(), fcntl.LOCK_EX)
+        try:
+            file.write(json.dumps(record, ensure_ascii=False) + "\n")
+            file.flush()
+        finally:
+            fcntl.flock(file.fileno(), fcntl.LOCK_UN)
 
 
 class JsonlMetricsRecorder:

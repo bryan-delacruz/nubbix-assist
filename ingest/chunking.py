@@ -34,8 +34,10 @@ SECTION = re.compile(r"^## (.+)$", re.MULTILINE)
 
 
 def document_title(text: str) -> str:
-    first_line = text.splitlines()[0]
-    return first_line.lstrip("# ").strip()
+    lines = text.splitlines()
+    if not lines:
+        return ""
+    return lines[0].lstrip("# ").strip()
 
 
 def sections(text: str) -> list[tuple[str, int, int]]:
@@ -153,7 +155,10 @@ def main() -> None:
         print(f"\n--- {chunk.chunk_id} · {chunk.section} · {len(chunk.content)} caracteres")
         print(chunk.content)
     sizes = [len(chunk.content) for chunk in chunks]
-    print(f"\n{len(chunks)} chunks · tamaño mínimo {min(sizes)}, medio {sum(sizes) // len(sizes)}, máximo {max(sizes)} caracteres")
+    if sizes:
+        print(f"\n{len(chunks)} chunks · tamaño mínimo {min(sizes)}, medio {sum(sizes) // len(sizes)}, máximo {max(sizes)} caracteres")
+    else:
+        print("\n0 chunks")
 
 
 if __name__ == "__main__":

@@ -121,7 +121,11 @@ def main() -> None:
                 st.markdown(f"**{ref.chunk_id}** · {ref.source} › {ref.section} · score {ref.score}")
                 st.text(ref.content)
                 with st.expander(f"Ver {ref.source} completo"):
-                    st.markdown(highlight(corpus()[ref.source], ref.content), unsafe_allow_html=True)
+                    full_doc = corpus().get(ref.source)
+                    if full_doc:
+                        st.markdown(highlight(full_doc, ref.content), unsafe_allow_html=True)
+                    else:
+                        st.info("El documento original ya no está disponible en data/corpus/.")
 
     others = [item for item in result.retrieved if item.chunk.chunk_id not in cited_ids]
     if others:

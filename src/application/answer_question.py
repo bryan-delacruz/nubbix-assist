@@ -85,6 +85,15 @@ class AnswerQuestion:
         except LLMError as error:
             return fallback("api_error", f"Embeddings: {error}")
 
+        if not retrieved:
+            refusal_text = self.prompt.refusal or ERROR_ANSWER
+            return AssistResult(
+                AssistResponse(user_question=question, system_answer=refusal_text, chunks_related=[]),
+                status="no_answer",
+                retrieved=[],
+                attempts=0,
+            )
+
         user = self.prompt.user.format(context=build_context(retrieved), question=question)
         input_tokens = output_tokens = 0
         errors = ""

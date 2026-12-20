@@ -98,6 +98,7 @@ def test_cross_encoder_sorts_by_score(monkeypatch, retriever):
 
 
 def test_cross_encoder_without_optional_deps(monkeypatch):
+    monkeypatch.setattr(cross_encoder_reranker, "deps_installed", lambda: True)
     reranker = CrossEncoderReranker("x")
     monkeypatch.setitem(sys.modules, "sentence_transformers", None)  # el import falla al cargar
     with pytest.raises(RuntimeError, match="requirements-rerank.txt"):
@@ -120,7 +121,8 @@ def test_cli_rerank_without_deps_is_a_config_error(container, monkeypatch, capsy
     assert "requirements-rerank.txt" in capsys.readouterr().err
 
 
-def test_container_wires_extras(container):
+def test_container_wires_extras(container, monkeypatch):
+    monkeypatch.setattr(cross_encoder_reranker, "deps_installed", lambda: True)
     retriever = container.retriever("headings", rewrite=True, rerank=True)
     assert isinstance(retriever.rewriter, LLMQueryRewriter)
     assert isinstance(retriever.reranker, CrossEncoderReranker)

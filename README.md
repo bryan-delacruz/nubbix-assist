@@ -1,52 +1,66 @@
 # Nubbix Assist
 
-Asistente de conocimiento interno de Nubbix. Responde preguntas de los empleados sobre las políticas de HR, el manual de IT y los procesos de Finance usando solo la documentación oficial, y **cita los fragmentos** en los que se apoya. Si la respuesta no está en la documentación, lo dice en lugar de inventar.
+[![CI](https://github.com/bryan-delacruz/nubbix-assist/actions/workflows/ci.yml/badge.svg)](https://github.com/bryan-delacruz/nubbix-assist/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![RAG](https://img.shields.io/badge/RAG-Hybrid_BM25_%2B_Vector-10B981?style=flat-square)
+![Chroma](https://img.shields.io/badge/Chroma-Vector_DB-FF6F00?style=flat-square)
+![Streamlit](https://img.shields.io/badge/Streamlit-UI-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
+![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)
 
-Proyecto Integrador del Módulo 2 — AI Engineering (Henry). Sistema RAG con 2 estrategias de chunking, índice en Chroma, búsqueda híbrida (BM25 + vectorial con Reciprocal Rank Fusion), generación con citas y evals que miden retrieval y generación por separado.
+[🇪🇸 Leer en español](./README.es.md)
 
-| Recall@4 | Groundedness | Rechazo fuera de alcance | Costo por consulta | Tests |
-|---|---|---|---|---|
-| 96,8 % (100 % con multi-query) | 98,9 % (juez: Claude Haiku) | 5/5 | ~$0,0002 | 143, sin APIs |
+An internal knowledge **RAG assistant** that answers employee questions across HR policies, IT manuals, and Finance processes strictly from official documentation—with **inline source citations**, deterministic **out-of-scope refusal**, **hybrid search (BM25 + vector RRF)**, optional **multi-query rewriting** and **cross-encoder re-ranking**, a **Streamlit UI** with clickable citations, and separated retrieval + generation evaluations.
+
+Part of the **Nubbix AI Suite**, alongside [Nubbix Triage](https://github.com/bryan-delacruz/nubbix-triage) (structured LLM ticket classification) and [Nubbix Desk](https://github.com/bryan-delacruz/nubbix-desk) (multi-agent LangGraph + MCP help desk).
+
+| Recall@4 | Groundedness | Out-of-scope refusal | Cost per query | Automated tests |
+| --- | --- | --- | --- | --- |
+| **96.8%** (**100%** w/ multi-query) | **98.9%** (LLM judge: Claude Haiku) | **5/5** | ~\$0.0002 | **147** offline (86% cov) |
+
+---
+
+## Architecture
 
 ```mermaid
 flowchart LR
-    subgraph Ingesta["Ingesta (una vez por estrategia)"]
-        C[(data/corpus/*.md)] --> K[Chunking<br/>headings o fixed] --> E[Embeddings<br/>text-embedding-3-small] --> DB[(Chroma<br/>una colección por estrategia)]
+    subgraph Ingest["Ingestion (per chunking strategy)"]
+        C[(data/corpus/*.md)] --> K[Chunking<br/>headings or fixed] --> E[Embeddings<br/>text-embedding-3-small] --> DB[(Chroma<br/>one collection per strategy)]
     end
-    subgraph Consulta["Consulta (cada pregunta)"]
-        Q[Pregunta] --> V[Vectorial<br/>coseno]
-        Q --> L[Léxica<br/>BM25]
-        V --> F[RRF]
+    subgraph Query["Query pipeline"]
+        Q[Question] --> V[Vector search<br/>cosine]
+        Q --> L[Lexical search<br/>BM25]
+        V --> F[RRF Fusion]
         L --> F
-        F --> T[Top 4 chunks] --> G[LLM<br/>gpt-6-luna] --> J[JSON con citas]
+        F --> T[Top-4 chunks] --> G[LLM<br/>gpt-6-luna] --> J[JSON + inline citations]
     end
     DB -.-> V
     DB -.-> L
 ```
 
-## Instalación
+Built with Clean Architecture inside `src/` (`domain`, `application`, `infrastructure`, `interfaces`)—see [docs/architecture.md](./docs/architecture.md) for ports, adapters, and SOLID boundaries.
 
-Requisitos: Python 3.12, [uv](https://docs.astral.sh/uv/) (o `pip`) y una API key de OpenAI con créditos ([platform.openai.com/api-keys](https://platform.openai.com/api-keys)). Se usa para los embeddings, las respuestas y la reformulación.
+---
+
+## Quick start
+
+**Requirements:** Python 3.12, [uv](https://docs.astral.sh/uv/) (or `pip`), and an OpenAI API key (used for embeddings, answer generation, and query rewriting; an Anthropic key is optional for the cross-family evaluation judge).
 
 ```bash
 uv venv --python 3.12 .venv
 source .venv/bin/activate
 uv pip install -r requirements.txt
-cp .env.example .env    # completar OPENAI_API_KEY (y ANTHROPIC_API_KEY para el juez de los evals)
+cp .env.example .env    # set OPENAI_API_KEY (and optional ANTHROPIC_API_KEY for eval judge)
 ```
 
-Los 3 documentos del corpus ya están en [`data/corpus/`](data/corpus/), sin modificar.
-
-## Uso
-
-**1. Indexar** (de cero, un comando por estrategia; cuesta unos $0,0001):
+### 1. Index the corpus
+Build indices from scratch for both chunking strategies (~\$0.0001 total):
 
 ```bash
 python -m ingest.ingest --strategy headings
 python -m ingest.ingest --strategy fixed
 ```
 
-**2. Preguntar:**
+### 2. Ask questions (CLI)
 
 ```bash
 python -m src.main "¿Cuántos días me corresponden por casamiento?"
@@ -68,118 +82,98 @@ python -m src.main "¿Cuántos días me corresponden por casamiento?"
 }
 ```
 
-Opciones: `--strategy headings|fixed`, `--mode hybrid|vector|lexical`, `--top-k N` (4 por defecto) y `--provider openai|gemini|anthropic`. `chunk_id` y `source` permiten rastrear cada cita hasta su documento. stdout recibe solo el JSON; cada consulta agrega una línea a `data/metrics.jsonl` con tokens, latencia y costo.
+CLI options: `--strategy headings|fixed`, `--mode hybrid|vector|lexical`, `--top-k N` (default `4`), `--provider openai|gemini|anthropic`, `--rewrite`, and `--rerank`. `stdout` emits pure JSON while every query appends tokens, latency, and cost to `data/metrics.jsonl`.
 
-**3. Evaluar:**
+### 3. Interactive UI & retrieval enhancements
+
+| Capability | Command |
+| --- | --- |
+| **Streamlit UI** with clickable `[chunk_id]` citations & highlighted source fragments | `streamlit run src/interfaces/streamlit_app.py` |
+| **Multi-query rewriting** (for terse or underspecified queries) | `python -m src.main "plata internet casa" --rewrite` |
+| **Cross-encoder re-ranking** (`mmarco-mMiniLMv2-L12-H384-v1` on CPU) | `uv pip install -r requirements-rerank.txt && python -m src.main "plata internet casa" --rerank` |
+| **Full retrieval ablation benchmark** | `python -m evals.runner --extras` |
+
+### 4. Evaluate & test
 
 ```bash
-python -m evals.runner --judge-provider anthropic       # retrieval y generación de las 2 estrategias (~$0,03)
-python -m evals.runner --retrieval-only                 # solo retrieval, casi gratis
+python -m evals.runner --judge-provider anthropic   # retrieval + generation across both strategies (~$0.03)
+python -m evals.runner --retrieval-only             # retrieval metrics only
+python -m pytest --cov                              # 147 offline unit & integration tests (no APIs)
 ```
 
-**4. Tests:** `python -m pytest --cov` (143 tests en unos 3 segundos, sin llamar a ninguna API).
+---
 
-## Cómo probar los extra credits
+## Chunking & hybrid retrieval experiments
 
-| Extra credit | Comando |
-|---|---|
-| UI con citas navegables | `streamlit run src/interfaces/streamlit_app.py` y abrir http://localhost:8501 |
-| Query rewriting / multi-query | `python -m src.main "plata internet casa" --rewrite` |
-| Re-ranking con cross-encoder | `uv pip install -r requirements-rerank.txt` y después `python -m src.main "plata internet casa" --rerank` |
-| Medición de los 2 últimos contra la búsqueda base | `python -m evals.runner --extras` (necesita las dependencias del re-ranking) |
+### Chunking comparison (`headings` vs. `fixed`)
 
-En la UI, cada `[id]` de la respuesta es un link al chunk citado y cada chunk abre su documento con el fragmento resaltado. La barra lateral tiene interruptores para reformular y re-rankear. La primera vez, el re-ranking descarga el modelo de Hugging Face (unos 470 MB) y corre en la CPU.
+| Strategy | Rule | Chunks | Precision@4 | Recall@4 | Hit rate@4 | MRR | Groundedness | False refusals |
+| --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`headings`** *(chosen)* | One chunk per `##` section with doc title | 18 | 27.7% | **96.8%** | **97.9%** | **0.878** | **98.9%** | **1/47** |
+| `fixed` | 400-char windows, 100-char overlap on word boundaries | 27 | 30.3% | 92.5% | 93.6% | 0.833 | 97.7% | 3/47 |
 
-## Corpus
+**Why `headings` won:** Higher evidence recall, stronger ranking (MRR), and fewer false refusals. Fixed windows split policy rules across chunk boundaries, starving the generator of half a rule. `fixed` has slightly higher raw precision only because overlap duplicates sentences across two adjacent chunks.
 
-| Documento | Temas |
-|---|---|
-| `hr_policies.md` | Licencias, home office, enfermedad, cumpleaños, feriados, beneficios |
-| `it_manual.md` | Accesos, equipos, contraseñas y MFA, backups, mesa de ayuda, offboarding |
-| `finance_processes.md` | Reintegros y viáticos, compras, sueldos, capacitación, bonos, facturación |
-
-8,3 KB y 6 secciones por documento. Algunos temas cruzan documentos: el crédito de capacitación aparece en HR (monto) y en Finance (cómo se rinde).
-
-## Chunking: comparación y decisión
-
-| | `headings` | `fixed` |
-|---|---|---|
-| Regla | Un chunk por sección `##`, con el título del documento | Ventanas de 400 caracteres con 100 de solapamiento, cortadas en límites de palabra, con el título y la sección donde empiezan |
-| Chunks | 18 | 27 (la consigna pide al menos 20 en una estrategia) |
-
-Retrieval con el mismo dataset (47 preguntas con respuesta), el mismo `top_k = 4` y búsqueda híbrida:
-
-| Estrategia | Precision@4 | Recall@4 | Hit rate@4 | MRR | Groundedness | Rechazos indebidos |
-|---|---|---|---|---|---|---|
-| **headings** | 27,7 % | **96,8 %** | **97,9 %** | **0,878** | **98,9 %** | **1/47** |
-| fixed | 30,3 % | 92,5 % | 93,6 % | 0,833 | 97,7 % | 3/47 |
-
-**Decisión: `headings`.** Encuentra más evidencia (recall), la pone más arriba (MRR) y produce respuestas mejor fundadas. Los errores de `fixed` vienen de los cortes: cuando una regla queda partida entre dos ventanas, el modelo recibe solo una mitad. `fixed` tiene mejor precision solo porque el solapamiento repite cada frase en 2 chunks, así que hay más chunks que cuentan como esperados; las dos están cerca de su techo (28,7 % y 33,5 %).
-
-## Búsqueda híbrida
-
-`score(chunk) = 1 / (60 + posición vectorial) + 0,5 / (60 + posición léxica)`
-
-- **Reciprocal Rank Fusion:** combina posiciones, no puntajes, porque el coseno (0 a 1) y BM25 (sin tope) no son comparables. k = 60 es el valor del paper original.
-- **Peso léxico 0,5:** de los pesos 1, 0,5 y 0,25, fue el de mejor MRR sin perder recall.
-- **BM25** sobre palabras en minúsculas y sin acentos, que conserva términos como `#people-avisos` o `25,000`.
-- **Cada una rescata a la otra:** en "¿Qué se publica en #nubbix-family?" la léxica pone el chunk correcto primero y la vectorial segundo; en "café con wifi abierto" (sinónimo de "Wi-Fi pública") la léxica no lo encuentra y la vectorial sí.
-- **Resultado honesto:** en este corpus chico, la búsqueda vectorial sola rinde un poco mejor (recall 97,9 %). Se mantiene la híbrida porque lo pide la consigna y porque protege los términos exactos. Con `--mode vector` se usa solo la vectorial.
-
-## Resultados de los evals
-
-**Golden dataset:** [`evals/dataset.jsonl`](evals/dataset.jsonl), con 52 preguntas: directas, con sinónimos, con términos exactos, con distractor cercano, que cruzan documentos o secciones, de varias partes, mal formuladas y 5 fuera de alcance. Cada pregunta guarda la frase exacta del corpus que la responde, y `python -m evals.label` marca los chunks esperados **de cada estrategia** con ese mismo criterio.
-
-**Retrieval y generación se miden por separado.** Retrieval: precision, recall, hit rate y MRR (tabla de arriba). Generación: un LLM juez ([`prompts/judge.yaml`](prompts/judge.yaml), Claude Haiku, de otra familia que el modelo que responde) decide si cada afirmación se sostiene en los chunks citados. Con `headings`, 98,9 % de groundedness y el 100 % de las respuestas cita al menos un chunk esperado.
-
-**Rechazo honesto (bonus):** las 5 preguntas fuera de alcance se rechazan con una frase fija, *"No encontré esa información en la documentación interna de Nubbix."*, y `chunks_related` queda vacío. Si solo una parte de la pregunta está fuera de alcance, responde la otra parte.
-
-**Extra credits** (headings, híbrida, `top_k = 4`):
-
-| Variante | Recall@4 | MRR | MRR en las 8 preguntas mal formuladas | Latencia de búsqueda |
-|---|---|---|---|---|
-| Base | 96,8 % | 0,878 | 0,719 | 0,39 s |
-| **Multi-query** | **100 %** | **0,973** | **0,906** | 2,76 s |
-| Re-ranking | 95,7 % | 0,925 | 0,646 | 1,02 s |
-| Ambos | 97,9 % | 0,930 | 0,674 | 2,90 s |
-
-Multi-query es la mejora más grande, a unos $0,00005 por consulta. El re-ranking ordena mejor las preguntas bien escritas, pero empeora las telegráficas porque compara contra la pregunta original. Los dos quedan opcionales.
-
-Detalle por tipo de pregunta, casos concretos y análisis: [docs/evals.md](docs/evals.md).
-
-## Decisiones técnicas
-
-| Decisión | Elección | Motivo |
-|---|---|---|
-| Embeddings | `text-embedding-3-small`, 1536 dimensiones | $0,02 por millón de tokens (verificado el 2026-11-29), multilingüe, sin modelos locales. El mismo modelo indexa y consulta; si no coinciden, la consulta falla con un aviso |
-| Vector DB | Chroma persistente en `data/chroma/`, distancia coseno | Local y sin servidor. Una colección por estrategia, así se comparan |
-| Búsqueda híbrida | BM25 (`rank-bm25`) + vectorial, RRF con k = 60 y peso léxico 0,5 | Ver "Búsqueda híbrida" |
-| `top_k` | 4 | Cubre preguntas de 2 secciones con margen para un distractor |
-| LLM | `gpt-6-luna` | $0,10 / $0,50 por millón de tokens, el más rápido en el M1 |
-| Prompts | YAML versionados en `prompts/` | Respuesta, juez y reformulación fuera del código |
-| Arquitectura | Clean Architecture dentro de `src/` | Las capas no cambian la estructura que pide la consigna. Ver [docs/architecture.md](docs/architecture.md) |
-
-## Limitaciones
-
-- El corpus y el dataset son chicos (18 secciones, 52 preguntas): una pregunta mueve 2,1 puntos de recall.
-- Cada número sale de una corrida; el LLM y el juez no responden siempre igual.
-- El peso léxico se eligió con el mismo dataset que se reporta.
-- Las preguntas las propuso la IA y se verificaron contra el corpus, sin una segunda revisión humana.
-
-## Estructura
+### Hybrid search with Reciprocal Rank Fusion (RRF)
 
 ```text
-data/corpus/     los 3 documentos provistos
-ingest/          chunking.py (las 2 estrategias) e ingest.py (comando de ingesta)
-src/             main.py (comando de consulta) y las capas domain, application, infrastructure e interfaces
-prompts/         answer.yaml, judge.yaml y rewrite.yaml
-evals/           dataset.jsonl, questions.py, label.py, runner.py y results/
-tests/           tests de pytest, sin APIs
-docs/            architecture.md, evals.md y ai-usage.md
+score(chunk) = 1 / (60 + vector_rank) + 0.5 / (60 + lexical_rank)
 ```
 
-| Documento | Contenido |
-|---|---|
-| [docs/architecture.md](docs/architecture.md) | Capas de Clean Architecture, puertos y adaptadores, y cómo se aplica SOLID |
-| [docs/evals.md](docs/evals.md) | Dataset por tipo, comparación completa por modo de búsqueda, casos concretos, groundedness y extra credits |
-| [docs/ai-usage.md](docs/ai-usage.md) | Cómo se usó IA en el desarrollo y qué se corrigió al medir |
+- **Rank fusion (`k = 60`):** Combines rankings rather than raw scores since cosine similarity `[0, 1]` and unbounded BM25 scores are not directly comparable.
+- **Lexical weight `0.5`:** Tuned across `{1.0, 0.5, 0.25}` for best MRR without losing recall.
+- **Complementary strengths:** Accent-normalized BM25 catches exact tokens like `#nubbix-family` or `25,000`, while dense embeddings rescue paraphrases like *"café con wifi abierto"* → *"Wi-Fi pública"*.
+- **Honest benchmark note:** On this compact 18-section corpus, pure vector search edges out hybrid slightly (97.9% recall), selectable via `--mode vector`. Hybrid remains default to protect exact identifier matching as the corpus scales.
+
+---
+
+## Stage-by-stage evaluation results
+
+**Golden dataset:** [`evals/dataset.jsonl`](./evals/dataset.jsonl) contains **52 labeled queries** spanning direct lookups, synonyms, exact identifiers, close distractors, cross-document rules, multi-part questions, poorly phrased queries, and 5 out-of-scope questions.
+
+- **Retrieval metrics:** Precision@4, Recall@4, Hit rate@4, and MRR evaluated deterministically per chunking strategy.
+- **Generation groundedness:** Scored by a cross-family LLM judge ([`prompts/judge.yaml`](./prompts/judge.yaml), Claude Haiku) checking whether every claim is supported by its cited chunks: **98.9% groundedness** and **100%** of answers citing at least one expected chunk.
+- **Out-of-scope refusal:** **5/5** out-of-scope queries are refused with a fixed phrase and empty `chunks_related`; partially answerable queries answer the supported part while declining the unsupported part.
+
+### Multi-query rewriting & cross-encoder re-ranking ablation (`headings`, hybrid, `top_k = 4`)
+
+| Variant | Recall@4 | MRR | MRR (8 poorly phrased queries) | Search latency |
+| --- | :---: | :---: | :---: | :---: |
+| Base hybrid | 96.8% | 0.878 | 0.719 | 0.39s |
+| **Multi-query rewriting** | **100%** | **0.973** | **0.906** | 2.76s |
+| Cross-encoder re-ranking | 95.7% | 0.925 | 0.646 | 1.02s |
+| Both combined | 97.9% | 0.930 | 0.674 | 2.90s |
+
+Multi-query rewriting delivers the largest gain (at ~\$0.00005/query), especially on terse queries. Cross-encoder re-ranking improves well-formed queries but degrades telegraphic ones because it scores against the raw query string; both stay opt-in flags. See [docs/evals.md](./docs/evals.md) for per-category breakdowns.
+
+---
+
+## Technical choices & known limitations
+
+| Decision | Choice | Rationale |
+| --- | --- | --- |
+| Embeddings | `text-embedding-3-small` (1536d) | Multilingual, \$0.02/1M tokens; enforces index/query model parity at runtime |
+| Vector store | Persistent Chroma (`data/chroma/`, cosine) | Local, zero-server setup with isolated collections per chunking strategy |
+| Hybrid retrieval | BM25 (`rank-bm25`) + vector via RRF (`k=60`, `w_lex=0.5`) | Protects exact identifiers while preserving semantic recall |
+| Prompts | Versioned YAML in `prompts/` | Keeps answer, judge, and rewrite prompts decoupled from code |
+| Security hardening | Delimited prompt templates, secret `repr` redaction, corpus symlink/size checks, file locking | Prevents prompt boundary bleed, secret leakage in logs, and concurrent metrics corruption |
+
+**Known limitations:**
+- Compact corpus and eval set (3 docs / 18 sections, 52 questions): a single query shifts recall by 2.1 percentage points.
+- Single-run eval snapshots (no multi-seed variance measurement yet) and lexical weight tuned on the same dataset reported above.
+
+## Project structure
+
+```text
+data/corpus/     HR, IT, and Finance markdown knowledge base
+ingest/          chunking.py (headings & fixed) and ingest.py CLI
+src/             main.py + Clean Architecture layers (domain, application, infrastructure, interfaces)
+prompts/         answer.yaml, judge.yaml, rewrite.yaml
+evals/           dataset.jsonl, label.py, runner.py, results/
+tests/           147 offline pytest tests (86% coverage)
+docs/            architecture.md, evals.md, ai-usage.md
+```
+
+## License
+
+MIT — see [LICENSE](./LICENSE).
